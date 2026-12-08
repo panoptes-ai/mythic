@@ -1,0 +1,25 @@
+{
+  "description": "missing delegation",
+  "expected": "schema",
+  "records": [
+    {
+      "schema_version": 0,
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "revision": 1,
+      "kind": "decision",
+      "text": "Keep café decisions portable — 決定",
+      "classification": "explicit",
+      "lifecycle": "accepted",
+      "observed_at": "2026-12-07T12:00:00Z",
+      "sources": [],
+      "adoption": {
+        "actor": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "basis": "delegated-authority",
+        "reference": {
+          "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+          "revision": 1
+        }
+      }
+    }
+  ]
+}

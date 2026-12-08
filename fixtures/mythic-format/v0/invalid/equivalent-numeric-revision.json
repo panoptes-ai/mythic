@@ -1,0 +1,28 @@
+{
+  "description": "Equivalent integer encodings cannot bypass revision conflicts",
+  "expected": "conflict",
+  "records": [
+    {
+      "schema_version": 0,
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "revision": 1,
+      "kind": "decision",
+      "text": "Keep café decisions portable — 決定",
+      "classification": "explicit",
+      "lifecycle": "proposed",
+      "observed_at": "2026-12-07T12:00:00Z",
+      "sources": []
+    },
+    {
+      "schema_version": 0,
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "revision": 1.0,
+      "kind": "decision",
+      "text": "Conflicting numeric revision",
+      "classification": "explicit",
+      "lifecycle": "proposed",
+      "observed_at": "2026-12-07T12:00:00Z",
+      "sources": []
+    }
+  ]
+}

@@ -712,14 +712,14 @@
         "prerequisite_artifacts": [
           {
             "feature": "FMT-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-blob:e55816fe85c8ff0fb8ef4279c77dae732c7ba18a",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/blobs/e55816fe85c8ff0fb8ef4279c77dae732c7ba18a"
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
-          "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
+          "Consume revision references, adoption/delegation provenance and operation/compensation identities. Execution lifecycle, capability negotiation, revocation and conformance contracts are still to be specified by FMT-02; the record schema grants no execution authority.",
+          "A reviewer must still supply exact owned output paths, runnable feature-specific commands and expected results, decision limits, and a reviewed factory scope before Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
@@ -787,9 +787,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "FMT-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-blob:e55816fe85c8ff0fb8ef4279c77dae732c7ba18a",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/blobs/e55816fe85c8ff0fb8ef4279c77dae732c7ba18a"
           },
           {
             "feature": "FMT-02",
@@ -799,8 +799,8 @@
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
-          "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
+          "Consume schema validation and per-batch identity/revision conflict rules. FMT-02 remains unaccepted. Production imports must reject duplicate keys, preserve unknown-version bytes, resolve references explicitly, and provide secure file opening and resource bounds; the fixture checker is not the production CLI.",
+          "A reviewer must still supply exact owned output paths, runnable feature-specific commands and expected results, decision limits, and a reviewed factory scope before Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
@@ -4498,9 +4498,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "FMT-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-blob:e55816fe85c8ff0fb8ef4279c77dae732c7ba18a",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/blobs/e55816fe85c8ff0fb8ef4279c77dae732c7ba18a"
           },
           {
             "feature": "FMT-03",
@@ -4510,8 +4510,8 @@
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
-          "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
+          "Consume exact version matching, immutable record revisions and non-destructive unknown-version rejection. FMT-03 remains unaccepted. Supported migration transitions, staging/restore and interruption recovery still require an explicit design; v0 does not invent a future migration.",
+          "A reviewer must still supply exact owned output paths, runnable feature-specific commands and expected results, decision limits, and a reviewed factory scope before Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
