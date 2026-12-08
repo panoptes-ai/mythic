@@ -1,0 +1,99 @@
+# RUN-01: Implement task lifecycle and capability-aware dispatch
+
+## Outcome
+
+The local runtime dispatches work through a common lifecycle with attributable state transitions.
+
+## Context
+
+Provider-specific processes need a shared execution model without pretending identical semantics.
+
+Epic: [RUN](../epics/RUN/README.md). Release: [Alpha](../README.md).
+
+## Moat contribution
+
+Provider independence preserves accumulated product understanding while execution engines change. This feature contributes by delivering: the local runtime dispatches work through a common lifecycle with attributable state transitions.
+
+## Scope
+
+- Implement task IDs, state machine, dispatch, cancellation requests, terminal states, and idempotent commands
+- Validate policy and adapter capability before starting
+
+## Acceptance Criteria
+
+### Happy paths
+
+- [ ] **AC-01:** A fake adapter completes a contract and records ordered lifecycle events
+- [ ] **AC-02:** Repeated dispatch/cancel commands do not start duplicate work
+
+### Edge cases / unhappy paths
+
+- [ ] **AC-03:** Invalid transitions are rejected and retained for diagnosis
+- [ ] **AC-04:** A provider disconnect yields unknown/interrupted state rather than a false success
+
+### Cross-cutting requirements
+
+- [ ] **AC-05:** Each transition has a task ID, contract version, and event identity so retries cannot produce unattributable execution.
+- [ ] **AC-06:** Policy rejection occurs before process launch and terminal failure cannot be overwritten by a late success event.
+
+## Delivery boundary
+
+**Inputs:** Accepted, versioned outputs of FMT-02, SEC-02, SEC-03.
+
+**Outputs:** The local runtime dispatches work through a common lifecycle with attributable state transitions.
+
+**Ownership:** Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup.
+
+## Agent handoff
+
+**Readiness:** blocked · **Work type:** implementation
+
+Read [the pickup and Ready policy](../agent-handoff.md).
+
+### Read first
+
+- docs/alpha/README.md
+- docs/alpha/agent-handoff.md
+- docs/alpha/coverage.md
+- docs/alpha/epics/RUN/README.md
+- docs/alpha/features/RUN-01.md
+- CONTRIBUTING.md
+- src/README.md
+
+### Remaining blockers
+
+- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+
+### Prerequisite artifacts
+
+- FMT-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- SEC-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- SEC-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+
+### Decision authority
+
+Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+
+### Completion and downstream handoff
+
+Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
+
+
+Direct successors: RUN-02, RUN-04, RUN-06
+
+## Verification
+
+- Run state-machine tests with reordered, duplicate, and missing events
+- Verify no process launches when policy or capabilities fail
+- Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
+
+## Out of scope
+
+Cloud execution, provider-specific auth, or automatic agent quality scoring.
+
+## Linked dependencies
+
+- [FMT-02](FMT-02.md) — must satisfy its relevant contract before this feature is Ready.
+- [SEC-02](SEC-02.md) — must satisfy its relevant contract before this feature is Ready.
+- [SEC-03](SEC-03.md) — must satisfy its relevant contract before this feature is Ready.

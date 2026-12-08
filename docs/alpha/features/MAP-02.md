@@ -1,0 +1,107 @@
+# MAP-02: Connect decisions to architecture, changes, and product behavior
+
+## Outcome
+
+The user can traverse why a product change occurred and how its implementation relates to architecture.
+
+## Context
+
+This bidirectional connection is the alpha value, not a decorative graph of files.
+
+Epic: [MAP](../epics/MAP/README.md). Release: [Alpha](../README.md).
+
+## Moat contribution
+
+An open, inspectable history of why and how the product evolved compounds across providers and tools. This feature contributes by delivering: the user can traverse why a product change occurred and how its implementation relates to architecture.
+
+## Scope
+
+- Implement typed many-to-many decision/change/responsibility/behavior links
+- Allow human correction and attributed agent proposals
+- Preserve unknown rationale and superseded decisions
+
+## Acceptance Criteria
+
+### Happy paths
+
+- [ ] **AC-01:** A decision opens its affected changes and architecture; a change opens its supporting decisions
+- [ ] **AC-02:** A corrected relationship retains its previous interpretation and reason
+- [ ] **AC-03:** A rationale link identifies whether the underlying decision was explicit, delegated under authority, or merely proposed; these categories survive correction and export
+
+### Edge cases / unhappy paths
+
+- [ ] **AC-04:** A change lacking rationale remains unknown instead of receiving invented intent
+- [ ] **AC-05:** Contradictory decisions remain visible rather than resolving by last write wins
+
+### Cross-cutting requirements
+
+- [ ] **AC-06:** Navigation preserves relationship identity and exposes whether evidence supports location, flow, responsibility, or authority.
+- [ ] **AC-07:** Relationship corrections preserve source provenance and cannot promote a proposed decision to accepted implicitly.
+
+## Delivery boundary
+
+**Inputs:** Accepted, versioned outputs of MAP-01, SEC-03, MAP-04, MAP-05, MAP-07, MAP-08.
+
+**Outputs:** The user can traverse why a product change occurred and how its implementation relates to architecture.
+
+**Ownership:** Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup.
+
+## Agent handoff
+
+**Readiness:** blocked · **Work type:** implementation
+
+Read [the pickup and Ready policy](../agent-handoff.md).
+
+### Read first
+
+- docs/alpha/README.md
+- docs/alpha/agent-handoff.md
+- docs/alpha/coverage.md
+- docs/alpha/epics/MAP/README.md
+- docs/alpha/features/MAP-02.md
+- CONTRIBUTING.md
+- src/README.md
+
+### Remaining blockers
+
+- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+
+### Prerequisite artifacts
+
+- MAP-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- SEC-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-04: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-05: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-07: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-08: pending accepted artifact, interface, and revision; issue closure is insufficient.
+
+### Decision authority
+
+Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+
+### Completion and downstream handoff
+
+Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
+
+
+Direct successors: MAP-03, ACT-01
+
+## Verification
+
+- Traverse known fixture mappings both ways and compare with expected evidence
+- Correct and supersede links, then verify history and external validation
+- Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
+
+## Out of scope
+
+Automated proof that a subjective product decision is correct.
+
+## Linked dependencies
+
+- [MAP-01](MAP-01.md) — must satisfy its relevant contract before this feature is Ready.
+- [SEC-03](SEC-03.md) — must satisfy its relevant contract before this feature is Ready.
+- [MAP-04](MAP-04.md) — must satisfy its relevant contract before this feature is Ready.
+- [MAP-05](MAP-05.md) — must satisfy its relevant contract before this feature is Ready.
+- [MAP-07](MAP-07.md) — must satisfy its relevant contract before this feature is Ready.
+- [MAP-08](MAP-08.md) — must satisfy its relevant contract before this feature is Ready.

@@ -1,0 +1,22 @@
+name: Factory tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install pinned factory toolchain
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+          rustup default 1.100.1
+      - run: cargo fmt --manifest-path tools/factory/Cargo.toml --check
+      - run: cargo clippy --manifest-path tools/factory/Cargo.toml --locked --all-targets -- -D warnings
+      - run: cargo test --manifest-path tools/factory/Cargo.toml --locked
+      - run: cargo run --manifest-path tools/factory/Cargo.toml --locked -- validate-roadmap

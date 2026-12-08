@@ -1,0 +1,125 @@
+# REL-03: Use Mythic to deliver a real Mythic change and evaluate understanding
+
+## Outcome
+
+The intended user demonstrates the alpha value while using Mythic to build Mythic.
+
+## Context
+
+The defining outcome is understanding product change, architecture, and decision provenance while agents build.
+
+Epic: [REL](../epics/REL/README.md). Release: [Alpha](../README.md).
+
+## Moat contribution
+
+Daily use validates that understanding and control scale with agent throughput rather than becoming a bottleneck. This feature contributes by delivering: the intended user demonstrates the alpha value while using Mythic to build Mythic.
+
+## Scope
+
+- Execute a real nontrivial Mythic feature through both providers and the selected interaction
+- Evaluate understanding against UX-01 before/after work
+- Record decisions, evidence, usability problems, and remaining limitations
+
+## Acceptance Criteria
+
+### Happy paths
+
+- [ ] **AC-01:** The user explains what changed, how affected architecture works, and which decisions drove it with evidence
+- [ ] **AC-02:** They intervene at more than one abstraction level and export the resulting explanation
+- [ ] **AC-03:** A fresh decision is captured during work without promoting an unaccepted suggestion; its implemented effect is traced through an exercised runtime behavior
+- [ ] **AC-04:** The finalized UX-04 immediate/delayed explanation and transfer protocol passes its predeclared rubric; assisted lookup is scored separately
+- [ ] **AC-05:** The user compares actual product alternatives, adopts a judgment, completes a higher-level change, and reverses a reversible effect with retained history
+
+### Edge cases / unhappy paths
+
+- [ ] **AC-06:** Missing rationale and failed verification are correctly identified
+- [ ] **AC-07:** Failure to meet the rubric leaves the alpha gate open with specific follow-up issues
+
+### Cross-cutting requirements
+
+- [ ] **AC-08:** Retain unsuccessful interventions and uncertainty alongside successes; the evaluator must distinguish understanding from evidence lookup.
+- [ ] **AC-09:** The demonstration uses the same released contracts and enforcement as normal users, with no undocumented manual repair.
+
+## Delivery boundary
+
+**Inputs:** Accepted, versioned outputs of ACT-02, ACT-03, CFG-03, REL-01, REL-02, UX-04, MAP-06, ACT-04, ACT-05, ACT-06, MAP-07, MAP-08, ACT-07.
+
+**Outputs:** The intended user demonstrates the alpha value while using Mythic to build Mythic.
+
+**Ownership:** Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup.
+
+## Agent handoff
+
+**Readiness:** blocked · **Work type:** implementation
+
+Read [the pickup and Ready policy](../agent-handoff.md).
+
+### Read first
+
+- docs/alpha/README.md
+- docs/alpha/agent-handoff.md
+- docs/alpha/coverage.md
+- docs/alpha/epics/REL/README.md
+- docs/alpha/features/REL-03.md
+- CONTRIBUTING.md
+- src/README.md
+
+### Remaining blockers
+
+- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+
+### Prerequisite artifacts
+
+- ACT-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- ACT-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- CFG-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- REL-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- REL-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- UX-04: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-06: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- ACT-04: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- ACT-05: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- ACT-06: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-07: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-08: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- ACT-07: pending accepted artifact, interface, and revision; issue closure is insufficient.
+
+### Decision authority
+
+Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+
+### Completion and downstream handoff
+
+Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
+
+
+Direct successors: REL-04
+
+## Verification
+
+- Retain an end-to-end recording, linked revisions, verification, and evaluation results
+- Reproduce the explanation from a fresh checkout without the original agent chats
+- Execute UX-04 without revealing agent explanations before independent answers; retain negative and inconclusive results
+- Demonstrate the full capture → model → proposal → implementation → runtime verification → reconciliation → undo chain with original source references
+- Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
+
+## Out of scope
+
+Generalized learning-science claims from one developer or adding live collaboration.
+
+## Linked dependencies
+
+- [ACT-02](ACT-02.md) — must satisfy its relevant contract before this feature is Ready.
+- [ACT-03](ACT-03.md) — must satisfy its relevant contract before this feature is Ready.
+- [CFG-03](CFG-03.md) — must satisfy its relevant contract before this feature is Ready.
+- [REL-01](REL-01.md) — must satisfy its relevant contract before this feature is Ready.
+- [REL-02](REL-02.md) — must satisfy its relevant contract before this feature is Ready.
+- [UX-04](UX-04.md) — must satisfy its relevant contract before this feature is Ready.
+- [MAP-06](MAP-06.md) — must satisfy its relevant contract before this feature is Ready.
+- [ACT-04](ACT-04.md) — must satisfy its relevant contract before this feature is Ready.
+- [ACT-05](ACT-05.md) — must satisfy its relevant contract before this feature is Ready.
+- [ACT-06](ACT-06.md) — must satisfy its relevant contract before this feature is Ready.
+- [MAP-07](MAP-07.md) — must satisfy its relevant contract before this feature is Ready.
+- [MAP-08](MAP-08.md) — must satisfy its relevant contract before this feature is Ready.
+- [ACT-07](ACT-07.md) — must satisfy its relevant contract before this feature is Ready.

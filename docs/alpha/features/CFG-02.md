@@ -1,0 +1,102 @@
+# CFG-02: Configure attention, delegation, and operating preferences
+
+## Outcome
+
+The user can control interruptions and autonomy independently using useful defaults.
+
+## Context
+
+Mythic must not impose one operating style or get in the way of parallel work.
+
+Epic: [CFG](../epics/CFG/README.md). Release: [Alpha](../README.md).
+
+## Moat contribution
+
+Daily use validates that understanding and control scale with agent throughput rather than becoming a bottleneck. This feature contributes by delivering: the user can control interruptions and autonomy independently using useful defaults.
+
+## Scope
+
+- Implement user/project/task settings with explicit precedence and effective-value inspection
+- Configure notification batching, resource limits, and delegated authority
+- Separate local secrets from portable preferences
+
+## Acceptance Criteria
+
+### Happy paths
+
+- [ ] **AC-01:** Quiet mode reduces interruptions without increasing execution authority
+- [ ] **AC-02:** A task override displays its effective policy and restores broader defaults when removed
+
+### Edge cases / unhappy paths
+
+- [ ] **AC-03:** Invalid or conflicting configuration is diagnosed without silently weakening restrictions
+- [ ] **AC-04:** Imported project settings cannot grant privileges beyond local user authority
+
+### Cross-cutting requirements
+
+- [ ] **AC-05:** The effective-value view explains provenance/precedence for notification, authority, and resource settings separately.
+- [ ] **AC-06:** Quiet mode never escalates authority, and stricter imported settings cannot silently become broader privileges.
+
+## Delivery boundary
+
+**Inputs:** Accepted, versioned outputs of SEC-01, RUN-03, DSK-03, RUN-06.
+
+**Outputs:** The user can control interruptions and autonomy independently using useful defaults.
+
+**Ownership:** Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup.
+
+## Agent handoff
+
+**Readiness:** blocked · **Work type:** implementation
+
+Read [the pickup and Ready policy](../agent-handoff.md).
+
+### Read first
+
+- docs/alpha/README.md
+- docs/alpha/agent-handoff.md
+- docs/alpha/coverage.md
+- docs/alpha/epics/CFG/README.md
+- docs/alpha/features/CFG-02.md
+- CONTRIBUTING.md
+- src/README.md
+
+### Remaining blockers
+
+- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+
+### Prerequisite artifacts
+
+- SEC-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- RUN-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- DSK-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- RUN-06: pending accepted artifact, interface, and revision; issue closure is insufficient.
+
+### Decision authority
+
+Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+
+### Completion and downstream handoff
+
+Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
+
+
+Direct successors: REL-02
+
+## Verification
+
+- Test precedence and permission matrices plus notification burst behavior
+- Verify keyboard access, reset-to-default, and portable export behavior
+- Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
+
+## Out of scope
+
+Enterprise policy administration or forcing approvals for all operations.
+
+## Linked dependencies
+
+- [SEC-01](SEC-01.md) — must satisfy its relevant contract before this feature is Ready.
+- [RUN-03](RUN-03.md) — must satisfy its relevant contract before this feature is Ready.
+- [DSK-03](DSK-03.md) — must satisfy its relevant contract before this feature is Ready.
+- [RUN-06](RUN-06.md) — must satisfy its relevant contract before this feature is Ready.

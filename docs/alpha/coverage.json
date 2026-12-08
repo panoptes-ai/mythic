@@ -1,0 +1,1022 @@
+{
+  "schemaVersion": 1,
+  "requirements": [
+    {
+      "id": "R01",
+      "requirement": "Understand product change, architecture, and its decisions",
+      "coverage": [
+        {
+          "feature": "MAP-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07"
+          ]
+        },
+        {
+          "feature": "MAP-05",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07"
+          ]
+        },
+        {
+          "feature": "MAP-07",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        },
+        {
+          "feature": "MAP-08",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        },
+        {
+          "feature": "REL-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08",
+            "AC-09"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R02",
+      "requirement": "Decision capture during conversation and action; suggestions are not acceptance",
+      "coverage": [
+        {
+          "feature": "MAP-04",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08",
+            "AC-09"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R03",
+      "requirement": "Live, exact versioned evidence with visible uncertainty",
+      "coverage": [
+        {
+          "feature": "GIT-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "MAP-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "SEC-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R04",
+      "requirement": "Control both application and system architecture",
+      "coverage": [
+        {
+          "feature": "ACT-01",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        },
+        {
+          "feature": "MAP-05",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07"
+          ]
+        },
+        {
+          "feature": "MAP-08",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R05",
+      "requirement": "Complete bidirectional implementation/verification/reconciliation",
+      "coverage": [
+        {
+          "feature": "ACT-04",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08",
+            "AC-09"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R06",
+      "requirement": "Direct code, English, and delegated control with fluid scope",
+      "coverage": [
+        {
+          "feature": "ACT-01",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        },
+        {
+          "feature": "ACT-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R07",
+      "requirement": "Follow actual behavior, manipulate structure, and exercise failures",
+      "coverage": [
+        {
+          "feature": "MAP-06",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        },
+        {
+          "feature": "MAP-07",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        },
+        {
+          "feature": "MAP-08",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        },
+        {
+          "feature": "ACT-04",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08",
+            "AC-09"
+          ]
+        },
+        {
+          "feature": "ACT-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R08",
+      "requirement": "Learn through participation; retain and defend understanding",
+      "coverage": [
+        {
+          "feature": "UX-04",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07"
+          ]
+        },
+        {
+          "feature": "REL-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08",
+            "AC-09"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R09",
+      "requirement": "Preserve and evolve taste, vision, UI, and UX",
+      "coverage": [
+        {
+          "feature": "ACT-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07"
+          ]
+        },
+        {
+          "feature": "ACT-06",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        },
+        {
+          "feature": "ACT-07",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R10",
+      "requirement": "Share inspectable understanding outside Mythic",
+      "coverage": [
+        {
+          "feature": "CFG-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "FMT-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R11",
+      "requirement": "Open, versioned format and contract mapped to Git",
+      "coverage": [
+        {
+          "feature": "FMT-01",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07"
+          ]
+        },
+        {
+          "feature": "FMT-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "FMT-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "FMT-04",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        },
+        {
+          "feature": "GIT-01",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R12",
+      "requirement": "External changes and stable identity beyond commits",
+      "coverage": [
+        {
+          "feature": "GIT-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "GIT-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R13",
+      "requirement": "Configurable attention and autonomy without needless interruption",
+      "coverage": [
+        {
+          "feature": "CFG-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "RUN-04",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R14",
+      "requirement": "Preserve parallel agent throughput and UI responsiveness",
+      "coverage": [
+        {
+          "feature": "RUN-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "RUN-04",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "RUN-06",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        },
+        {
+          "feature": "REL-01",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R15",
+      "requirement": "Local single-user operation with safe lifecycle recovery",
+      "coverage": [
+        {
+          "feature": "RUN-01",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "RUN-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07"
+          ]
+        },
+        {
+          "feature": "RUN-05",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        },
+        {
+          "feature": "REL-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R16",
+      "requirement": "Codex and Claude first, supported user-owned access",
+      "coverage": [
+        {
+          "feature": "CDX-01",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "CDX-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07"
+          ]
+        },
+        {
+          "feature": "CLD-01",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "CLD-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R17",
+      "requirement": "Open capability contract for broader model participation",
+      "coverage": [
+        {
+          "feature": "FMT-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R18",
+      "requirement": "Both new and existing projects without framework gates",
+      "coverage": [
+        {
+          "feature": "CFG-01",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "MAP-01",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "MAP-05",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R19",
+      "requirement": "Rust/GPUI and macOS/Linux; usable accessible input",
+      "coverage": [
+        {
+          "feature": "DSK-01",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "DSK-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "REL-04",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R20",
+      "requirement": "Secure execution and credential isolation",
+      "coverage": [
+        {
+          "feature": "SEC-01",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "SEC-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "SEC-04",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R21",
+      "requirement": "Authority revocation while execution continues",
+      "coverage": [
+        {
+          "feature": "SEC-05",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R22",
+      "requirement": "Provider-bound context privacy and hostile-instruction boundaries",
+      "coverage": [
+        {
+          "feature": "SEC-06",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R23",
+      "requirement": "Auditable history and honest integrity limits",
+      "coverage": [
+        {
+          "feature": "SEC-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "REL-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R24",
+      "requirement": "Safe correction, reversal, and conflict handling",
+      "coverage": [
+        {
+          "feature": "MAP-04",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08",
+            "AC-09"
+          ]
+        },
+        {
+          "feature": "GIT-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "ACT-05",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R25",
+      "requirement": "Discover UX without anchoring to familiar or rejected screens",
+      "coverage": [
+        {
+          "feature": "UX-01",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "UX-02",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "UX-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    },
+    {
+      "id": "R26",
+      "requirement": "Use Mythic to build Mythic, with capability release gates",
+      "coverage": [
+        {
+          "feature": "REL-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08",
+            "AC-09"
+          ]
+        },
+        {
+          "feature": "REL-04",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        }
+      ],
+      "status": "Specified; not implemented or validated"
+    }
+  ]
+}
