@@ -5,7 +5,7 @@
   "target": "main",
   "ledger": "refs/heads/factory/coordination",
   "stale_seconds": 1800,
-  "maintenance_paths": ["docs/alpha/", "docs/factory/", "docs/engineering/", "tools/factory/", ".github/workflows/factory.yml", ".github/workflows/factory-integration.yml", ".github/pull_request_template.md", ".editorconfig", "AGENTS.md", "CONTRIBUTING.md"],
+  "maintenance_paths": ["docs/alpha/", "docs/factory/", "docs/engineering/", "tools/factory/", ".github/workflows/factory.yml", ".github/workflows/factory-integration.yml", ".github/pull_request_template.md", ".editorconfig", "AGENTS.md", "SECURITY.md", "CONTRIBUTING.md"],
   "features": {
     "UX-01": {
       "issue": 18,
