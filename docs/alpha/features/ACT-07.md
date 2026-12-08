@@ -1,0 +1,104 @@
+# ACT-07: Annotate experienced alternatives with state and revision context
+
+## Outcome
+
+Critique of a real product experience is attached to the correct runtime state, revision, and decision.
+
+## Context
+
+Launching alternatives and recording subjective critique should be separate bounded implementations.
+
+Epic: [ACT](../epics/ACT/README.md). Release: [Alpha](../README.md).
+
+## Moat contribution
+
+Human judgment and retained understanding remain connected to the actual product rather than disposable agent transcripts.
+
+## Scope
+
+- Capture annotations against candidate build/runtime/state identities
+- Support optional captures with explicit live/recorded/simulated labels
+- Return from critique to relevant decision/source/model context
+
+## Acceptance Criteria
+
+### Happy paths
+
+- [ ] **AC-01:** An annotation created while exercising a candidate preserves its revision and selected state
+- [ ] **AC-02:** A capture is labeled by collection method and cannot be confused with a live runtime
+- [ ] **AC-03:** The user returns to associated decision/model context without reconstructing the investigation
+
+### Edge cases / unhappy paths
+
+- [ ] **AC-04:** A restarted candidate does not silently rebind earlier annotations to new state
+- [ ] **AC-05:** Unavailable recordings or source links retain provenance and availability markers
+- [ ] **AC-06:** Private runtime payloads are omitted/redacted under configured capture policy
+
+### Cross-cutting requirements
+
+- [ ] **AC-07:** Annotations are keyboard accessible and remain subjective judgments rather than implementation truth
+- [ ] **AC-08:** Capturing an opinion does not authorize execution or globally adopt it as a preference
+
+## Delivery boundary
+
+**Inputs:** Accepted, versioned outputs of ACT-06, MAP-04, UX-03, DSK-03.
+
+**Outputs:** Critique of a real product experience is attached to the correct runtime state, revision, and decision.
+
+**Ownership:** Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup.
+
+## Agent handoff
+
+**Readiness:** blocked · **Work type:** implementation
+
+Read [the pickup and Ready policy](../agent-handoff.md).
+
+### Read first
+
+- docs/alpha/README.md
+- docs/alpha/agent-handoff.md
+- docs/alpha/coverage.md
+- docs/alpha/epics/ACT/README.md
+- docs/alpha/features/ACT-07.md
+- CONTRIBUTING.md
+- src/README.md
+
+### Remaining blockers
+
+- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+
+### Prerequisite artifacts
+
+- ACT-06: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-04: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- UX-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- DSK-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+
+### Decision authority
+
+Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+
+### Completion and downstream handoff
+
+Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
+
+
+Direct successors: ACT-02, REL-03
+
+## Verification
+
+- Annotate two versions, restart one, and verify stable association after reload/export
+- Test capture denial, unavailable media, keyboard navigation, and source return
+- Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
+
+## Out of scope
+
+Process launch/cleanup, live team critique, global taste inference, or selecting an alternative automatically.
+
+## Linked dependencies
+
+- [ACT-06](ACT-06.md) — must satisfy its relevant contract before this feature is Ready.
+- [MAP-04](MAP-04.md) — must satisfy its relevant contract before this feature is Ready.
+- [UX-03](UX-03.md) — must satisfy its relevant contract before this feature is Ready.
+- [DSK-03](DSK-03.md) — must satisfy its relevant contract before this feature is Ready.

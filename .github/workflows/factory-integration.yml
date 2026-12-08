@@ -1,0 +1,43 @@
+name: Factory integration
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: PR number to recheck after reserving integration
+        required: true
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # Never check out or execute candidate code in this privileged workflow.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Build accepted coordinator
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup default 1.100.1
+          cargo build --manifest-path tools/factory/Cargo.toml --locked
+      - name: Validate with accepted coordinator
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pull_request }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          head=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
+          result=success
+          tools/factory/target/debug/mythic-factory check --pr "$PR_NUMBER" --head "$head" || result=failure
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$head" \
+            -f state="$result" -f context='factory/integration' \
+            -f description='Ownership, exact head/base, scope and acceptance evidence' \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          [[ "$result" == success ]]

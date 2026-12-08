@@ -1,0 +1,101 @@
+# MAP-04: Capture and revise decisions from ongoing work
+
+## Outcome
+
+Decisions emerging in conversation, direct manipulation, or delegated execution become inspectable records without silently promoting suggestions.
+
+## Context
+
+The initial discovery problem was decisions disappearing into chat. A storage schema alone does not supply decision capture or correct attribution.
+
+Epic: [MAP](../epics/MAP/README.md). Release: [Alpha](../README.md).
+
+## Moat contribution
+
+An open, inspectable history of why and how the product evolved compounds across providers and tools. Decisions emerging in conversation, direct manipulation, or delegated execution become inspectable records without silently promoting suggestions.
+
+## Scope
+
+- Implement explicit decision creation and agent-proposed capture from selected source events
+- Attach source excerpt/reference, actor, scope, alternatives, rationale, and authority
+- Support accept, reject, amend, and supersede transitions with history
+
+## Acceptance Criteria
+
+### Happy paths
+
+- [ ] **AC-01:** A human can capture a decision from text or a direct action and later inspect its exact source and scope
+- [ ] **AC-02:** An extracted suggestion remains proposed until explicitly adopted or legitimately made within recorded delegated authority
+- [ ] **AC-03:** A delegated decision records the agent, responsible user, effective contract, and authority basis
+- [ ] **AC-04:** Corrections preserve the earlier record and distinguish corrected attribution from changed intent
+
+### Edge cases / unhappy paths
+
+- [ ] **AC-05:** Silence, continuing a conversation, or closing a panel never counts as acceptance
+- [ ] **AC-06:** Conflicting, duplicate, or ambiguous extracted decisions are surfaced for reconciliation without silently replacing an existing decision
+- [ ] **AC-07:** An unavailable/private source retains a provenance/redaction marker without fabricating a quote
+
+### Cross-cutting requirements
+
+- [ ] **AC-08:** Capture is configurable; declining capture does not prevent unrelated execution, and missing rationale stays unknown
+- [ ] **AC-09:** The standalone export preserves decision state, source identity, authority basis, and supersession history
+
+## Delivery boundary
+
+**Inputs:** Accepted, versioned outputs of FMT-03, SEC-03.
+
+**Outputs:** Decisions emerging in conversation, direct manipulation, or delegated execution become inspectable records without silently promoting suggestions.
+
+**Ownership:** Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup.
+
+## Agent handoff
+
+**Readiness:** blocked · **Work type:** implementation
+
+Read [the pickup and Ready policy](../agent-handoff.md).
+
+### Read first
+
+- docs/alpha/README.md
+- docs/alpha/agent-handoff.md
+- docs/alpha/coverage.md
+- docs/alpha/epics/MAP/README.md
+- docs/alpha/features/MAP-04.md
+- CONTRIBUTING.md
+- src/README.md
+
+### Remaining blockers
+
+- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+
+### Prerequisite artifacts
+
+- FMT-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- SEC-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+
+### Decision authority
+
+Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+
+### Completion and downstream handoff
+
+Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
+
+
+Direct successors: MAP-02, ACT-07
+
+## Verification
+
+- Replay conversation fixtures with suggestions, explicit adoption, rejection, silence, and delegated decisions; assert states and attribution
+- Capture a direct manipulation decision, amend it, export, reopen, and trace both versions
+- Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
+
+## Out of scope
+
+Automatic inference of undocumented intent, hidden sentiment analysis, or team consensus workflows.
+
+## Linked dependencies
+
+- [FMT-03](FMT-03.md) — must satisfy its relevant contract before this feature is Ready.
+- [SEC-03](SEC-03.md) — must satisfy its relevant contract before this feature is Ready.

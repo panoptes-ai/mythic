@@ -12,5 +12,10 @@ Development changes are made on branches and merged into `main` through pull
 requests. External contributors do not need repository write access to report
 bugs.
 
+Maintainers and agents follow the [repository conventions](docs/engineering/repository-conventions.md)
+for casing, names, Conventional Commits and GitHub ticket references in branches,
+commits, PRs and comments. Use the pull request template and preserve existing work
+when adopting these conventions.
+
 This contribution policy does not change the software license or trademark
 policy. See [LICENSE](LICENSE) and [TRADEMARKS.md](TRADEMARKS.md).

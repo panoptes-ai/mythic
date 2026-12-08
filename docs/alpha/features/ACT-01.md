@@ -1,0 +1,104 @@
+# ACT-01: Author scoped change proposals across abstraction levels
+
+## Outcome
+
+The user can author and revise a change proposal through direct action or delegated interpretation while preserving intent and scope.
+
+## Context
+
+The alpha must not require choosing between code, architecture, natural language, and delegation.
+
+Epic: [ACT](../epics/ACT/README.md). Release: [Alpha](../README.md).
+
+## Moat contribution
+
+Human judgment and retained understanding remain connected to the actual product rather than disposable agent transcripts. This feature contributes by delivering: a user can express a precise edit or higher-level intent and switch control levels without losing context.
+
+## Scope
+
+- Implement proposal-authoring interactions selected by UX-03 for code, application/system architecture, behavior, and English intent
+- Record base state, target responsibilities, constraints, and delegated scope
+- Support edits and transitions between direct authoring and agent-proposed interpretation; ACT-04 owns execution and reconciliation
+
+## Acceptance Criteria
+
+### Happy paths
+
+- [ ] **AC-01:** A direct code edit becomes observable change evidence
+- [ ] **AC-02:** An architectural or behavior request becomes a proposal linked to intent and affected sources
+- [ ] **AC-03:** Application-level and system-level edits preserve distinct intended effects rather than becoming an untyped text request
+- [ ] **AC-04:** Switching between English, model manipulation, and direct code interaction retains the same proposal identity and scope
+
+### Edge cases / unhappy paths
+
+- [ ] **AC-05:** Ambiguous meaning stays explicit and asks only for consequential missing decisions
+- [ ] **AC-06:** A stale base or conflicting direct edit prevents silent application
+
+### Cross-cutting requirements
+
+- [ ] **AC-07:** Proposal authoring does not itself authorize execution, modify accepted intent, or imply verified implementation.
+- [ ] **AC-08:** Direct/delegated transitions preserve user focus and expose consequential ambiguity without demanding approval for already-delegated choices.
+
+## Delivery boundary
+
+**Inputs:** Accepted, versioned outputs of UX-03, DSK-03, MAP-02, RUN-02.
+
+**Outputs:** The user can author and revise a change proposal through direct action or delegated interpretation while preserving intent and scope.
+
+**Ownership:** Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup.
+
+## Agent handoff
+
+**Readiness:** blocked · **Work type:** implementation
+
+Read [the pickup and Ready policy](../agent-handoff.md).
+
+### Read first
+
+- docs/alpha/README.md
+- docs/alpha/agent-handoff.md
+- docs/alpha/coverage.md
+- docs/alpha/epics/ACT/README.md
+- docs/alpha/features/ACT-01.md
+- CONTRIBUTING.md
+- src/README.md
+
+### Remaining blockers
+
+- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+
+### Prerequisite artifacts
+
+- UX-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- DSK-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- RUN-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
+
+### Decision authority
+
+Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+
+### Completion and downstream handoff
+
+Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
+
+
+Direct successors: ACT-02, ACT-03, ACT-04
+
+## Verification
+
+- Run UX-03 examples end to end with deterministic fake adapters
+- Verify direct/delegated transitions preserve IDs, constraints, and unresolved assumptions
+- Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
+
+## Out of scope
+
+Applying/validating a proposal (ACT-04), undo (ACT-05), runtime previews (ACT-06), or a universal visual programming language.
+
+## Linked dependencies
+
+- [UX-03](UX-03.md) — must satisfy its relevant contract before this feature is Ready.
+- [DSK-03](DSK-03.md) — must satisfy its relevant contract before this feature is Ready.
+- [MAP-02](MAP-02.md) — must satisfy its relevant contract before this feature is Ready.
+- [RUN-02](RUN-02.md) — must satisfy its relevant contract before this feature is Ready.

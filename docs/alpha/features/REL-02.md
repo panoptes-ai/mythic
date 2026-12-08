@@ -1,0 +1,118 @@
+# REL-02: Verify recovery, portability, and authority end to end
+
+## Outcome
+
+The alpha can recover from realistic failures while preserving user work and truthful history.
+
+## Context
+
+The open-format and local-control promises must hold beyond happy paths.
+
+Epic: [REL](../epics/REL/README.md). Release: [Alpha](../README.md).
+
+## Moat contribution
+
+Daily use validates that understanding and control scale with agent throughput rather than becoming a bottleneck. This feature contributes by delivering: the alpha can recover from realistic failures while preserving user work and truthful history.
+
+## Scope
+
+- Exercise crash, disconnect, disk-full, metadata corruption, credential expiry, and external edits
+- Validate fresh-clone portability and version-pinned exports
+- Audit permission enforcement and credential leakage
+
+## Acceptance Criteria
+
+### Happy paths
+
+- [ ] **AC-01:** Fresh checkout and restart recover coherent state without requiring private chat history
+- [ ] **AC-02:** Documented recovery paths preserve source changes and report unknown execution honestly
+
+### Edge cases / unhappy paths
+
+- [ ] **AC-03:** Damaged evidence is not presented as verified
+- [ ] **AC-04:** Recovery cannot escalate authority or execute stored repository instructions
+
+### Cross-cutting requirements
+
+- [ ] **AC-05:** Fault results identify exact build, platform, authority mode, and expected/actual effects, including unresolved gaps.
+- [ ] **AC-06:** Recovery never silently deletes user work, grants broader authority, or marks unverifiable history intact.
+
+## Delivery boundary
+
+**Inputs:** Accepted, versioned outputs of CFG-01, CFG-02, CFG-03, CDX-02, CLD-02, SEC-03, SEC-05, SEC-06, ACT-05, RUN-05, FMT-04.
+
+**Outputs:** The alpha can recover from realistic failures while preserving user work and truthful history.
+
+**Ownership:** Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup.
+
+## Agent handoff
+
+**Readiness:** blocked · **Work type:** implementation
+
+Read [the pickup and Ready policy](../agent-handoff.md).
+
+### Read first
+
+- docs/alpha/README.md
+- docs/alpha/agent-handoff.md
+- docs/alpha/coverage.md
+- docs/alpha/epics/REL/README.md
+- docs/alpha/features/REL-02.md
+- CONTRIBUTING.md
+- src/README.md
+
+### Remaining blockers
+
+- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+
+### Prerequisite artifacts
+
+- CFG-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- CFG-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- CFG-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- CDX-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- CLD-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- SEC-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- SEC-05: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- SEC-06: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- ACT-05: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- RUN-05: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- FMT-04: pending accepted artifact, interface, and revision; issue closure is insufficient.
+
+### Decision authority
+
+Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+
+### Completion and downstream handoff
+
+Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
+
+
+Direct successors: REL-03
+
+## Verification
+
+- Run a reproducible fault-injection matrix on both OSes
+- Inspect artifacts and audit logs for correctness, secrets, and unresolved failures
+- Run cross-adapter context-egress and mid-execution revocation tests, including hostile source and derived output
+- Exercise undo after concurrent edits and record irreversible effects honestly
+- Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
+
+## Out of scope
+
+Enterprise compliance or guarantees against compromised host administrators.
+
+## Linked dependencies
+
+- [CFG-01](CFG-01.md) — must satisfy its relevant contract before this feature is Ready.
+- [CFG-02](CFG-02.md) — must satisfy its relevant contract before this feature is Ready.
+- [CFG-03](CFG-03.md) — must satisfy its relevant contract before this feature is Ready.
+- [CDX-02](CDX-02.md) — must satisfy its relevant contract before this feature is Ready.
+- [CLD-02](CLD-02.md) — must satisfy its relevant contract before this feature is Ready.
+- [SEC-03](SEC-03.md) — must satisfy its relevant contract before this feature is Ready.
+- [SEC-05](SEC-05.md) — must satisfy its relevant contract before this feature is Ready.
+- [SEC-06](SEC-06.md) — must satisfy its relevant contract before this feature is Ready.
+- [ACT-05](ACT-05.md) — must satisfy its relevant contract before this feature is Ready.
+- [RUN-05](RUN-05.md) — must satisfy its relevant contract before this feature is Ready.
+- [FMT-04](FMT-04.md) — must satisfy its relevant contract before this feature is Ready.

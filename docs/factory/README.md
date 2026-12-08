@@ -1,0 +1,305 @@
+# Mythic bootstrap factory
+
+This repository tool coordinates trusted agents building the alpha. It is not the
+Mythic runtime, a sandbox, or the proposed `.mythic` portable format. It borrows
+Panoptes Web's atomic ownership and deliberate integration model, adds explicit
+Ready handoffs, concrete path checks, and evidence-aware completion, and leaves
+the alpha's Rust and format discovery tickets intact.
+
+## Status and activation
+
+The implementation and tests are ready for review. Live pickup intentionally reads
+policy and handoffs from remote **main**, never the worker's proposed changes.
+Until this tooling and the alpha planning baseline merge, pickup fails closed.
+No task is claimed merely by installing the tooling. No agents are launched.
+
+Activate after review:
+
+1. Merge this tooling and its planning baseline through the repository's normal
+   review process. The initial rollout cannot validate itself with an already
+   installed factory gate; use the tests and review for this first merge.
+2. Require `factory/integration` and the Factory tests `test` job for subsequent
+   merges. Require current-main branches and restrict bypasses. Protect
+   `factory/coordination` against deletion/force-push while allowing ordinary
+   fast-forward writes. Confirm these settings actually work; shipping YAML does
+   not install branch rules.
+3. Supply Git, Rust 1.100.1 (verified toolchain), authenticated `gh` with repository write and Project
+   read access, and a clean independent branch/worktree per worker. Feature
+   tooling (Rust, GPUI dependencies, schema validator dependencies) comes from
+   that feature's handoff. Do not copy credentials into notes or evidence.
+4. Read `cargo run --manifest-path tools/factory/Cargo.toml --locked -- status`. Only UX-01, DSK-01 and FMT-01 have
+   prepared scopes. They still require live Ready status. Prepare later scopes
+   in reviewed policy changes after accepted predecessor handoffs land.
+
+Factory CI runs on Linux to keep bootstrap costs down. DSK-01 will add macOS CI
+with the GPUI desktop host; the product still targets macOS and Linux. A local
+pass is not evidence that CI, platform-specific alpha checks or branch rules passed.
+
+## Worker startup
+
+Create/select your own isolated worktree and branch at current `origin/main`.
+For new work, inspect status, choose an eligible candidate, create a branch using
+the [repository conventions](../engineering/repository-conventions.md), and claim
+that exact feature. For example, `feat/24-format-contract` pairs with
+`claim --feature FMT-01`. Selection is not ownership: another worker may win the
+claim first. Do not start implementation until the claim succeeds.
+The coordinator never renames, creates, switches, resets, or deletes your branch.
+Multiple conversations in the same worktree deliberately share one identity and
+must not implement separate tickets. Independent clones coordinate through the
+same origin ledger; different remotes do not share ownership.
+
+```sh
+cargo run --manifest-path tools/factory/Cargo.toml --locked -- status
+# After creating/selecting the correctly named branch; all pickup gates apply:
+cargo run --manifest-path tools/factory/Cargo.toml --locked -- claim --feature FMT-01
+```
+
+Automatic `claim` remains available for legacy workflows, but does not name or
+rename branches. New standard-named branches use explicit selection so their issue
+matches the claim. The naming convention is reviewed, not enforced by the current
+coordinator. Never rename an active claim's branch behind the ledger's back.
+
+The result names the feature, issue, branch, baseline, policy revision, packet
+digest, owned paths, reservations and ownership token. Save the token; pass it
+explicitly on mutations. It is a fencing value, not a secret or authentication
+credential. The authenticated GitHub actor and persistent Git-private worktree ID
+must also match. If the response is lost, inspect `status` for the retained claim;
+do not create a second worker to retry the same work.
+
+Wait for a successful claim before implementation. Read the claimed feature's
+[handoff](../alpha/agent-handoff.md). No automatic status change occurs in GitHub:
+the ledger is the execution authority and Project Ready is the pickup permission.
+An operator may project progress into the Project separately. The coordinator
+does not promote successors or interpret issue closure as accepted evidence.
+
+```sh
+cargo run --manifest-path tools/factory/Cargo.toml --locked -- heartbeat --feature FMT-01 --token TOKEN
+```
+
+Renew at least every 15 minutes. A claim is stale after 30 minutes without renewal,
+but **retains all reservations**. A long test run can renew the same owner after
+verification; a recovered/replaced token cannot integrate its old result.
+
+## Ownership and scope changes
+
+`policy.json` uses hierarchical logical `writes` and `reads`, plus exact files or
+directory prefixes in `paths`. Read/read overlap is allowed; a writer conflicts
+with any equal, ancestor or descendant reader/writer. Overlapping owned paths
+also conflict even if logical scopes have different names. There are no glob
+patterns or substring-prefix matches.
+
+Claims retain the policy they started with. New policy does not silently rewrite
+an active claim. Integration compares its feature packet and reservations with
+current main; changed/revoked grants require a new reviewed plan and claim.
+
+The initial features have independent outputs. Common planning documents are
+versioned inputs, not exclusive locks. Before updating successors in the shared
+alpha metadata, reserve the reviewed supplemental scope:
+
+```sh
+cargo run --manifest-path tools/factory/Cargo.toml --locked -- expand --feature FMT-01 --token TOKEN \
+  --scope handoffs --note 'Updating accepted FMT-01 artifacts in direct successors'
+```
+
+This adds `docs/alpha/` ownership atomically. It does not authorize changing other
+features' requirements or declaring decisions accepted. Other workers can continue
+their independent implementation, but a second metadata writer must wait. The
+bootstrap only adds reviewed scopes; it does not support arbitrary scope shrinking.
+If more ownership is needed, prepare a policy amendment in a separate maintenance
+PR, then explicitly hand off/reclaim work. Never narrow a declaration to evade a
+real conflict. Git diffs catch unreserved paths at integration, not at edit time.
+
+## Verification and integration
+
+Finish the candidate, rebase onto current main, commit it, and run the feature's
+verification. Preserve logs and manual/platform evidence outside the candidate
+when necessary to avoid circular references to its own commit. Prepare the JSON
+evidence packet described below in the worktree's Git-private directory or another
+untracked-outside-worktree location. An untracked evidence file inside the worktree
+will correctly make the candidate dirty.
+
+```sh
+cargo run --manifest-path tools/factory/Cargo.toml --locked -- integrate --feature FMT-01 --token TOKEN \
+  --evidence /absolute/path/outside/worktree/acceptance.json
+```
+
+Integration checks the exact branch, clean tree, current main ancestry, all changed
+paths (including deletions and both sides of renames), current contract/reservation,
+and complete acceptance evidence. It executes the feature's policy-pinned command
+vectors without a shell, and validates candidate roadmap metadata using the
+validator from accepted main. UX-01 has manual research procedures rather than an
+automated pass claim. DSK-01 runs formatting, workspace checking and headless core
+tests; FMT-01 runs its fixture validator. Manual macOS/Linux GUI and research
+procedures still need real evidence. Candidate test code executes locally with
+the worker's permissions; this bootstrap does not sandbox it.
+
+Only after verification does it atomically reserve the single integration slot.
+It rechecks head/base/ownership on CAS retry. Verification failure retains the
+claim without acquiring a new slot. A previous reservation remains tied to its old
+head; it cannot validate a changed candidate. Use `unintegrate` to release it.
+
+Push that exact head and open a PR with `Closes #<feature issue>`. The trusted-base
+workflow checks ownership, scope, current target and stored evidence without
+executing candidate code. If the PR already existed, rerun the workflow:
+
+```sh
+gh workflow run factory-integration.yml -f pull_request=PR_NUMBER
+```
+
+Any new commit or advancement of main requires a fresh integration. Keep the claim
+alive during review. To release only the integration slot:
+
+```sh
+cargo run --manifest-path tools/factory/Cargo.toml --locked -- unintegrate --feature FMT-01 --token TOKEN \
+  --note 'Review changes pending; retaining implementation ownership'
+```
+
+The check is point-in-time, not an atomic GitHub merge transaction. Required checks,
+strict current-base rules, restricted bypasses and trusted writers remain necessary.
+Local command receipts and supplied review links are not remote attestations.
+
+## Evidence packet and completion
+
+The following illustrates the structure, not passing evidence. Include **every**
+AC ID from the feature. `procedure` identifies the actual command or reproducible
+manual steps; `evidence` links immutable logs, fixtures, observations and environment.
+Do not put raw secrets, private transcripts or sensitive payloads in this packet:
+it is stored on the remote coordination branch.
+
+```json
+{
+  "version": 1,
+  "feature": "FMT-01",
+  "head": "exact candidate commit SHA",
+  "target": "exact main SHA used for verification",
+  "criteria": {
+    "AC-01": {
+      "result": "pass",
+      "procedure": "actual executed procedure and environment",
+      "evidence": "immutable evidence reference"
+    }
+  },
+  "review": {
+    "accepted_by": "maintainer identity",
+    "url": "explicit acceptance review reference"
+  },
+  "decisions": [],
+  "successors": {
+    "FMT-02": {
+      "artifact_url": "accepted immutable artifact reference",
+      "revision": "artifact revision",
+      "handoff_url": "updated successor packet reference",
+      "remaining_blockers": ["other prerequisite still pending"]
+    }
+  }
+}
+```
+
+Failed, missing, unknown or unexecuted AC results block integration. This schema
+checks coverage and references; a reviewer must assess their truth and authority.
+`decisions` is explicitly empty when no decisions changed; otherwise include the
+decision, status, authority and versioned reference. It does not define the future
+FMT record schema.
+
+Before completion, provide every direct successor entry. Update the actual
+repository/GitHub handoffs, retaining other blockers. Do not mark successors Ready.
+The completion packet must retain the accepted evidence used for integration;
+only successor handoff entries may be enriched afterward.
+
+```sh
+cargo run --manifest-path tools/factory/Cargo.toml --locked -- complete --feature FMT-01 --token TOKEN \
+  --pr PR_NUMBER --evidence /absolute/path/outside/worktree/acceptance.json \
+  --note 'Exact candidate merged; acceptance and successor references verified'
+```
+
+Completion verifies a merged same-repository PR to main with the claimed branch,
+exact reserved head and closing reference to the feature. It records evidence and
+releases ownership. It does not close issues, edit Project status or auto-promote
+successors. GitHub may close the issue when its PR merges; that alone is not factory
+completion. Keep the slot until completion, or use explicit release/handoff if the
+work needs a different owner. Completion references are structurally checked;
+semantic validation of successor updates remains a reviewer responsibility.
+
+## Recovery and maintenance
+
+To hand off unfinished work, first preserve/push useful commits, then:
+
+```sh
+cargo run --manifest-path tools/factory/Cargo.toml --locked -- release --feature FMT-01 --token TOKEN \
+  --note 'WIP commit/PR and remaining work references'
+```
+
+Release records a handoff; it never marks work Done or deletes files. An old worker
+must stop making changes. For a stale owner, inspect its worktree, processes, branch,
+PR and notes, stop the old process, and check out the preserved branch in the new
+workspace before recovery:
+
+```sh
+cargo run --manifest-path tools/factory/Cargo.toml --locked -- recover --feature FMT-01 --previous EXACT_OLD_TOKEN \
+  --note 'Old process stopped; preserved branch inspected; recovery rationale'
+```
+
+Recovery rotates the token and clears that feature's integration slot. It does not
+prove the old OS process stopped; killing/reaping processes belongs to the launcher
+now and SEC/RUN later. Never reclaim by deleting the ledger or force-pushing it.
+
+Factory/roadmap maintenance uses a separate branch and the explicit
+`factory:maintenance` PR label applied by a trusted maintainer. The trusted gate
+also requires every changed path to be on the accepted maintenance allowlist; a
+branch name alone never bypasses ownership. Maintenance still requires ordinary
+tests/review and cannot claim feature completion. Policy changes are evaluated by
+the old main policy; widening this exception requires its own prior reviewed change.
+The label is a cooperative trusted-writer control, not an independent authorization
+system. The gate rejects maintenance paths overlapping an active feature reservation,
+including `handoffs`. Maintainers still coordinate maintenance writers with one
+another; the maintenance exception does not acquire its own reservation.
+
+## State, limitations and migration
+
+The remote `factory/coordination` branch contains only versioned `state.json`.
+Each mutation commits on the observed head and uses a non-force push. A race loser
+reloads state and scheduling inputs. Only ledger pushes skip local Git hooks;
+application pushes keep their normal hooks. The latest 100 events are materialized;
+older events remain in Git history. This history is auditable under protected refs,
+not tamper-proof against repository administrators.
+
+The private `mythic-factory-id` file lives in each worktree's Git directory. Do not
+copy it to another active workspace. The factory works across separate clones and
+machines sharing origin, but mutations require network/GitHub availability. It has
+no offline reconciliation, provider orchestration, automatic heartbeats, runtime
+resource pool, or semantic conflict detector. Shared local test resources must be
+isolated explicitly by each feature until RUN resource scheduling is implemented.
+
+The Rust bootstrap lives in `tools/factory/`, with its own manifest and committed
+lockfile. Its headless library separates deterministic state transitions from
+Git/GitHub adapters and a thin CLI. This avoids preempting DSK-01's application
+workspace or FMT-01's format design. Its state and receipts are operational test
+cases, not accepted product interfaces. Reuse the library in the application after
+its contracts are accepted; keep a recovery CLI independent of GPUI.
+Future contracts should connect intent, decisions, architecture, authority and
+evidence, support configurable optimistic versus exclusive coordination, and expose
+invalidation without pausing unrelated workers. Candidate changes to that machinery
+must be evaluated by the previously accepted verifier and policy.
+
+## Verify the bootstrap
+
+```sh
+cargo fmt --manifest-path tools/factory/Cargo.toml --check
+cargo clippy --manifest-path tools/factory/Cargo.toml --locked --all-targets -- -D warnings
+cargo test --manifest-path tools/factory/Cargo.toml --locked
+cargo run --manifest-path tools/factory/Cargo.toml --locked -- validate-roadmap
+```
+
+Repository tooling, including roadmap validation, is Rust. The future FMT-01
+fixture checker is assigned to the isolated `tools/format-fixtures/` crate; its
+handoff explicitly requires implementing that command before it can run.
+Build once with `cargo build --manifest-path tools/factory/Cargo.toml --locked` to
+run `tools/factory/target/debug/mythic-factory` directly. All examples assume the
+repository root; the binary discovers its root when invoked from a subdirectory.
+`validate-roadmap` needs no Git/GitHub authentication and defaults to the current
+directory; use `--root /path/to/repository` to inspect a different tree. During
+integration the factory builds the validator from accepted main and applies it to
+the candidate's data; candidate code cannot weaken its own validation.
+
+Tests use disposable local Git remotes, real competing pushes, linked worktrees,
+and synthetic GitHub responses. They do not create live claims or mutate issues.

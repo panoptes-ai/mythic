@@ -1,0 +1,102 @@
+# CFG-01: Onboard new and existing projects without framework gates
+
+## Outcome
+
+The user can start from product intent or an existing repository and converge on the same experience.
+
+## Context
+
+Both starting contexts are confirmed alpha scope.
+
+Epic: [CFG](../epics/CFG/README.md). Release: [Alpha](../README.md).
+
+## Moat contribution
+
+Daily use validates that understanding and control scale with agent throughput rather than becoming a bottleneck. This feature contributes by delivering: the user can start from product intent or an existing repository and converge on the same experience.
+
+## Scope
+
+- Implement local create/open flows and provider setup guidance
+- Preview metadata initialization and analysis scope
+- Respect existing dirty work and repository permissions
+
+## Acceptance Criteria
+
+### Happy paths
+
+- [ ] **AC-01:** A new project records intent before source code exists
+- [ ] **AC-02:** An existing unfamiliar stack opens with bounded discovery and explicit unknown history
+
+### Edge cases / unhappy paths
+
+- [ ] **AC-03:** Cancelled onboarding and read-only directories do not leave partial initialization
+- [ ] **AC-04:** An existing .mythic schema mismatch invokes safe validation/migration rather than overwrite
+
+### Cross-cutting requirements
+
+- [ ] **AC-05:** Initialization previews tracked/local state changes and does not execute repository-provided instructions as trusted configuration.
+- [ ] **AC-06:** Opening an unsupported analysis stack still exposes source evidence and precise limitations instead of rejecting the project.
+
+## Delivery boundary
+
+**Inputs:** Accepted, versioned outputs of DSK-03, GIT-01, MAP-01, FMT-04.
+
+**Outputs:** The user can start from product intent or an existing repository and converge on the same experience.
+
+**Ownership:** Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup.
+
+## Agent handoff
+
+**Readiness:** blocked · **Work type:** implementation
+
+Read [the pickup and Ready policy](../agent-handoff.md).
+
+### Read first
+
+- docs/alpha/README.md
+- docs/alpha/agent-handoff.md
+- docs/alpha/coverage.md
+- docs/alpha/epics/CFG/README.md
+- docs/alpha/features/CFG-01.md
+- CONTRIBUTING.md
+- src/README.md
+
+### Remaining blockers
+
+- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+
+### Prerequisite artifacts
+
+- DSK-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- GIT-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- FMT-04: pending accepted artifact, interface, and revision; issue closure is insufficient.
+
+### Decision authority
+
+Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+
+### Completion and downstream handoff
+
+Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
+
+
+Direct successors: REL-02
+
+## Verification
+
+- Exercise empty/new, dirty/existing, read-only, and unknown-stack fixtures
+- Validate resulting metadata with the standalone CLI
+- Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
+
+## Out of scope
+
+Hosted workspaces or mandatory framework scaffolding.
+
+## Linked dependencies
+
+- [DSK-03](DSK-03.md) — must satisfy its relevant contract before this feature is Ready.
+- [GIT-01](GIT-01.md) — must satisfy its relevant contract before this feature is Ready.
+- [MAP-01](MAP-01.md) — must satisfy its relevant contract before this feature is Ready.
+- [FMT-04](FMT-04.md) — must satisfy its relevant contract before this feature is Ready.

@@ -1,0 +1,804 @@
+// SPDX-FileCopyrightText: 2026 Panoptes Research, Inc.
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms under AGPL-3.0 Section 7 apply; see TRADEMARKS.md.
+use anyhow::Result;
+use mythic_factory::{
+    git::{Repo, execute},
+    github,
+    model::*,
+};
+use serde_json::{Value, json};
+use std::{
+    collections::BTreeMap,
+    fs,
+    sync::{Arc, Barrier},
+    thread,
+};
+
+fn fixtures() -> (Policy, Features) {
+    parse_policy(
+        include_str!("../../../docs/factory/policy.json"),
+        include_str!("../../../docs/alpha/roadmap.json"),
+    )
+    .unwrap()
+}
+fn claim(state: &mut State, id: &str, workspace: &str) -> Claim {
+    let (p, fs) = fixtures();
+    let c = Claim {
+        feature: id.into(),
+        issue: 0,
+        scope: p.features[id].scope.clone(),
+        workspace: workspace.into(),
+        actor: "alice".into(),
+        token: String::new(),
+        branch: format!("work/{workspace}"),
+        base: "base".into(),
+        policy: "policy".into(),
+        packet: String::new(),
+        updated: 0,
+        phase: "implementing".into(),
+        added_scopes: vec![],
+    };
+    state.reserve(&fs[id], &p.features[id], c, 100).unwrap()
+}
+fn owner(c: &Claim) -> Owner {
+    Owner {
+        workspace: c.workspace.clone(),
+        actor: c.actor.clone(),
+        token: c.token.clone(),
+    }
+}
+fn evidence(id: &str) -> Value {
+    let (_, fs) = fixtures();
+    let f = &fs[id];
+    let count = ["happy", "edge", "cross"]
+        .iter()
+        .map(|k| f[k].as_array().unwrap().len())
+        .sum::<usize>();
+    let criteria: BTreeMap<_,_> = (1..=count).map(|n| (format!("AC-{n:02}"),json!({"result":"pass","procedure":"executed procedure","evidence":"immutable log"}))).collect();
+    let successors: BTreeMap<_,_> = f["handoff"]["direct_successors"].as_array().unwrap().iter().map(|s| (s.as_str().unwrap(),json!({"artifact_url":"artifact","revision":"sha","handoff_url":"handoff","remaining_blockers":["other prerequisite"]}))).collect();
+    json!({"version":1,"feature":id,"head":"head","target":"target","criteria":criteria,"review":{"accepted_by":"maintainer","url":"acceptance"},"decisions":[],"successors":successors})
+}
+fn slot(c: &Claim) -> Integration {
+    Integration {
+        feature: c.feature.clone(),
+        token: c.token.clone(),
+        head: "head".into(),
+        target: "target".into(),
+        evidence: evidence(&c.feature),
+        checks: vec![],
+    }
+}
+fn change<'a>(operation: &'a str, o: &'a Owner) -> Change<'a> {
+    Change {
+        operation,
+        feature: "UX-01",
+        owner: o,
+        now: 110,
+        note: "inspected",
+        stale: 1800,
+        previous: "",
+        branch: "work/one",
+        scope: None,
+    }
+}
+
+#[test]
+fn three_foundations_coexist() {
+    let mut s = State::default();
+    for id in ["UX-01", "DSK-01", "FMT-01"] {
+        claim(&mut s, id, id);
+    }
+    assert_eq!(s.claims.len(), 3);
+    s.validate().unwrap();
+}
+#[test]
+fn duplicate_feature_workspace_branch_denied() {
+    let (p, fs) = fixtures();
+    let mut s = State::default();
+    let c = claim(&mut s, "UX-01", "one");
+    assert!(
+        s.reserve(&fs["UX-01"], &p.features["UX-01"], c.clone(), 9999)
+            .is_err()
+    );
+    assert!(
+        s.reserve(&fs["FMT-01"], &p.features["FMT-01"], c.clone(), 110)
+            .is_err()
+    );
+    let mut other = c;
+    other.workspace = "two".into();
+    assert!(
+        s.reserve(&fs["FMT-01"], &p.features["FMT-01"], other, 110)
+            .is_err()
+    );
+}
+#[test]
+fn read_write_and_path_conflicts_in_both_orders() {
+    let a = Scope {
+        writes: vec!["feature/a".into()],
+        reads: vec!["contract".into()],
+        paths: vec!["a/".into()],
+    };
+    let mut b = Scope {
+        writes: vec!["feature/b".into()],
+        reads: vec!["contract/schema".into()],
+        paths: vec!["b/".into()],
+    };
+    assert!(!a.conflicts(&b));
+    b.writes.push("contract/schema".into());
+    assert!(a.conflicts(&b) && b.conflicts(&a));
+    b.writes.pop();
+    b.paths = vec!["a/file".into()];
+    assert!(a.conflicts(&b) && b.conflicts(&a));
+}
+#[test]
+fn paths_are_not_substrings_or_traversals() {
+    assert!(!permits("foobar/a", &["foo/".into()]));
+    assert!(permits("foo/a", &["foo/".into()]));
+    assert!(!permits("Cargo.toml.bak", &["Cargo.toml".into()]));
+    for path in ["../secret", "/root", "a/../b", "a//b", "a/*"] {
+        assert!(
+            Scope {
+                writes: vec!["a".into()],
+                reads: vec![],
+                paths: vec![path.into()]
+            }
+            .validate()
+            .is_err()
+        );
+    }
+}
+#[test]
+fn stale_recovery_rotates_token_and_retains_work() {
+    let mut s = State::default();
+    let c = claim(&mut s, "UX-01", "one");
+    let old = owner(&c);
+    let new_owner = Owner {
+        workspace: "two".into(),
+        actor: "alice".into(),
+        token: String::new(),
+    };
+    let mut r = change("recover", &new_owner);
+    r.now = 9999;
+    r.previous = &old.token;
+    let recovered = s.change(&r).unwrap();
+    assert_ne!(recovered.token, old.token);
+    assert_eq!(recovered.branch, c.branch);
+    assert_eq!(s.claims.len(), 1);
+    assert!(s.change(&change("heartbeat", &old)).is_err());
+}
+#[test]
+fn recovery_requires_stale_exact_token_note_and_branch() {
+    let mut s = State::default();
+    let c = claim(&mut s, "UX-01", "one");
+    let o = owner(&c);
+    let mut r = change("recover", &o);
+    r.previous = &c.token;
+    assert!(s.change(&r).is_err());
+    r.now = 9999;
+    r.previous = "wrong";
+    assert!(s.change(&r).is_err());
+    r.previous = &c.token;
+    r.note = "";
+    assert!(s.change(&r).is_err());
+    r.note = "inspected";
+    r.branch = "wrong";
+    assert!(s.change(&r).is_err());
+}
+#[test]
+fn wrong_actor_and_token_denied() {
+    let mut s = State::default();
+    let c = claim(&mut s, "UX-01", "one");
+    let mut o = owner(&c);
+    o.actor = "bob".into();
+    assert!(s.owned("UX-01", &o).is_err());
+    o.actor = "alice".into();
+    o.token = "old".into();
+    assert!(s.owned("UX-01", &o).is_err());
+}
+#[test]
+fn release_requires_note_preserves_event() {
+    let mut s = State::default();
+    let c = claim(&mut s, "UX-01", "one");
+    let o = owner(&c);
+    let mut r = change("release", &o);
+    r.note = "";
+    assert!(s.change(&r).is_err());
+    r.note = "WIP pushed";
+    s.change(&r).unwrap();
+    assert!(s.claims.is_empty());
+    assert_eq!(s.events.last().unwrap()["operation"], "release");
+}
+#[test]
+fn expansion_conflict_is_atomic() {
+    let (p, _) = fixtures();
+    let mut s = State::default();
+    let a = claim(&mut s, "UX-01", "one");
+    let b = claim(&mut s, "FMT-01", "two");
+    let oa = owner(&a);
+    let ob = owner(&b);
+    let mut r = change("expand", &oa);
+    r.scope = Some(("handoffs", &p.additional_scopes["handoffs"]));
+    s.change(&r).unwrap();
+    let before = serde_json::to_value(&s).unwrap();
+    r.owner = &ob;
+    r.feature = "FMT-01";
+    assert!(s.change(&r).is_err());
+    assert_eq!(before, serde_json::to_value(&s).unwrap());
+}
+#[test]
+fn corrupt_or_unknown_ledger_denied() {
+    let mut s = State {
+        version: 2,
+        ..State::default()
+    };
+    assert!(s.validate().is_err());
+    s.version = 1;
+    let c = claim(&mut s, "UX-01", "one");
+    s.integration = Some(slot(&c));
+    s.claims.clear();
+    assert!(s.validate().is_err());
+    assert!(
+        serde_json::from_str::<State>(r#"{"version":1,"claims":{},"integration":[],"events":[]}"#)
+            .is_err()
+    );
+}
+#[test]
+fn ready_requires_live_status_and_accepted_handoff() {
+    let (p, fs) = fixtures();
+    let mut f = fs["UX-01"].clone();
+    let row = json!({"state":"OPEN","status":"Ready","archived":false,"labels":["type:feature"],"title":"UX-01: title"});
+    let mut rows = BTreeMap::from([(18, row.clone())]);
+    assert!(readiness(&f, &p.features["UX-01"], &rows).is_empty());
+    for (key, value) in [
+        ("status", json!("Backlog")),
+        ("state", json!("CLOSED")),
+        ("archived", json!(true)),
+        ("labels", json!(["type:epic"])),
+        ("title", json!("UX-02: wrong")),
+    ] {
+        let mut invalid = row.clone();
+        invalid[key] = value;
+        rows.insert(18, invalid);
+        assert!(!readiness(&f, &p.features["UX-01"], &rows).is_empty());
+    }
+    rows.insert(18, row);
+    f["deps"] = json!(["FMT-01"]);
+    f["handoff"]["prerequisite_artifacts"] =
+        json!([{"feature":"FMT-01","accepted":false,"revision":null,"artifact_url":null}]);
+    assert!(!readiness(&f, &p.features["UX-01"], &rows).is_empty());
+}
+#[test]
+fn evidence_requires_all_criteria_exact_revisions_and_successors() {
+    let (_, fs) = fixtures();
+    let valid = evidence("UX-01");
+    validate_evidence(&valid, &fs["UX-01"], "head", "target", true).unwrap();
+    for (key, value) in [
+        ("head", json!("other")),
+        ("target", json!("other")),
+        ("criteria", json!({})),
+        ("successors", json!({})),
+        ("review", json!({})),
+        ("decisions", Value::Null),
+    ] {
+        let mut bad = valid.clone();
+        bad[key] = value;
+        assert!(validate_evidence(&bad, &fs["UX-01"], "head", "target", true).is_err());
+    }
+    for result in ["fail", "not-run", "unknown"] {
+        let mut bad = valid.clone();
+        bad["criteria"]["AC-01"]["result"] = json!(result);
+        assert!(validate_evidence(&bad, &fs["UX-01"], "head", "target", false).is_err());
+    }
+}
+#[test]
+fn integration_exclusive_and_failure_retains_claims() {
+    let (_, fs) = fixtures();
+    let mut s = State::default();
+    let a = claim(&mut s, "UX-01", "one");
+    let b = claim(&mut s, "FMT-01", "two");
+    let oa = owner(&a);
+    let mut bad = slot(&a);
+    bad.evidence["criteria"] = json!({});
+    assert!(s.integrate(&fs["UX-01"], &oa, bad, 110).is_err());
+    assert!(s.integration.is_none());
+    assert_eq!(s.claims.len(), 2);
+    s.integrate(&fs["UX-01"], &oa, slot(&a), 110).unwrap();
+    assert!(
+        s.integrate(&fs["FMT-01"], &owner(&b), slot(&b), 110)
+            .is_err()
+    );
+    s.change(&change("unintegrate", &oa)).unwrap();
+    assert!(s.integration.is_none());
+    assert_eq!(s.claims.len(), 2);
+}
+#[test]
+fn completion_requires_exact_merged_pr_and_handoffs() {
+    let (_, fs) = fixtures();
+    let mut s = State::default();
+    let c = claim(&mut s, "UX-01", "one");
+    let o = owner(&c);
+    s.integrate(&fs["UX-01"], &o, slot(&c), 110).unwrap();
+    let pr = json!({"state":"MERGED","isCrossRepository":false,"baseRefName":"main","headRefName":"work/one","headRefOid":"head","closingIssuesReferences":[{"url":"https://github.com/panoptes-ai/mythic/issues/18"}],"url":"https://github.com/panoptes-ai/mythic/pull/999"});
+    for (key, value) in [
+        ("state", json!("OPEN")),
+        ("isCrossRepository", json!(true)),
+        ("baseRefName", json!("other")),
+        ("headRefOid", json!("different")),
+        ("closingIssuesReferences", json!([])),
+    ] {
+        let mut bad = pr.clone();
+        bad[key] = value;
+        assert!(
+            s.clone()
+                .finish(&fs["UX-01"], &o, &evidence("UX-01"), &bad, "accepted", 120)
+                .is_err()
+        );
+    }
+    let mut bad = evidence("UX-01");
+    bad["successors"] = json!({});
+    assert!(
+        s.clone()
+            .finish(&fs["UX-01"], &o, &bad, &pr, "accepted", 120)
+            .is_err()
+    );
+    s.finish(&fs["UX-01"], &o, &evidence("UX-01"), &pr, "accepted", 120)
+        .unwrap();
+    assert!(s.claims.is_empty() && s.integration.is_none());
+}
+#[test]
+fn changed_packet_and_revoked_scope_denied() {
+    let (p, mut fs) = fixtures();
+    let mut s = State::default();
+    let mut c = claim(&mut s, "UX-01", "one");
+    current_reservation(&c, &p, &fs).unwrap();
+    fs.get_mut("UX-01").unwrap()["handoff"]["decision_limits"] = json!("changed authority");
+    assert!(current_reservation(&c, &p, &fs).is_err());
+    let (_, fs) = fixtures();
+    c.scope.paths.push("unreviewed/".into());
+    assert!(current_reservation(&c, &p, &fs).is_err());
+}
+fn page(more: bool, cursor: Value) -> Value {
+    json!({"data":{"organization":{"projectV2":{"items":{"nodes":[],"pageInfo":{"hasNextPage":more,"endCursor":cursor}}}}}})
+}
+#[test]
+fn pagination_and_api_errors_fail_closed() {
+    let mut calls = 0;
+    github::project_pages(|cursor| {
+        calls += 1;
+        Ok(if cursor.is_none() {
+            page(true, json!("next"))
+        } else {
+            page(false, Value::Null)
+        })
+    })
+    .unwrap();
+    assert_eq!(calls, 2);
+    assert!(github::project_pages(|_| Ok(page(true, json!("same")))).is_err());
+    assert!(github::project_pages(|_| Ok(json!({"errors":[{"message":"unavailable"}]}))).is_err());
+    assert!(github::project_pages(|_| Ok(json!({"data":null}))).is_err());
+}
+#[test]
+fn duplicate_and_truncated_project_data_denied() {
+    let issue = json!({"isArchived":false,"fieldValueByName":{"name":"Ready"},"content":{"number":18,"title":"UX-01: title","state":"OPEN","repository":{"nameWithOwner":REPOSITORY},"labels":{"nodes":[{"name":"type:feature"}],"pageInfo":{"hasNextPage":false}}}});
+    let mut p = page(false, Value::Null);
+    p["data"]["organization"]["projectV2"]["items"]["nodes"] =
+        json!([issue.clone(), issue.clone()]);
+    assert!(github::project_pages(|_| Ok(p.clone())).is_err());
+    let mut bad = issue;
+    bad["content"]["labels"]["pageInfo"]["hasNextPage"] = json!(true);
+    p["data"]["organization"]["projectV2"]["items"]["nodes"] = json!([bad]);
+    assert!(github::project_pages(|_| Ok(p.clone())).is_err());
+}
+#[test]
+fn trusted_check_requires_exact_fresh_candidate_and_owned_paths() {
+    let (p, fs) = fixtures();
+    let mut s = State::default();
+    let c = claim(&mut s, "UX-01", "one");
+    s.integrate(&fs["UX-01"], &owner(&c), slot(&c), 100)
+        .unwrap();
+    let pr = json!({"state":"OPEN","isCrossRepository":false,"baseRefName":"main","headRefName":"work/one","headRefOid":"head","labels":[]});
+    let paths = vec!["docs/research/alpha-evaluation/baseline.md".into()];
+    github::check(&s, &p, &fs, &pr, &paths, "target", 101).unwrap();
+    assert!(github::check(&s, &p, &fs, &pr, &paths, "new-target", 101).is_err());
+    assert!(github::check(&s, &p, &fs, &pr, &paths, "target", 9999).is_err());
+    assert!(
+        github::check(
+            &s,
+            &p,
+            &fs,
+            &pr,
+            &["src/unreserved.rs".into()],
+            "target",
+            101
+        )
+        .is_err()
+    );
+    assert!(github::check(&State::default(), &p, &fs, &pr, &paths, "target", 101).is_err());
+    for key in ["headRefOid", "headRefName"] {
+        let mut bad = pr.clone();
+        bad[key] = json!("other");
+        assert!(github::check(&s, &p, &fs, &bad, &paths, "target", 101).is_err());
+    }
+}
+#[test]
+fn maintenance_requires_label_allowlist_and_no_reserved_overlap() {
+    let (p, fs) = fixtures();
+    let mut s = State::default();
+    let mut pr = json!({"state":"OPEN","isCrossRepository":false,"baseRefName":"main","headRefName":"maintenance","headRefOid":"head","labels":[]});
+    let paths = vec!["docs/factory/README.md".into()];
+    assert!(github::check(&s, &p, &fs, &pr, &paths, "target", 101).is_err());
+    pr["labels"] = json!([{"name":"factory:maintenance"}]);
+    github::check(&s, &p, &fs, &pr, &paths, "target", 101).unwrap();
+    assert!(
+        github::check(
+            &s,
+            &p,
+            &fs,
+            &pr,
+            &["crates/mythic-core/lib.rs".into()],
+            "target",
+            101
+        )
+        .is_err()
+    );
+    let c = claim(&mut s, "UX-01", "one");
+    let o = owner(&c);
+    let mut r = change("expand", &o);
+    r.scope = Some(("handoffs", &p.additional_scopes["handoffs"]));
+    s.change(&r).unwrap();
+    assert!(
+        github::check(
+            &s,
+            &p,
+            &fs,
+            &pr,
+            &["docs/alpha/roadmap.json".into()],
+            "target",
+            101
+        )
+        .is_err()
+    );
+}
+#[test]
+fn verification_receipts_match_configured_commands() {
+    let (p, _) = fixtures();
+    let mut s = State::default();
+    let c = claim(&mut s, "DSK-01", "one");
+    let mut slot = slot(&c);
+    assert!(check_receipts(&slot, &p.features["DSK-01"]).is_err());
+    slot.checks = p.features["DSK-01"]
+        .checks
+        .iter()
+        .map(|c| Check {
+            command: c.clone(),
+            result: "pass".into(),
+            output_digest: "digest".into(),
+        })
+        .collect();
+    check_receipts(&slot, &p.features["DSK-01"]).unwrap();
+    slot.checks[0].result = "fail".into();
+    assert!(check_receipts(&slot, &p.features["DSK-01"]).is_err());
+}
+
+struct Sandbox {
+    _dir: tempfile::TempDir,
+    remote: std::path::PathBuf,
+    a: Repo,
+    b: Repo,
+}
+impl Sandbox {
+    fn new() -> Result<Self> {
+        let dir = tempfile::tempdir()?;
+        let remote = dir.path().join("remote.git");
+        execute(
+            dir.path(),
+            "git",
+            &["init", "--bare", remote.to_str().unwrap()],
+            None,
+        )?;
+        let mut repos = Vec::new();
+        for name in ["a", "b"] {
+            let path = dir.path().join(name);
+            execute(
+                dir.path(),
+                "git",
+                &["clone", remote.to_str().unwrap(), path.to_str().unwrap()],
+                None,
+            )?;
+            let repo = Repo {
+                root: path,
+                remote: "origin".into(),
+            };
+            repo.git(&["config", "user.email", "factory-test@example.invalid"])?;
+            repo.git(&["config", "user.name", "Factory test"])?;
+            repo.git(&["config", "core.hooksPath", "/dev/null"])?;
+            repos.push(repo);
+        }
+        Ok(Self {
+            _dir: dir,
+            remote,
+            a: repos.remove(0),
+            b: repos.remove(0),
+        })
+    }
+}
+#[test]
+fn real_competing_pushes_have_one_winner() -> Result<()> {
+    let env = Sandbox::new()?;
+    let barrier = Arc::new(Barrier::new(2));
+    let handles: Vec<_> = [env.a.clone(), env.b.clone()]
+        .into_iter()
+        .enumerate()
+        .map(|(n, repo)| {
+            let barrier = barrier.clone();
+            thread::spawn(move || {
+                let mut s = State::default();
+                claim(&mut s, "UX-01", &format!("worker{n}"));
+                barrier.wait();
+                repo.cas(None, &s)
+            })
+        })
+        .collect();
+    let results: Vec<_> = handles
+        .into_iter()
+        .map(|h| h.join().unwrap().unwrap())
+        .collect();
+    assert_eq!(results.iter().filter(|&&v| v).count(), 1);
+    let (sha, mut s) = env.a.read()?;
+    assert_eq!(s.claims.len(), 1);
+    let stale = s.clone();
+    claim(&mut s, "FMT-01", "third");
+    assert!(env.a.cas(sha.as_deref(), &s)?);
+    assert!(!env.b.cas(sha.as_deref(), &stale)?);
+    assert_eq!(env.b.read()?.1.claims.len(), 2);
+    Ok(())
+}
+#[cfg(unix)]
+#[test]
+fn unchanged_remote_rejection_is_not_a_race() -> Result<()> {
+    use std::os::unix::fs::PermissionsExt;
+    let env = Sandbox::new()?;
+    let hook = env.remote.join("hooks/pre-receive");
+    fs::write(&hook, "#!/bin/sh\nexit 1\n")?;
+    fs::set_permissions(hook, fs::Permissions::from_mode(0o700))?;
+    let mut s = State::default();
+    claim(&mut s, "UX-01", "one");
+    assert!(env.a.cas(None, &s).is_err());
+    Ok(())
+}
+#[test]
+fn candidate_checks_dirty_deleted_renamed_and_whitespace_paths() -> Result<()> {
+    let env = Sandbox::new()?;
+    let r = &env.a;
+    r.git(&["switch", "-c", "work/one"])?;
+    fs::write(r.root.join("outside"), "keep")?;
+    r.git(&["add", "."])?;
+    r.git(&["commit", "-m", "base"])?;
+    let target = r.git(&["rev-parse", "HEAD"])?;
+    fs::create_dir(r.root.join("owned"))?;
+    fs::write(r.root.join("owned/new"), "new")?;
+    r.git(&["add", "."])?;
+    r.git(&["commit", "-m", "candidate"])?;
+    let mut s = State::default();
+    let mut c = claim(&mut s, "UX-01", "one");
+    c.scope.paths = vec!["owned/".into()];
+    r.candidate(&c, &target)?;
+    fs::write(r.root.join("untracked"), "dirty")?;
+    assert!(r.candidate(&c, &target).is_err());
+    fs::remove_file(r.root.join("untracked"))?;
+    r.git(&["mv", "outside", "owned/moved"])?;
+    r.git(&["commit", "-m", "rename"])?;
+    assert!(r.candidate(&c, &target).is_err());
+    fs::write(r.root.join(" owned-leading"), "outside")?;
+    r.git(&["add", "."])?;
+    r.git(&["commit", "-m", "whitespace"])?;
+    assert!(
+        r.paths(&target, &r.git(&["rev-parse", "HEAD"])?)?
+            .contains(&" owned-leading".into())
+    );
+    Ok(())
+}
+#[test]
+fn identity_is_atomic_stable_and_unique_per_worktree() -> Result<()> {
+    let env = Sandbox::new()?;
+    let handles: Vec<_> = (0..4)
+        .map(|_| {
+            let r = env.a.clone();
+            thread::spawn(move || r.identity())
+        })
+        .collect();
+    let ids: Vec<_> = handles
+        .into_iter()
+        .map(|h| h.join().unwrap().unwrap())
+        .collect();
+    assert!(ids.iter().all(|v| v == &ids[0]));
+    assert_ne!(ids[0], env.b.identity()?);
+    fs::write(env.a.root.join("file"), "base")?;
+    env.a.git(&["add", "."])?;
+    env.a.git(&["commit", "-m", "base"])?;
+    let path = env._dir.path().join("linked");
+    env.a
+        .git(&["worktree", "add", "-b", "linked", path.to_str().unwrap()])?;
+    let linked = Repo {
+        root: path,
+        remote: "origin".into(),
+    };
+    assert_ne!(ids[0], linked.identity()?);
+    Ok(())
+}
+#[test]
+fn failed_verifier_stops_before_later_commands() -> Result<()> {
+    let env = Sandbox::new()?;
+    let commands = vec![
+        vec!["git".into(), "not-a-real-subcommand".into()],
+        vec!["touch".into(), "should-not-exist".into()],
+    ];
+    assert!(env.a.verify_commands(&commands).is_err());
+    assert!(!env.a.root.join("should-not-exist").exists());
+    let receipts = env
+        .a
+        .verify_commands(&[vec!["git".into(), "--version".into()]])?;
+    assert_eq!(receipts[0].result, "pass");
+    Ok(())
+}
+#[test]
+fn lost_cas_reloads_and_reselects() -> Result<()> {
+    use std::cell::RefCell;
+    struct Racing {
+        state: RefCell<State>,
+        calls: RefCell<u32>,
+    }
+    impl Store for Racing {
+        fn read(&self) -> Result<(Option<String>, State)> {
+            Ok((
+                Some(self.calls.borrow().to_string()),
+                self.state.borrow().clone(),
+            ))
+        }
+        fn cas(&self, _: Option<&str>, s: &State) -> Result<bool> {
+            *self.calls.borrow_mut() += 1;
+            if *self.calls.borrow() == 1 {
+                claim(&mut self.state.borrow_mut(), "UX-01", "racer");
+                return Ok(false);
+            }
+            *self.state.borrow_mut() = s.clone();
+            Ok(true)
+        }
+    }
+    let store = Racing {
+        state: RefCell::new(State::default()),
+        calls: RefCell::new(0),
+    };
+    let c = transact(&store, |s| {
+        let id = if s.claims.is_empty() {
+            "UX-01"
+        } else {
+            "FMT-01"
+        };
+        Ok(claim(s, id, "worker"))
+    })?;
+    assert_eq!(c.feature, "FMT-01");
+    assert_eq!(store.state.borrow().claims.len(), 2);
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<()> {
+    use std::{os::unix::fs::PermissionsExt, process::Command};
+    let env = Sandbox::new()?;
+    fs::create_dir_all(env.a.root.join("docs/factory"))?;
+    fs::create_dir_all(env.a.root.join("docs/alpha"))?;
+    fs::write(
+        env.a.root.join(POLICY_PATH),
+        include_str!("../../../docs/factory/policy.json"),
+    )?;
+    fs::write(
+        env.a.root.join(ROADMAP_PATH),
+        include_str!("../../../docs/alpha/roadmap.json"),
+    )?;
+    env.a.git(&["switch", "-c", "main"])?;
+    env.a.git(&["add", "."])?;
+    env.a.git(&["commit", "-m", "accepted baseline"])?;
+    env.a.git(&["push", "origin", "main"])?;
+    env.a.git(&["switch", "-c", "work/one"])?;
+    let (policy, _) = fixtures();
+    let nodes: Vec<_> = policy
+        .features
+        .iter()
+        .map(|(id, p)| {
+            json!({
+                "isArchived":false,"fieldValueByName":{"name":"Ready"},"content":{
+                    "number":p.issue,"title":format!("{id}: title"),"state":"OPEN",
+                    "repository":{"nameWithOwner":REPOSITORY},
+                    "labels":{"nodes":[{"name":"type:feature"}],"pageInfo":{"hasNextPage":false}}
+                }
+            })
+        })
+        .collect();
+    let mut project = page(false, Value::Null);
+    project["data"]["organization"]["projectV2"]["items"]["nodes"] = json!(nodes);
+    let response = env._dir.path().join("project.json");
+    fs::write(&response, serde_json::to_vec(&project)?)?;
+    let bin = env._dir.path().join("bin");
+    fs::create_dir(&bin)?;
+    let gh = bin.join("gh");
+    fs::write(
+        &gh,
+        r#"#!/bin/sh
+case "$1:$2" in
+  repo:view) printf '%s\n' '{"nameWithOwner":"panoptes-ai/mythic"}' ;;
+  api:user) printf '%s\n' '{"login":"alice"}' ;;
+  api:graphql) cat "$FACTORY_TEST_PROJECT" ;;
+  *) exit 1 ;;
+esac
+"#,
+    )?;
+    fs::set_permissions(&gh, fs::Permissions::from_mode(0o700))?;
+    let path = std::env::join_paths(std::iter::once(bin).chain(std::env::split_paths(
+        &std::env::var_os("PATH").unwrap_or_default(),
+    )))?;
+    let invoke = |args: &[&str]| -> Result<std::process::Output> {
+        Ok(Command::new(env!("CARGO_BIN_EXE_mythic-factory"))
+            .args(args)
+            .current_dir(env.a.root.join("docs"))
+            .env("PATH", &path)
+            .env("FACTORY_TEST_PROJECT", &response)
+            .output()?)
+    };
+    let status = invoke(&["status"])?;
+    assert!(
+        status.status.success(),
+        "{}",
+        String::from_utf8_lossy(&status.stderr)
+    );
+    let status: Value = serde_json::from_slice(&status.stdout)?;
+    assert_eq!(
+        status["features"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|r| r["pickup_ready"] == true)
+            .count(),
+        3
+    );
+    let result = invoke(&["claim", "--feature", "UX-01"])?;
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    let result: Value = serde_json::from_slice(&result.stdout)?;
+    let token = result["token"].as_str().unwrap();
+    assert_eq!(env.a.read()?.1.claims.len(), 1);
+    assert!(!invoke(&["claim", "--feature", "UX-01"])?.status.success());
+    assert!(
+        !invoke(&["heartbeat", "--feature", "UX-01", "--token", "wrong"])?
+            .status
+            .success()
+    );
+    assert!(
+        invoke(&["heartbeat", "--feature", "UX-01", "--token", token])?
+            .status
+            .success()
+    );
+    assert!(
+        invoke(&[
+            "release",
+            "--feature",
+            "UX-01",
+            "--token",
+            token,
+            "--note",
+            "WIP preserved"
+        ])?
+        .status
+        .success()
+    );
+    assert!(env.a.read()?.1.claims.is_empty());
+    // Proposed local policy cannot authorize an unprepared feature.
+    fs::write(env.a.root.join(POLICY_PATH), "not valid JSON")?;
+    assert!(invoke(&["status"])?.status.success());
+    Ok(())
+}
