@@ -1,0 +1,83 @@
+{
+  "description": "all kinds",
+  "expected": "valid",
+  "records": [
+    {
+      "schema_version": 0,
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "revision": 1,
+      "kind": "decision",
+      "text": "Keep café decisions portable — 決定",
+      "classification": "explicit",
+      "lifecycle": "proposed",
+      "observed_at": "2026-12-07T12:00:00Z",
+      "sources": []
+    },
+    {
+      "schema_version": 0,
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+      "revision": 1,
+      "kind": "intent",
+      "text": "Keep café decisions portable — 決定",
+      "classification": "explicit",
+      "lifecycle": "proposed",
+      "observed_at": "2026-12-07T12:00:00Z",
+      "sources": []
+    },
+    {
+      "schema_version": 0,
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+      "revision": 1,
+      "kind": "responsibility",
+      "text": "Keep café decisions portable — 決定",
+      "classification": "explicit",
+      "lifecycle": "proposed",
+      "observed_at": "2026-12-07T12:00:00Z",
+      "sources": []
+    },
+    {
+      "schema_version": 0,
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000004",
+      "revision": 1,
+      "kind": "change",
+      "text": "Keep café decisions portable — 決定",
+      "classification": "explicit",
+      "lifecycle": "proposed",
+      "observed_at": "2026-12-07T12:00:00Z",
+      "sources": []
+    },
+    {
+      "schema_version": 0,
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000005",
+      "revision": 1,
+      "kind": "evidence",
+      "text": "Keep café decisions portable — 決定",
+      "classification": "explicit",
+      "lifecycle": "proposed",
+      "observed_at": "2026-12-07T12:00:00Z",
+      "sources": [],
+      "availability": "redacted",
+      "verification": "unknown"
+    },
+    {
+      "schema_version": 0,
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000006",
+      "revision": 1,
+      "kind": "relationship",
+      "text": "Keep café decisions portable — 決定",
+      "classification": "explicit",
+      "lifecycle": "proposed",
+      "observed_at": "2026-12-07T12:00:00Z",
+      "sources": [],
+      "subject": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "object": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "predicate": "supports"
+    }
+  ]
+}
