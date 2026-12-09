@@ -137,6 +137,23 @@
   PR-introduced commits into one Conventional Commit with its issue reference.
   Preserve unrelated work, rerun required checks, and use `--force-with-lease`
   when updating a published branch.
+- For every PR, post two separate GitHub comments. The entire first comment is
+  `@codex review` and the entire second comment is `@codex security review`.
+  Keep ticket references in the PR body. These bot command comments are an
+  exception to the comment traceability rule above. Track each review separately,
+  including for documentation and maintenance PRs.
+- Continue the review loop until both reviewers explicitly approve the current
+  PR head and their required checks pass: read their findings, address them, run
+  affected verification, push the fixes, and request both reviews again. Renew
+  both requests after any new commit, rebase or squash; stale approvals do not
+  satisfy the gate. Follow up on failed or incomplete review runs after they
+  settle, avoiding duplicate requests while a review is running.
+- **Do not merge a PR until both Codex and security Codex approve its exact
+  current head and all required checks pass.** Silence, a request acknowledgement,
+  a reaction, unavailable review tooling or unrelated passing CI is not approval.
+  If either review cannot complete, report the blocker and keep the PR unmerged;
+  never bypass the gate or treat elapsed time as approval. Preserve links to both
+  review results and the reviewed revision in the final handoff.
 - Follow [CONTRIBUTING.md](CONTRIBUTING.md) and [source licensing](src/README.md),
   including SPDX notices and separation from reserved branding. Use PRs for changes;
   do not rewrite shared history or send unsolicited review requests. Keep detailed
