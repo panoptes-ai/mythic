@@ -92,7 +92,7 @@ impl Repo {
     }
     pub fn pr(&self, number: u64) -> Result<Value> {
         ensure!(number > 0, "--pr is required");
-        self.gh(&["pr","view",&number.to_string(),"--repo",REPOSITORY,"--json","state,headRefOid,headRefName,baseRefName,isCrossRepository,labels,closingIssuesReferences,url"])
+        self.gh(&["pr","view",&number.to_string(),"--repo",REPOSITORY,"--json","state,headRefOid,headRefName,baseRefName,isCrossRepository,labels,closingIssuesReferences,url,mergedAt","--jq",". + {mergedAtSeconds: (if .mergedAt then (.mergedAt | fromdateiso8601) else null end)}"])
     }
     pub fn check_pr(&self, number: u64, expected_head: &str, now: u64) -> Result<Value> {
         let pr = self.pr(number)?;

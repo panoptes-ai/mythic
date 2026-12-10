@@ -721,6 +721,7 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
     project["data"]["organization"]["projectV2"]["items"]["nodes"] = json!(nodes);
     let response = env._dir.path().join("project.json");
     fs::write(&response, serde_json::to_vec(&project)?)?;
+    let pr_response = env._dir.path().join("pr.json");
     let bin = env._dir.path().join("bin");
     fs::create_dir(&bin)?;
     let gh = bin.join("gh");
@@ -731,6 +732,7 @@ case "$1:$2" in
   repo:view) printf '%s\n' '{"nameWithOwner":"panoptes-ai/mythic"}' ;;
   api:user) printf '%s\n' '{"login":"alice"}' ;;
   api:graphql) cat "$FACTORY_TEST_PROJECT" ;;
+  pr:view) cat "$FACTORY_TEST_PR" ;;
   *) exit 1 ;;
 esac
 "#,
@@ -745,6 +747,7 @@ esac
             .current_dir(env.a.root.join("docs"))
             .env("PATH", &path)
             .env("FACTORY_TEST_PROJECT", &response)
+            .env("FACTORY_TEST_PR", &pr_response)
             .output()?)
     };
     let status = invoke(&["status"])?;
@@ -797,8 +800,109 @@ esac
         .success()
     );
     assert!(env.a.read()?.1.claims.is_empty());
+    // Merge reconciliation runs from main without the original owner's token.
+    assert!(invoke(&["claim", "--feature", "UX-01"])?.status.success());
+    let (parent, mut state) = env.a.read()?;
+    // Deterministically establish an unambiguously pre-merge claim; no clock sleep.
+    state.claims.get_mut("UX-01").unwrap().updated -= 1;
+    assert!(env.a.cas(parent.as_deref(), &state)?);
+    let mut pr = merged_pr();
+    pr["mergedAtSeconds"] = json!(mythic_factory::app::now()?);
+    fs::write(&pr_response, serde_json::to_vec(&pr)?)?;
+    env.a.git(&["switch", "main"])?;
+    let result = invoke(&["reconcile-merge", "--pr", "999"])?;
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    assert!(env.a.read()?.1.claims.is_empty());
+    let ledger = env.a.read()?.0;
+    assert!(
+        invoke(&["reconcile-merge", "--pr", "999"])?
+            .status
+            .success()
+    );
+    assert_eq!(env.a.read()?.0, ledger);
     // Proposed local policy cannot authorize an unprepared feature.
     fs::write(env.a.root.join(POLICY_PATH), "not valid JSON")?;
     assert!(invoke(&["status"])?.status.success());
     Ok(())
+}
+
+fn merged_pr() -> Value {
+    json!({"state":"MERGED","isCrossRepository":false,"baseRefName":"main",
+        "headRefName":"work/one","headRefOid":"head","mergedAtSeconds":120,
+        "closingIssuesReferences":[{"url":"https://github.com/panoptes-ai/mythic/issues/18"}],
+        "url":"https://github.com/panoptes-ai/mythic/pull/999"})
+}
+
+#[test]
+fn merged_accepted_candidate_completes_and_retry_is_noop() {
+    let (_, features) = fixtures();
+    let mut s = State::default();
+    let c = claim(&mut s, "UX-01", "one");
+    s.integrate(&features["UX-01"], &owner(&c), slot(&c), 110)
+        .unwrap();
+    let result = s.reconcile_merge(&features, &merged_pr(), 130).unwrap();
+    assert_eq!(result["completed"], "UX-01");
+    assert!(s.claims.is_empty() && s.integration.is_none());
+    let events = s.events.len();
+    s.reconcile_merge(&features, &merged_pr(), 140).unwrap();
+    assert_eq!(s.events.len(), events);
+    s.validate().unwrap();
+}
+
+#[test]
+fn incomplete_merge_releases_only_matching_claim_and_preserves_evidence() {
+    let (_, features) = fixtures();
+    for integrated in [false, true] {
+        let mut s = State::default();
+        let c = claim(&mut s, "UX-01", "one");
+        let other = claim(&mut s, "FMT-01", "two");
+        if integrated {
+            s.integrate(&features["UX-01"], &owner(&c), slot(&c), 110)
+                .unwrap();
+        } else {
+            s.integrate(&features["FMT-01"], &owner(&other), slot(&other), 110)
+                .unwrap();
+        }
+        let mut pr = merged_pr();
+        pr["headRefOid"] = json!("unverified-head");
+        let result = s.reconcile_merge(&features, &pr, 130).unwrap();
+        assert_eq!(result["acceptance"], "incomplete");
+        assert!(!s.claims.contains_key("UX-01"));
+        assert!(s.claims.contains_key("FMT-01"));
+        assert_eq!(s.integration.is_some(), !integrated);
+        let event = s.events.last().unwrap().to_string();
+        assert!(event.contains("merged-incomplete") && event.contains(&c.token));
+        s.validate().unwrap();
+    }
+}
+
+#[test]
+fn invalid_or_delayed_merge_cannot_release_ownership() {
+    let (_, features) = fixtures();
+    let mut s = State::default();
+    claim(&mut s, "UX-01", "one");
+    for (key, value) in [
+        ("state", json!("CLOSED")),
+        ("baseRefName", json!("other")),
+        ("isCrossRepository", json!(true)),
+        ("mergedAtSeconds", json!(99)),
+        ("mergedAtSeconds", json!(100)),
+        ("mergedAtSeconds", json!(131)),
+        ("mergedAtSeconds", Value::Null),
+        ("url", Value::Null),
+    ] {
+        let mut pr = merged_pr();
+        pr[key] = value;
+        let before = serde_json::to_value(&s).unwrap();
+        assert!(s.reconcile_merge(&features, &pr, 130).is_err());
+        assert_eq!(serde_json::to_value(&s).unwrap(), before);
+    }
+    let mut pr = merged_pr();
+    pr["headRefName"] = json!("unrelated");
+    s.reconcile_merge(&features, &pr, 130).unwrap();
+    assert!(s.claims.contains_key("UX-01"));
 }
