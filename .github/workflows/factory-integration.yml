@@ -1,18 +1,23 @@
 name: Factory integration
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled, closed]
   workflow_dispatch:
     inputs:
       pull_request:
         description: PR number to recheck after reserving integration
         required: true
+      reconcile:
+        description: Reconcile an already merged PR instead of checking an open PR
+        type: boolean
+        default: false
 permissions:
   contents: read
   pull-requests: read
   statuses: write
 jobs:
   check:
+    if: github.event.action != 'closed' && inputs.reconcile != true
     runs-on: ubuntu-latest
     steps:
       # Never check out or execute candidate code in this privileged workflow.
@@ -41,3 +46,36 @@ jobs:
             -f description='Ownership, exact head/base, scope and acceptance evidence' \
             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           [[ "$result" == success ]]
+
+  reconcile:
+    if: >-
+      (github.event.action == 'closed' && github.event.pull_request.merged == true) ||
+      (github.event_name == 'workflow_dispatch' && inputs.reconcile == true)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      # Only accepted main code; no PR branch checkout or candidate commands.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Build accepted coordinator
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup default 1.100.1
+          cargo build --manifest-path tools/factory/Cargo.toml --locked
+      - name: Reconcile merged ownership
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pull_request }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          tools/factory/target/debug/mythic-factory reconcile-merge --pr "$PR_NUMBER" > reconciliation.json
+          cat reconciliation.json
+          { echo '### Factory post-merge reconciliation'; echo '```json'; cat reconciliation.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

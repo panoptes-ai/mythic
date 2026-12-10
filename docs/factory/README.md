@@ -212,6 +212,36 @@ cargo run --manifest-path tools/factory/Cargo.toml --locked -- complete --featur
   --note 'Exact candidate merged; acceptance and successor references verified'
 ```
 
+### Automatic post-merge reconciliation
+
+The Factory integration workflow runs `reconcile-merge --pr NUMBER` when a PR
+merges. It builds accepted main only and writes the coordination ledger using the
+Actions token; branch rules must permit that ordinary fast-forward write. It does
+not run candidate commands, require the original worktree identity, or edit issues
+or Project status. The Actions job summary records the outcome.
+
+A matching claim with complete stored integration evidence follows the same exact
+head, closing-issue and successor checks as manual `complete`. Otherwise the
+coordinator releases the matching claim and integration slot with a
+`merged-incomplete` event preserving the old claim, evidence and failure reason.
+That outcome is unfinished acceptance, not Done; remaining product acceptance and
+successor work must still be handed off. Other claims and slots remain reserved.
+Events retain the existing 100-event window; older evidence remains in Git history.
+
+Retries with no matching claim are no-ops. Claims updated at or after the merge (including ambiguous same-second changes) are
+refused, so delayed events cannot release newer ownership. An owner must explicitly
+reconcile these cases using the existing completion/release procedures. A failed
+workflow leaves ownership intact and must be retried after resolving access errors.
+For earlier merges or missed events, run:
+
+```sh
+gh workflow run factory-integration.yml -f pull_request=PR_NUMBER -F reconcile=true
+```
+
+`integrate` still runs before merge. Manual `complete` remains available after merge
+for enriched successor evidence; `release` is for an unfinished handoff before
+merge. Merge automation never bypasses the required pre-merge reviews and checks.
+
 Completion verifies a merged same-repository PR to main with the claimed branch,
 exact reserved head and closing reference to the feature. It records evidence and
 releases ownership. It does not close issues, edit Project status or auto-promote

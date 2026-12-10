@@ -493,6 +493,69 @@ impl State {
         self.record("integrate", &c, json!(""), now);
         Ok(slot)
     }
+    /// Trusted coordinator action after merge; never confers product acceptance.
+    pub fn reconcile_merge(&mut self, features: &Features, pr: &Value, now: u64) -> Result<Value> {
+        ensure!(
+            pr["state"] == "MERGED"
+                && pr["baseRefName"] == "main"
+                && pr["isCrossRepository"] == false,
+            "Expected merged same-repository PR to main"
+        );
+        let branch = string(pr, "headRefName")?;
+        let merged = pr["mergedAtSeconds"]
+            .as_u64()
+            .context("Missing merge timestamp")?;
+        ensure!(merged <= now, "Merge timestamp is in the future");
+        string(pr, "headRefOid")?;
+        string(pr, "url")?;
+        let Some(c) = self.claims.values().find(|c| c.branch == branch).cloned() else {
+            return Ok(json!({"mode":"no matching claim","pr":pr["url"]}));
+        };
+        // A late/replayed merge notification must not release a newer owner.
+        ensure!(
+            c.updated < merged,
+            "Claim changed at or after merge; explicit owner reconciliation required"
+        );
+        let feature = features.get(&c.feature).context("Missing pinned feature")?;
+        let slot = self.integration.clone().filter(|s| s.feature == c.feature);
+        let completion = match &slot {
+            Some(slot) => self.finish(
+                feature,
+                &Owner {
+                    workspace: c.workspace.clone(),
+                    actor: c.actor.clone(),
+                    token: c.token.clone(),
+                },
+                &slot.evidence,
+                pr,
+                "Automatic post-merge completion",
+                now,
+            ),
+            None => Err(anyhow::anyhow!("No reserved candidate")),
+        };
+        if let Ok(result) = completion {
+            return Ok(result);
+        }
+        let reason = completion.unwrap_err().to_string();
+        // Preserve the claim and evidence in history; release only coordination
+        // ownership. Missing acceptance remains an explicit unfinished handoff.
+        string(pr, "url")?;
+        self.claims.remove(&c.feature);
+        if slot.is_some() {
+            self.integration = None;
+        }
+        self.record(
+            "merged-incomplete",
+            &c,
+            json!({
+                "pr":pr["url"], "head":pr["headRefOid"], "reason":reason,
+                "claim":c, "integration":slot, "acceptance":"incomplete",
+            }),
+            now,
+        );
+        Ok(json!({"released":c.feature,"acceptance":"incomplete","reason":reason,"pr":pr["url"]}))
+    }
+
     pub fn finish(
         &mut self,
         feature: &Value,
@@ -635,8 +698,12 @@ pub fn transact<T>(
     for _ in 0..5 {
         let (parent, mut state) = store.read()?;
         state.validate()?;
+        let before = serde_json::to_value(&state)?;
         let result = action(&mut state)?;
         state.validate()?;
+        if serde_json::to_value(&state)? == before {
+            return Ok(result);
+        }
         if store.cas(parent.as_deref(), &state)? {
             return Ok(result);
         }

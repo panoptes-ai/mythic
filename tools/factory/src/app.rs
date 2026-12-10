@@ -23,6 +23,7 @@ pub enum Operation {
     Integrate,
     Unintegrate,
     Complete,
+    ReconcileMerge,
 }
 #[derive(Parser, Debug)]
 #[command(version, about = "Cooperative Mythic bootstrap coordinator")]
@@ -89,6 +90,23 @@ pub fn run(repo: &Repo, args: Args) -> Result<Value> {
         value["ledger"] = json!(sha);
         value["features"] = json!(report);
         return Ok(value);
+    }
+    if args.operation == Operation::ReconcileMerge {
+        return transact(repo, |state| {
+            // Reload the PR and pinned contract on each CAS attempt.
+            let pr = repo.pr(args.pr)?;
+            let branch = string(&pr, "headRefName")?;
+            let feature = state
+                .claims
+                .values()
+                .find(|c| c.branch == branch)
+                .map(|c| (c.feature.clone(), c.policy.clone()));
+            let features = match feature {
+                Some((_, revision)) => repo.policy(&revision)?.1,
+                None => Features::new(),
+            };
+            state.reconcile_merge(&features, &pr, now()?)
+        });
     }
     let identity = repo.identity()?;
     let actor = string(&repo.gh(&["api", "user"])?, "login")?.to_owned();
