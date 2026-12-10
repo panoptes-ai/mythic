@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Panoptes Research, Inc.
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms under AGPL-3.0 Section 7 apply; see TRADEMARKS.md at the root of this repository.
+
+[workspace]
+members = ["crates/mythic-core", "crates/mythic-desktop"]
+exclude = ["tools/factory", "tools/format-fixtures"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100.1"
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.dependencies]
+gpui = { version = "=0.3.0", default-features = false }
+gpui_platform = { version = "=0.3.0", default-features = false, features = ["font-kit", "wayland", "x11", "runtime_shaders"] }
