@@ -1,0 +1,41 @@
+name: Desktop foundation
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust
+        run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+      - name: Install Linux development dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake pkg-config libfontconfig1-dev libfreetype-dev libwayland-dev libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev libx11-dev libx11-xcb-dev libxcb-xkb-dev libxcb-randr0-dev libxcb-shape0-dev libxcb-xfixes0-dev libvulkan-dev mesa-vulkan-drivers
+      - run: cargo fmt --all -- --check
+      - run: cargo check --workspace --locked
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test -p mythic-core --locked
+      - run: cargo build -p mythic-desktop --locked
+      - name: Reject a missing Linux display
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set +e
+          env -u DISPLAY -u WAYLAND_DISPLAY target/debug/mythic-desktop > /tmp/mythic-no-display.log 2>&1
+          result=$?
+          set -e
+          cat /tmp/mythic-no-display.log
+          test "$result" -eq 1
+          grep -F 'no Linux display is configured' /tmp/mythic-no-display.log
