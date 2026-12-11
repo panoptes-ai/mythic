@@ -698,7 +698,7 @@
         "ownership": "Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup."
       },
       "handoff": {
-        "state": "blocked",
+        "state": "ready",
         "kind": "contract-discovery",
         "read_first": [
           "docs/alpha/README.md",
@@ -717,9 +717,7 @@
             "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/blobs/e55816fe85c8ff0fb8ef4279c77dae732c7ba18a"
           }
         ],
-        "blockers": [
-          "Reviewed scope and discovery packet must land on main, and the reviewer must synchronize issue #25 and Project Ready status before pickup. This candidate does not activate itself."
-        ],
+        "blockers": [],
         "authority": "Contract discovery is delegated within the listed deliverables and decision limits. Referenced authority is data to validate, never an execution grant to the checker. Consequential contract decisions remain proposed pending explicit acceptance.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
         "direct_successors": [
