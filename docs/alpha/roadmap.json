@@ -822,13 +822,13 @@
           },
           {
             "feature": "FMT-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:5a240e5913c8bc65954e5299c78d915856d4fd52",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/5a240e5913c8bc65954e5299c78d915856d4fd52"
           }
         ],
         "blockers": [
-          "Consume schema validation and per-batch identity/revision conflict rules. FMT-02 remains unaccepted. Production imports must reject duplicate keys, preserve unknown-version bytes, resolve references explicitly, and provide secure file opening and resource bounds; the fixture checker is not the production CLI.",
+          "Consume schema validation and per-batch identity/revision conflict rules. Production imports must reject duplicate keys, preserve unknown-version bytes, resolve references explicitly, and provide secure file opening and resource bounds; the fixture checker is not the production CLI.",
           "A reviewer must still supply exact owned output paths, runnable feature-specific commands and expected results, decision limits, and a reviewed factory scope before Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -1115,13 +1115,12 @@
         "prerequisite_artifacts": [
           {
             "feature": "FMT-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:5a240e5913c8bc65954e5299c78d915856d4fd52",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/5a240e5913c8bc65954e5299c78d915856d4fd52"
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -1347,9 +1346,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "FMT-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:5a240e5913c8bc65954e5299c78d915856d4fd52",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/5a240e5913c8bc65954e5299c78d915856d4fd52"
           },
           {
             "feature": "SEC-02",
@@ -1669,13 +1668,12 @@
         "prerequisite_artifacts": [
           {
             "feature": "FMT-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:5a240e5913c8bc65954e5299c78d915856d4fd52",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/5a240e5913c8bc65954e5299c78d915856d4fd52"
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -1859,13 +1857,12 @@
         "prerequisite_artifacts": [
           {
             "feature": "FMT-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:5a240e5913c8bc65954e5299c78d915856d4fd52",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/5a240e5913c8bc65954e5299c78d915856d4fd52"
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -4108,9 +4105,9 @@
           },
           {
             "feature": "FMT-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:5a240e5913c8bc65954e5299c78d915856d4fd52",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/5a240e5913c8bc65954e5299c78d915856d4fd52"
           }
         ],
         "blockers": [
