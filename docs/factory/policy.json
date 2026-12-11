@@ -21,6 +21,13 @@
       "checks": [["cargo", "fmt", "--all", "--", "--check"], ["cargo", "check", "--workspace", "--locked"], ["cargo", "test", "-p", "mythic-core", "--locked"]],
       "paths": ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "crates/mythic-core/", "crates/mythic-desktop/", "docs/development/desktop.md", ".github/workflows/desktop.yml"]
     },
+    "FMT-02": {
+      "issue": 25,
+      "writes": ["contract/execution"],
+      "reads": ["contract/portable-format"],
+      "checks": [["cargo", "fmt", "--manifest-path", "tools/execution-fixtures/Cargo.toml", "--", "--check"], ["cargo", "clippy", "--manifest-path", "tools/execution-fixtures/Cargo.toml", "--locked", "--all-targets", "--", "-D", "warnings"], ["cargo", "test", "--manifest-path", "tools/execution-fixtures/Cargo.toml", "--locked"], ["cargo", "run", "--manifest-path", "tools/execution-fixtures/Cargo.toml", "--locked", "--"]],
+      "paths": ["docs/spec/mythic-execution/v0/", "fixtures/mythic-execution/v0/", "tools/execution-fixtures/"]
+    },
     "FMT-01": {
       "issue": 24,
       "writes": ["contract/portable-format"],

@@ -27,13 +27,31 @@ Activate after review:
    read access, and a clean independent branch/worktree per worker. Feature
    tooling (Rust, GPUI dependencies, schema validator dependencies) comes from
    that feature's handoff. Do not copy credentials into notes or evidence.
-4. Read `cargo run --manifest-path tools/factory/Cargo.toml --locked -- status`. Only UX-01, DSK-01 and FMT-01 have
-   prepared scopes. They still require live Ready status. Prepare later scopes
-   in reviewed policy changes after accepted predecessor handoffs land.
+4. Read `cargo run --manifest-path tools/factory/Cargo.toml --locked -- status`. UX-01, DSK-01, FMT-01 and FMT-02 have
+   registered scopes. Registration alone does not permit pickup: each still requires
+   a reviewed Ready handoff and live Ready status. FMT-02 has a bounded discovery
+   packet; its activation review remains explicit in the handoff. Prepare later
+   scopes in reviewed policy changes after accepted predecessor handoffs land.
 
 Factory CI runs on Linux to keep bootstrap costs down. DSK-01 will add macOS CI
 with the GPUI desktop host; the product still targets macOS and Linux. A local
 pass is not evidence that CI, platform-specific alpha checks or branch rules passed.
+
+## Execution contract scope
+
+FMT-02 / [#25](https://github.com/panoptes-ai/mythic/issues/25) owns only
+`docs/spec/mythic-execution/v0/`, `fixtures/mythic-execution/v0/` and
+`tools/execution-fixtures/`. It reads `contract/portable-format` and writes
+`contract/execution`, so a portable-format writer conflicts with its prerequisite
+read. The isolated Rust checker is a discovery deliverable; its policy commands
+become runnable when that feature implements it. No application workspace,
+provider adapter or existing format checker is included.
+
+Scope registration does not mark the feature Ready or accept its proposed contract.
+After this maintenance change lands, a reviewer must record the readiness check,
+synchronize the issue and manifest handoff to Ready, and set Project Status Ready.
+Live pickup continues to read accepted main. This PR does not authorize a claim
+against its own candidate policy. FMT-03 and later scopes await accepted inputs.
 
 ## Worker startup
 
