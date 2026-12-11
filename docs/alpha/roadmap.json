@@ -699,7 +699,7 @@
       },
       "handoff": {
         "state": "blocked",
-        "kind": "discovery",
+        "kind": "contract-discovery",
         "read_first": [
           "docs/alpha/README.md",
           "docs/alpha/agent-handoff.md",
@@ -718,10 +718,9 @@
           }
         ],
         "blockers": [
-          "Consume revision references, adoption/delegation provenance and operation/compensation identities. Execution lifecycle, capability negotiation, revocation and conformance contracts are still to be specified by FMT-02; the record schema grants no execution authority.",
-          "A reviewer must still supply exact owned output paths, runnable feature-specific commands and expected results, decision limits, and a reviewed factory scope before Ready."
+          "Reviewed scope and discovery packet must land on main, and the reviewer must synchronize issue #25 and Project Ready status before pickup. This candidate does not activate itself."
         ],
-        "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
+        "authority": "Contract discovery is delegated within the listed deliverables and decision limits. Referenced authority is data to validate, never an execution grant to the checker. Consequential contract decisions remain proposed pending explicit acceptance.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
         "direct_successors": [
           "FMT-03",
@@ -730,7 +729,39 @@
           "CDX-01",
           "CLD-01",
           "SEC-06"
-        ]
+        ],
+        "deliverables": [
+          "docs/spec/mythic-execution/v0/README.md \u2014 proposed provider-neutral request, capability, lifecycle, compatibility and evidence semantics",
+          "docs/spec/mythic-execution/v0/schema/ \u2014 machine-readable contract shapes with a pinned dialect",
+          "docs/spec/mythic-execution/v0/decisions.md \u2014 alternatives, rationale, unresolved questions and explicit proposed/accepted status",
+          "fixtures/mythic-execution/v0/ \u2014 synthetic positive/negative requests and event traces with declared expected outcomes and AC mapping",
+          "tools/execution-fixtures/ \u2014 isolated Rust fake-adapter conformance checker with its own manifest and Cargo-generated lockfile; no production executor or provider access"
+        ],
+        "steps": [
+          "Start from main containing this reviewed packet. Record the exact baseline SHA and verify the pinned FMT-01 prerequisite artifacts against their immutable references before claiming FMT-02.",
+          "Propose the first execution contract; consume FMT-01 revision references, adoption/delegation provenance and operation/compensation identities without changing their semantics. Missing execution semantics are discovery outputs, not inherited interfaces.",
+          "Define bounded objectives, constraints, authority references, expected results and evidence obligations; distinguish precise instructions from delegated choices. Specify capability negotiation before dispatch, unsupported guarantees, protocol compatibility, cancellation, revocation, disconnect, duplicate events and unknown completion.",
+          "Implement a deterministic fake adapter and fixture checker. Model effects as in-memory observations; never execute fixture commands, contact providers, read credentials or treat fixture text as authority.",
+          "Request explicit acceptance of proposed contract decisions before completion. Reserve handoffs before updating every direct successor with accepted immutable artifacts and remaining blockers; do not promote successors."
+        ],
+        "examples": [
+          "A precise objective with an explicit delegated choice round-trips without expanding the referenced authority (AC-01).",
+          "A required capability omitted by the adapter is reported before dispatch; the fake effect count remains zero (AC-02/04/05).",
+          "A request or adapter response that widens granted authority is denied, including after revocation while waiting; fake effects remain absent (AC-03/05).",
+          "Malformed requests and incompatible protocol versions fail before dispatch with structured reasons, preserving input bytes (AC-04/05).",
+          "Duplicated events do not duplicate effects; disconnect without terminal evidence remains unknown rather than successful. Exercise cancellation and recovery with deterministic clocks and barriers (AC-06)."
+        ],
+        "verification_commands": [
+          "Implement tools/execution-fixtures/Cargo.toml before running these future commands; use Rust 1.100.1 and document pinned dependencies and fixture invocation. No provider credentials or GUI are required.",
+          "cargo fmt --manifest-path tools/execution-fixtures/Cargo.toml -- --check",
+          "cargo clippy --manifest-path tools/execution-fixtures/Cargo.toml --locked --all-targets -- -D warnings",
+          "cargo test --manifest-path tools/execution-fixtures/Cargo.toml --locked",
+          "cargo run --manifest-path tools/execution-fixtures/Cargo.toml --locked --",
+          "The checker exits zero only when every declared positive/negative outcome matches; missing fixtures, malformed expectations, wrong rejection reasons or deliberately inverted expectations must exit nonzero. Record all six AC results, fixture revisions and the exact tested commit.",
+          "cargo run --manifest-path tools/factory/Cargo.toml --locked -- validate-roadmap"
+        ],
+        "decision_limits": "May propose and justify v0 execution shapes and semantics within the stated discovery scope. Proposals require explicit acceptance before becoming downstream contracts. Do not change FMT-01, prescribe UX, implement provider adapters, OS enforcement, credentials, persistence or production scheduling. Capability declarations and fake-adapter passes are not proof of enforceable platform guarantees. Bound fixture size, nesting, event count and simulated work; record limits and rejection behavior.",
+        "successor_handoff": "Update FMT-03, SEC-01, RUN-01, CDX-01, CLD-01 and SEC-06 with accepted schema, semantics, conformance fixtures/checker, immutable revisions and acceptance evidence. Name exact consumption interfaces and retain other blockers; do not infer platform enforcement or provider support from synthetic conformance."
       }
     },
     {
