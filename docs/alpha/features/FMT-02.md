@@ -47,7 +47,7 @@ An open, inspectable history of why and how the product evolved compounds across
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** contract-discovery
+**Readiness:** ready · **Work type:** contract-discovery
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -63,7 +63,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- Reviewed scope and discovery packet must land on main, and the reviewer must synchronize issue #25 and Project Ready status before pickup. This candidate does not activate itself.
+None. The scope and bounded discovery packet were reviewed in [PR #80](https://github.com/panoptes-ai/mythic/pull/80) and merged at `776ac8ef1750b7f6aee3a43e0fff36d6c5c16859`. The workspace user requested activation after merge. This authorizes contract discovery, not acceptance of its future outputs.
 
 ### Prerequisite artifacts
 

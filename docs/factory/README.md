@@ -30,7 +30,7 @@ Activate after review:
 4. Read `cargo run --manifest-path tools/factory/Cargo.toml --locked -- status`. UX-01, DSK-01, FMT-01 and FMT-02 have
    registered scopes. Registration alone does not permit pickup: each still requires
    a reviewed Ready handoff and live Ready status. FMT-02 has a bounded discovery
-   packet; its activation review remains explicit in the handoff. Prepare later
+   packet; its readiness evidence is recorded in the handoff. Prepare later
    scopes in reviewed policy changes after accepted predecessor handoffs land.
 
 Factory CI runs on Linux to keep bootstrap costs down. DSK-01 will add macOS CI
@@ -47,11 +47,13 @@ read. The isolated Rust checker is a discovery deliverable; its policy commands
 become runnable when that feature implements it. No application workspace,
 provider adapter or existing format checker is included.
 
-Scope registration does not mark the feature Ready or accept its proposed contract.
-After this maintenance change lands, a reviewer must record the readiness check,
-synchronize the issue and manifest handoff to Ready, and set Project Status Ready.
-Live pickup continues to read accepted main. This PR does not authorize a claim
-against its own candidate policy. FMT-03 and later scopes await accepted inputs.
+Scope registration alone does not mark a feature Ready or accept its proposed
+contract. FMT-02's discovery packet and scope were reviewed in
+[PR #80](https://github.com/panoptes-ai/mythic/pull/80), merged at
+`776ac8ef1750b7f6aee3a43e0fff36d6c5c16859`. Its Ready handoff authorizes
+bounded discovery only. The issue and Project Status must match that handoff;
+live pickup reads accepted main, never a candidate policy. FMT-03 and later
+scopes await accepted inputs.
 
 ## Worker startup
 
