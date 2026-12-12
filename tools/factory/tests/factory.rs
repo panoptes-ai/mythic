@@ -440,9 +440,14 @@ fn maintenance_requires_label_allowlist_and_no_reserved_overlap() {
     let mut s = State::default();
     let mut pr = json!({"state":"OPEN","isCrossRepository":false,"baseRefName":"main","headRefName":"maintenance","headRefOid":"head","labels":[]});
     let paths = vec!["docs/factory/README.md".into()];
+    let readme = ["README.md".into()];
     assert!(github::check(&s, &p, &fs, &pr, &paths, "target", 101).is_err());
+    assert!(github::check(&s, &p, &fs, &pr, &readme, "target", 101).is_err());
     pr["labels"] = json!([{"name":"factory:maintenance"}]);
     github::check(&s, &p, &fs, &pr, &paths, "target", 101).unwrap();
+    github::check(&s, &p, &fs, &pr, &readme, "target", 101).unwrap();
+    let mixed = ["README.md".into(), "README.md.bak".into()];
+    assert!(github::check(&s, &p, &fs, &pr, &mixed, "target", 101).is_err());
     assert!(
         github::check(
             &s,
