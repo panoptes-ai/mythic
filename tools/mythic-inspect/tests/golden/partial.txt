@@ -1,0 +1,7 @@
+Valid
+$/0  record  id="urn:uuid:00000000-0000-4000-8000-000000000006"  kind="relationship"  lifecycle="proposed"  predicate="supports"  revision=1  version=0
+$/0/subject  resolved reference  id="urn:uuid:00000000-0000-4000-8000-000000000005"  revision=1
+$/0/object  unknown reference  id="urn:uuid:00000000-0000-4000-8000-000000000001"  revision=2
+$/1  record  id="urn:uuid:00000000-0000-4000-8000-000000000001"  kind="decision"  lifecycle="proposed"  revision=1  version=0
+$/2  record  id="urn:uuid:00000000-0000-4000-8000-000000000005"  kind="evidence"  lifecycle="proposed"  revision=1  version=0
+$/2/availability  unavailable evidence  verification="unknown"

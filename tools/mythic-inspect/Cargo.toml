@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Panoptes Research, Inc.
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms under AGPL-3.0 Section 7 apply; see TRADEMARKS.md.
+[package]
+name = "mythic-inspect"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+jsonschema = { version = "=0.65.0", default-features = false }
+rustix = { version = "1", default-features = false, features = ["std", "fs"] }
+
+[dev-dependencies]
+tempfile = "3"

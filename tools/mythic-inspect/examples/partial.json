@@ -1,0 +1,46 @@
+[
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000006",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "Test run supports the revised decision",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-07T12:00:00Z",
+    "sources": [],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000005",
+      "revision": 1
+    },
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "revision": 2
+    },
+    "predicate": "supports"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+    "revision": 1,
+    "kind": "decision",
+    "text": "Keep decisions portable",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-07T12:00:00Z",
+    "sources": []
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000005",
+    "revision": 1,
+    "kind": "evidence",
+    "text": "Archived test run",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-07T12:00:00Z",
+    "sources": [],
+    "availability": "unavailable",
+    "verification": "unknown"
+  }
+]
