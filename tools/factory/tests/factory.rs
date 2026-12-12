@@ -395,8 +395,7 @@ fn pagination_and_api_errors_fail_closed() {
 fn duplicate_and_truncated_project_data_denied() {
     let issue = json!({"isArchived":false,"fieldValueByName":{"name":"Ready"},"content":{"number":18,"title":"UX-01: title","state":"OPEN","repository":{"nameWithOwner":REPOSITORY},"labels":{"nodes":[{"name":"type:feature"}],"pageInfo":{"hasNextPage":false}}}});
     let mut p = page(false, Value::Null);
-    p["data"]["organization"]["projectV2"]["items"]["nodes"] =
-        json!([issue.clone(), issue.clone()]);
+    p["data"]["organization"]["projectV2"]["items"]["nodes"] = json!([issue, issue]);
     assert!(github::project_pages(|_| Ok(p.clone())).is_err());
     let mut bad = issue;
     bad["content"]["labels"]["pageInfo"]["hasNextPage"] = json!(true);
@@ -479,6 +478,42 @@ fn maintenance_requires_label_allowlist_and_no_reserved_overlap() {
     );
 }
 #[test]
+fn rust_skill_maintenance_requires_the_label_and_only_permits_the_installed_paths() -> Result<()> {
+    let (policy, features) = fixtures();
+    let state = State::default();
+    let mut pr = json!({"state":"OPEN", "baseRefName":"main", "isCrossRepository":false,
+        "headRefOid":"head", "labels":[]});
+    let check = |pr: &Value, paths: &[String]| {
+        github::check(&state, &policy, &features, pr, paths, "target", 101)
+    };
+    let paths = [
+        ".agents/skills/rust-best-practices/SKILL.md",
+        ".agents/skills/rust-best-practices/references/chapter_02.md",
+        ".agents/skills/rust-best-practices.LICENSE",
+        ".claude/skills/rust-best-practices",
+        "skills-lock.json",
+    ]
+    .map(String::from);
+    assert!(check(&pr, &paths).is_err());
+    pr["labels"] = json!([{"name":"factory:maintenance"}]);
+    check(&pr, &paths)?;
+    for outside in [
+        ".agents/skills/rust-best-practices-other/SKILL.md",
+        ".agents/skills/rust-best-practices.LICENSE.bak",
+        ".claude/skills/rust-best-practices/SKILL.md",
+        ".claude/skills/other",
+        "skills-lock.json.bak",
+    ] {
+        let mixed = [String::from("skills-lock.json"), String::from(outside)];
+        assert!(
+            check(&pr, &mixed).is_err(),
+            "unexpectedly allowed {outside}"
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn verification_receipts_match_configured_commands() {
     let (p, _) = fixtures();
     let mut s = State::default();
@@ -541,27 +576,70 @@ impl Sandbox {
         })
     }
 }
+
+#[cfg(unix)]
+#[test]
+fn pre_push_checks_updates_once_and_propagates_failure() -> Result<()> {
+    use std::{os::unix::fs::PermissionsExt, path::Path, process::Command};
+
+    let env = Sandbox::new()?;
+    let repo = &env.a;
+    let hooks = Path::new(env!("CARGO_MANIFEST_DIR")).join("hooks");
+    repo.git(&["config", "core.hooksPath", hooks.to_str().unwrap()])?;
+    repo.git(&["commit", "--allow-empty", "-m", "first"])?;
+    let bin = env._dir.path().join("bin");
+    fs::create_dir(&bin)?;
+    let cargo = bin.join("cargo");
+    fs::write(
+        &cargo,
+        r#"#!/bin/sh
+test "$*" = 'run --manifest-path tools/factory/Cargo.toml --locked --example quality' || exit 2
+echo checked >> "$CHECK_LOG"
+exit "$CHECK_STATUS"
+"#,
+    )?;
+    fs::set_permissions(&cargo, fs::Permissions::from_mode(0o700))?;
+    let log = env._dir.path().join("calls");
+    let path = std::env::join_paths(std::iter::once(bin).chain(std::env::split_paths(
+        &std::env::var_os("PATH").unwrap_or_default(),
+    )))?;
+    let push = |refs: &[&str], status: &str| {
+        Command::new("git")
+            .current_dir(&repo.root)
+            .args(["push", "origin"])
+            .args(refs)
+            .env("PATH", &path)
+            .env("CHECK_LOG", &log)
+            .env("CHECK_STATUS", status)
+            .output()
+    };
+    let refs = ["HEAD:refs/heads/one", "HEAD:refs/heads/two"];
+    assert!(!push(&refs, "1")?.status.success());
+    assert!(repo.git(&["ls-remote", "--heads", "origin"])?.is_empty());
+    let accepted = push(&refs, "0")?;
+    assert!(accepted.status.success(), "{accepted:?}");
+    assert!(push(&[":refs/heads/two"], "1")?.status.success());
+    repo.git(&["commit", "--allow-empty", "-m", "second"])?;
+    assert!(!push(&["HEAD^:refs/heads/other"], "0")?.status.success());
+    assert_eq!(fs::read_to_string(log)?, "checked\nchecked\n");
+    Ok(())
+}
+
 #[test]
 fn real_competing_pushes_have_one_winner() -> Result<()> {
     let env = Sandbox::new()?;
     let barrier = Arc::new(Barrier::new(2));
-    let handles: Vec<_> = [env.a.clone(), env.b.clone()]
-        .into_iter()
-        .enumerate()
-        .map(|(n, repo)| {
-            let barrier = barrier.clone();
-            thread::spawn(move || {
-                let mut s = State::default();
-                claim(&mut s, "UX-01", &format!("worker{n}"));
-                barrier.wait();
-                repo.cas(None, &s)
-            })
+    // Start both workers before joining either one at the barrier.
+    let handles = [(0, env.a.clone()), (1, env.b.clone())].map(|(n, repo)| {
+        let barrier = barrier.clone();
+        thread::spawn(move || {
+            let mut s = State::default();
+            claim(&mut s, "UX-01", &format!("worker{n}"));
+            barrier.wait();
+            repo.cas(None, &s)
         })
-        .collect();
-    let results: Vec<_> = handles
-        .into_iter()
-        .map(|h| h.join().unwrap().unwrap())
-        .collect();
+    });
+    let results = handles.map(|h| h.join().unwrap().unwrap());
     assert_eq!(results.iter().filter(|&&v| v).count(), 1);
     let (sha, mut s) = env.a.read()?;
     assert_eq!(s.claims.len(), 1);
@@ -620,16 +698,11 @@ fn candidate_checks_dirty_deleted_renamed_and_whitespace_paths() -> Result<()> {
 #[test]
 fn identity_is_atomic_stable_and_unique_per_worktree() -> Result<()> {
     let env = Sandbox::new()?;
-    let handles: Vec<_> = (0..4)
-        .map(|_| {
-            let r = env.a.clone();
-            thread::spawn(move || r.identity())
-        })
-        .collect();
-    let ids: Vec<_> = handles
-        .into_iter()
-        .map(|h| h.join().unwrap().unwrap())
-        .collect();
+    let handles: [_; 4] = std::array::from_fn(|_| {
+        let r = env.a.clone();
+        thread::spawn(move || r.identity())
+    });
+    let ids = handles.map(|h| h.join().unwrap().unwrap());
     assert!(ids.iter().all(|v| v == &ids[0]));
     assert_ne!(ids[0], env.b.identity()?);
     fs::write(env.a.root.join("file"), "base")?;
@@ -702,10 +775,10 @@ fn lost_cas_reloads_and_reselects() -> Result<()> {
 }
 
 #[cfg(unix)]
-#[test]
-fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<()> {
+fn setup_cli(
+    env: &Sandbox,
+) -> Result<impl Fn(&[&str]) -> std::io::Result<std::process::Output> + '_> {
     use std::{os::unix::fs::PermissionsExt, process::Command};
-    let env = Sandbox::new()?;
     fs::create_dir_all(env.a.root.join("docs/factory"))?;
     fs::create_dir_all(env.a.root.join("docs/alpha"))?;
     fs::write(
@@ -721,25 +794,6 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
     env.a.git(&["commit", "-m", "accepted baseline"])?;
     env.a.git(&["push", "origin", "main"])?;
     env.a.git(&["switch", "-c", "work/one"])?;
-    let (policy, _) = fixtures();
-    let nodes: Vec<_> = policy
-        .features
-        .iter()
-        .map(|(id, p)| {
-            json!({
-                "isArchived":false,"fieldValueByName":{"name":"Ready"},"content":{
-                    "number":p.issue,"title":format!("{id}: title"),"state":"OPEN",
-                    "repository":{"nameWithOwner":REPOSITORY},
-                    "labels":{"nodes":[{"name":"type:feature"}],"pageInfo":{"hasNextPage":false}}
-                }
-            })
-        })
-        .collect();
-    let mut project = page(false, Value::Null);
-    project["data"]["organization"]["projectV2"]["items"]["nodes"] = json!(nodes);
-    let response = env._dir.path().join("project.json");
-    fs::write(&response, serde_json::to_vec(&project)?)?;
-    let pr_response = env._dir.path().join("pr.json");
     let bin = env._dir.path().join("bin");
     fs::create_dir(&bin)?;
     let gh = bin.join("gh");
@@ -777,16 +831,71 @@ esac
     let path = std::env::join_paths(std::iter::once(bin).chain(std::env::split_paths(
         &std::env::var_os("PATH").unwrap_or_default(),
     )))?;
-    let invoke = |args: &[&str]| -> Result<std::process::Output> {
-        Ok(Command::new(env!("CARGO_BIN_EXE_mythic-factory"))
+    Ok(move |args: &[&str]| {
+        Command::new(env!("CARGO_BIN_EXE_mythic-factory"))
             .args(args)
             .current_dir(env.a.root.join("docs"))
             .env("PATH", &path)
             .env_remove("GITHUB_ACTIONS")
-            .env("FACTORY_TEST_PROJECT", &response)
-            .env("FACTORY_TEST_PR", &pr_response)
-            .output()?)
-    };
+            .env("FACTORY_TEST_PROJECT", env._dir.path().join("project.json"))
+            .env("FACTORY_TEST_PR", env._dir.path().join("pr.json"))
+            .output()
+    })
+}
+
+#[cfg(unix)]
+#[test]
+fn cli_checks_maintenance_diff_only_for_current_head() -> Result<()> {
+    let env = Sandbox::new()?;
+    let invoke = setup_cli(&env)?;
+    let pr_response = env._dir.path().join("pr.json");
+    // Check the actual remote diff against the pinned policy and reject a stale head.
+    let base = env.a.git(&["rev-parse", "HEAD"])?;
+    fs::write(env.a.root.join("AGENTS.md"), "maintenance")?;
+    env.a.git(&["add", "AGENTS.md"])?;
+    env.a.git(&["commit", "-m", "maintenance"])?;
+    env.a
+        .git(&["push", "origin", "HEAD:refs/heads/maintenance"])?;
+    let head = env.a.git(&["rev-parse", "HEAD"])?;
+    let candidate = json!({"state":"OPEN", "baseRefName":"main", "isCrossRepository":false,
+        "headRefOid":head, "labels":[{"name":"factory:maintenance"}]});
+    fs::write(pr_response, serde_json::to_vec(&candidate)?)?;
+    let stale = invoke(&["check", "--pr", "999", "--head", &base])?;
+    assert!(!stale.status.success());
+    assert!(String::from_utf8_lossy(&stale.stderr).contains("PR head changed"));
+    let checked = invoke(&["check", "--pr", "999", "--head", &head])?;
+    assert!(checked.status.success(), "{checked:?}");
+    assert_eq!(
+        serde_json::from_slice::<Value>(&checked.stdout)?["head"],
+        head
+    );
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<()> {
+    let env = Sandbox::new()?;
+    let invoke = setup_cli(&env)?;
+    let (policy, _) = fixtures();
+    let nodes: Vec<_> = policy
+        .features
+        .iter()
+        .map(|(id, p)| {
+            json!({
+                "isArchived":false,"fieldValueByName":{"name":"Ready"},"content":{
+                    "number":p.issue,"title":format!("{id}: title"),"state":"OPEN",
+                    "repository":{"nameWithOwner":REPOSITORY},
+                    "labels":{"nodes":[{"name":"type:feature"}],"pageInfo":{"hasNextPage":false}}
+                }
+            })
+        })
+        .collect();
+    let mut project = page(false, Value::Null);
+    project["data"]["organization"]["projectV2"]["items"]["nodes"] = json!(nodes);
+    let response = env._dir.path().join("project.json");
+    fs::write(&response, serde_json::to_vec(&project)?)?;
+    let pr_response = env._dir.path().join("pr.json");
     let status = invoke(&["status"])?;
     assert!(
         status.status.success(),

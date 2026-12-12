@@ -1,0 +1,34 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Panoptes Research, Inc.
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms under AGPL-3.0 Section 7 apply; see TRADEMARKS.md.
+
+set -eu
+
+# A deletion sends no code. Check once even when several refs point at HEAD.
+check=false
+while read -r local_ref oid _remote_ref _old_oid; do
+  [ "$local_ref" != "(delete)" ] || continue
+  revision=$(git rev-parse --verify --end-of-options "$oid^{commit}")
+  head=$(git rev-parse --verify HEAD)
+  if [ "$revision" != "$head" ]; then
+    echo "Check out the revision being pushed so Rust checks run on the right code." >&2
+    exit 1
+  fi
+  check=true
+done
+[ "$check" = true ] || exit 0
+
+# Factory tests operate on disposable repositories of their own.
+git_vars=$(git rev-parse --local-env-vars)
+unset $git_vars
+git diff --quiet HEAD -- || {
+  echo "Commit or stash tracked changes before checking the push." >&2
+  exit 1
+}
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/tools/factory/target}"
+timer=timeout
+if ! command -v timeout >/dev/null 2>&1; then
+  timer=gtimeout
+fi
+exec "$timer" -k 15s 2700s cargo run --manifest-path tools/factory/Cargo.toml --locked --example quality
