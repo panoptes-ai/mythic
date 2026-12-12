@@ -27,11 +27,10 @@ Activate after review:
    read access, and a clean independent branch/worktree per worker. Feature
    tooling (Rust, GPUI dependencies, schema validator dependencies) comes from
    that feature's handoff. Do not copy credentials into notes or evidence.
-4. Read `cargo run --manifest-path tools/factory/Cargo.toml --locked -- status`. UX-01, DSK-01, FMT-01 and FMT-02 have
-   registered scopes. Registration alone does not permit pickup: each still requires
-   a reviewed Ready handoff and live Ready status. FMT-02 has a bounded discovery
-   packet; its readiness evidence is recorded in the handoff. Prepare later
-   scopes in reviewed policy changes after accepted predecessor handoffs land.
+4. Read `cargo run --manifest-path tools/factory/Cargo.toml --locked -- status`.
+   Each registered scope in [the policy](policy.json) still requires a reviewed
+   Ready handoff and live Ready status. Prepare later scopes in reviewed policy
+   changes after accepted predecessor handoffs land.
 
 Factory CI runs on Linux to keep bootstrap costs down. DSK-01 will add macOS CI
 with the GPUI desktop host; the product still targets macOS and Linux. A local
@@ -52,8 +51,24 @@ contract. FMT-02's discovery packet and scope were reviewed in
 [PR #80](https://github.com/panoptes-ai/mythic/pull/80), merged at
 `776ac8ef1750b7f6aee3a43e0fff36d6c5c16859`. Its Ready handoff authorizes
 bounded discovery only. The issue and Project Status must match that handoff;
-live pickup reads accepted main, never a candidate policy. FMT-03 and later
-scopes await accepted inputs.
+live pickup reads accepted main, never a candidate policy.
+
+## Execution contract consumers
+
+These four scopes share read access to `contract/execution`. They can coexist
+once individually Ready. Each conflicts with an FMT-02 writer. FMT-03 also
+reads `contract/portable-format` and conflicts with an FMT-01 writer.
+
+| Feature | Reserved outputs | Verification to include in the handoff |
+| --- | --- | --- |
+| [FMT-03](../alpha/features/FMT-03.md) | Standalone Rust CLI, examples and golden tests under `tools/mythic-inspect/` | Use a local `[workspace]` and lockfile for the policy's format, Clippy and test commands. Verify inspection preserves input bytes. |
+| [SEC-01](../alpha/features/SEC-01.md) | Authority specification and fixtures under `{docs/spec,fixtures}/mythic-authority/v0/` | Review the policy matrix and threat fixtures against the claimed platform support. |
+| [CDX-01](../alpha/features/CDX-01.md) | Codex research in `docs/research/providers/codex/` and redacted fixtures in `fixtures/providers/codex/` | Document a supported integration and retain redacted evidence of a minimal real task. |
+| [CLD-01](../alpha/features/CLD-01.md) | Claude research in `docs/research/providers/claude/` and redacted fixtures in `fixtures/providers/claude/` | Verify supported access and retain redacted evidence of a minimal real task. |
+
+The three discovery scopes have no automated policy commands. Their handoffs
+must specify manual procedures and expected results before pickup. Registration
+grants no provider access and reserves no application or adapter code.
 
 ## Worker startup
 
