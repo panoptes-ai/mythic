@@ -1,7 +1,11 @@
 name: Factory integration
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+  workflow_run:
+    workflows: [Factory tests]
+    types: [requested]
+  # Revalidate independently of the PR's copy of factory.yml, including label removal.
+  schedule:
+    - cron: '9,39 * * * *'
   pull_request:
     branches: [main]
     types: [closed]
@@ -14,14 +18,78 @@ on:
         description: Reconcile an already merged PR instead of checking an open PR
         type: boolean
         default: false
-permissions:
-  contents: read
-  pull-requests: read
-  statuses: write
+permissions: {}
 jobs:
-  check:
-    if: github.event.action != 'closed' && inputs.reconcile != true
+  resolve:
+    if: >-
+      github.ref == 'refs/heads/main' && (
+        github.event_name == 'schedule' ||
+        (github.event_name == 'workflow_run' &&
+         github.event.workflow_run.event == 'pull_request' &&
+         github.event.workflow_run.path == '.github/workflows/factory.yml' &&
+         github.event.workflow_run.head_repository.id == github.event.repository.id) ||
+        (github.event_name == 'workflow_dispatch' && !inputs.reconcile))
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      targets: ${{ steps.open.outputs.targets }}
+    steps:
+      - id: open
+        name: Resolve live PR heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.pull_request }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The run's pull_requests array can be empty. Use only live repository
+          # metadata and pass only PR numbers and SHAs into the matrix.
+          pulls="repos/$GITHUB_REPOSITORY/pulls"
+          candidates() {
+            case "$GITHUB_EVENT_NAME" in
+              workflow_dispatch)
+                [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+                gh api "$pulls/$PR_NUMBER" ;;
+              workflow_run)
+                [[ -n "$HEAD_BRANCH" ]] || exit 1
+                gh api --method GET "$pulls" -f state=open -f base=main \
+                  -f "head=$GITHUB_REPOSITORY_OWNER:$HEAD_BRANCH" --jq '.[]' ;;
+              schedule)
+                gh api --paginate "$pulls?state=open&base=main&per_page=100" --jq '.[]' ;;
+              *) exit 1 ;;
+            esac
+          }
+          targets=$(candidates | jq -cne '
+              [limit(101; inputs |
+                select(.state == "open" and .base.ref == "main" and
+                       .head.repo.full_name == env.GITHUB_REPOSITORY) |
+                select(env.GITHUB_EVENT_NAME != "workflow_run" or
+                      (.head.ref == env.HEAD_BRANCH and .head.sha == env.HEAD_SHA)) |
+                {pr: .number, head: .head.sha})] |
+              if length > 100 then error("Too many open PRs for one sweep") else . end |
+              if env.GITHUB_EVENT_NAME != "schedule" and length != 1
+              then error("Expected one open PR to main at the triggering head") else . end')
+          echo "targets=$targets" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: resolve
+    if: needs.resolve.outputs.targets != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJSON(needs.resolve.outputs.targets) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: factory-check-${{ matrix.head }}
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
     steps:
       # Never check out or execute candidate code in this privileged workflow.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -36,18 +104,27 @@ jobs:
       - name: Validate with accepted coordinator
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pull_request }}
+          PR_NUMBER: ${{ matrix.pr }}
+          HEAD_SHA: ${{ matrix.head }}
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
-          head=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
           result=success
-          tools/factory/target/debug/mythic-factory check --pr "$PR_NUMBER" --head "$head" || result=failure
-          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$head" \
-            -f state="$result" -f context='factory/integration' \
-            -f description='Ownership, exact head/base, scope and acceptance evidence' \
-            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          tools/factory/target/debug/mythic-factory check --pr "$PR_NUMBER" --head "$HEAD_SHA" || result=failure
+          # Avoid exhausting GitHub's per-commit status limit on recurring checks.
+          previous=
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            previous=$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/status" \
+              --jq '.statuses[] | select(.context == "factory/integration") | .state')
+          fi
+          if [[ "$previous" != "$result" ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
+              -f state="$result" -f context='factory/integration' \
+              -f description='Ownership, exact head/base, scope and acceptance evidence' \
+              -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi
           [[ "$result" == success ]]
 
   reconcile:

@@ -216,13 +216,42 @@ It rechecks head/base/ownership on CAS retry. Verification failure retains the
 claim without acquiring a new slot. A previous reservation remains tied to its old
 head; it cannot validate a changed candidate. Use `unintegrate` to release it.
 
-Push that exact head and open a PR with `Closes #<feature issue>`. The trusted-base
-workflow checks ownership, scope, current target and stored evidence without
-executing candidate code. If the PR already existed, rerun the workflow:
+Push that exact head and open a PR with `Closes #<feature issue>`. Opening,
+reopening, pushing, marking ready for review and adding or removing labels
+request **Factory tests**. Its `workflow_run: requested` event starts **Factory
+integration** from the default branch in parallel. This avoids depending on
+`pull_request_target`, which GitHub blocks by default on public repositories.
+
+The event supplies a branch and commit, never an approval. The check requires
+one open same-repository PR to main matching both, even when GitHub omits the
+run's PR list. It builds only the coordinator from main, consumes no candidate
+artifacts or caches, and checks ownership, scope, current target and stored
+evidence against that exact head. A stale or ambiguous lookup cannot publish
+success for a newer commit. Require both `factory/integration` on the PR head and
+`test` in main's ruleset. A missing status must block merging.
+
+The PR can change its own copy of Factory tests, including its label triggers.
+As an independent backstop, main schedules a fresh check of open same-repository
+PRs to main twice per hour. This also catches removed maintenance labels and
+expired reservations. Scheduled checks write only changed verdicts. The resolver
+rejects a sweep with more than 100 eligible PRs. Forks do not count toward
+that limit. Event and manual checks query their target directly.
+GitHub can delay scheduled runs. After a label or reservation change, wait for
+a fresh check or dispatch one before merging. Do not rely on an earlier success.
+
+The automatic trigger takes effect once the workflow is on main. Rerunning
+Factory tests does not emit another `requested` event. To recheck an existing
+PR after reserving integration, or retry the check, dispatch it from main:
 
 ```sh
-gh workflow run factory-integration.yml -f pull_request=PR_NUMBER
+gh workflow run factory-integration.yml --ref main -f pull_request=PR_NUMBER
 ```
+
+After rollout, verify a same-repository PR to main from the Actions tab.
+Match the head SHA in **Factory tests** to the commit carrying the
+`factory/integration` status. Its details link must lead to **Factory integration**
+on main. Check that a label change triggers a fresh verdict on the same SHA
+and a new push gets its own verdict. A missing feature reservation must fail.
 
 Any new commit or advancement of main requires a fresh integration. Keep the claim
 alive during review. To release only the integration slot:
@@ -294,9 +323,9 @@ cargo run --manifest-path tools/factory/Cargo.toml --locked -- complete --featur
 
 The Factory integration workflow runs `reconcile-merge --pr NUMBER` on the
 `pull_request` closed event for same-repository merges into main. This works
-independently of the pre-merge `pull_request_target` policy. It builds accepted
-main only and writes the coordination ledger using the
-Actions token; branch rules must permit that ordinary fast-forward write. It does
+independently of the pre-merge check. It builds accepted main only and writes
+the coordination ledger using the Actions token; branch rules must permit that
+ordinary fast-forward write. It does
 not run candidate commands, require the original worktree identity or edit issues.
 A separate step syncs Project status after the ledger update. The Actions job
 summary records the outcome.
