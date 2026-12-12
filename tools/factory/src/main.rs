@@ -13,7 +13,24 @@ fn main() {
     let result = if args.operation == Operation::ValidateRoadmap {
         roadmap::validate(&args.root)
     } else {
-        Repo::discover().and_then(|repo| app::run(&repo, args))
+        Repo::discover().and_then(|repo| {
+            let operation = args.operation;
+            let result = app::run(&repo, args)?;
+            // Never retry a committed transition because its Project projection failed.
+            // Actions uses a separate step with organization Project access.
+            if matches!(
+                operation,
+                Operation::Claim | Operation::Release | Operation::Recover | Operation::Expand
+                    | Operation::Integrate | Operation::Unintegrate | Operation::Complete
+                    | Operation::ReconcileMerge
+            ) && std::env::var_os("GITHUB_ACTIONS").is_none()
+            {
+                if let Err(error) = repo.sync_project(true) {
+                    eprintln!("Factory command succeeded. Project sync failed: {error:#}. Retry sync-project --apply.");
+                }
+            }
+            Ok(result)
+        })
     };
     match result {
         Ok(result) => println!(

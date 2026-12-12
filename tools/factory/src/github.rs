@@ -11,7 +11,7 @@ const QUERY: &str = r#"query($owner:String!,$number:Int!,$cursor:String) {
   items(first:100,after:$cursor) {
    pageInfo { hasNextPage endCursor }
    nodes {
-    isArchived
+    id isArchived
     fieldValueByName(name:"Status") { ... on ProjectV2ItemFieldSingleSelectValue { name } }
     content { ... on Issue {
      number title state repository { nameWithOwner }
@@ -28,6 +28,7 @@ pub fn project_pages(
     let (mut rows, mut seen) = (BTreeMap::new(), BTreeSet::new());
     let mut cursor: Option<String> = None;
     loop {
+        ensure!(seen.len() < 20, "Project exceeds page limit");
         let response = fetch(cursor.as_deref())?;
         ensure!(
             response
@@ -52,7 +53,17 @@ pub fn project_pages(
                 .iter()
                 .map(|l| string(l, "name").map(str::to_owned))
                 .collect::<Result<_>>()?;
-            rows.insert(number,json!({"state":string(issue,"state")?,"title":string(issue,"title")?,"archived":item["isArchived"],"status":item["fieldValueByName"]["name"],"labels":labels}));
+            rows.insert(
+                number,
+                json!({
+                    "item": item["id"],
+                    "state": string(issue, "state")?,
+                    "title": string(issue, "title")?,
+                    "archived": item["isArchived"],
+                    "status": item["fieldValueByName"]["name"],
+                    "labels": labels
+                }),
+            );
         }
         let more = page["pageInfo"]["hasNextPage"]
             .as_bool()

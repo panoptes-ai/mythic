@@ -14,6 +14,7 @@ use std::{
 pub enum Operation {
     ValidateRoadmap,
     Status,
+    SyncProject,
     Check,
     Claim,
     Heartbeat,
@@ -30,6 +31,9 @@ pub enum Operation {
 pub struct Args {
     #[arg(value_enum)]
     pub operation: Operation,
+    /// Write proposed changes for sync-project (default: preview only).
+    #[arg(long)]
+    pub apply: bool,
     #[arg(long, default_value = "")]
     pub feature: String,
     #[arg(long, default_value = "")]
@@ -62,6 +66,10 @@ pub fn run(repo: &Repo, args: Args) -> Result<Value> {
         repo.gh(&["repo", "view", "--json", "nameWithOwner"])?["nameWithOwner"] == REPOSITORY,
         "Wrong repository"
     );
+    if args.operation == Operation::SyncProject {
+        return repo.sync_project(args.apply);
+    }
+    ensure!(!args.apply, "--apply requires sync-project");
     if args.operation == Operation::Check {
         return repo.check_pr(args.pr, &args.head, now()?);
     }

@@ -24,7 +24,7 @@ Activate after review:
    fast-forward writes. Confirm these settings actually work; shipping YAML does
    not install branch rules.
 3. Supply Git, Rust 1.100.1 (verified toolchain), authenticated `gh` with repository write and Project
-   read access, and a clean independent branch/worktree per worker. Feature
+   read access (write for synchronization), and a clean independent branch/worktree per worker. Feature
    tooling (Rust, GPUI dependencies, schema validator dependencies) comes from
    that feature's handoff. Do not copy credentials into notes or evidence.
 4. Read `cargo run --manifest-path tools/factory/Cargo.toml --locked -- status`.
@@ -102,10 +102,9 @@ must also match. If the response is lost, inspect `status` for the retained clai
 do not create a second worker to retry the same work.
 
 Wait for a successful claim before implementation. Read the claimed feature's
-[handoff](../alpha/agent-handoff.md). No automatic status change occurs in GitHub:
-the ledger is the execution authority and Project Ready is the pickup permission.
-An operator may project progress into the Project separately. The coordinator
-does not promote successors or interpret issue closure as accepted evidence.
+[handoff](../alpha/agent-handoff.md). The ledger owns execution. Pickup still
+requires a live Ready item and a reviewed Ready handoff on main. See
+[Project synchronization](#project-synchronization) for status updates.
 
 ```sh
 cargo run --manifest-path tools/factory/Cargo.toml --locked -- heartbeat --feature FMT-01 --token TOKEN
@@ -114,6 +113,50 @@ cargo run --manifest-path tools/factory/Cargo.toml --locked -- heartbeat --featu
 Renew at least every 15 minutes. A claim is stale after 30 minutes without renewal,
 but **retains all reservations**. A long test run can renew the same owner after
 verification; a recovered/replaced token cannot integrate its old result.
+
+## Project synchronization
+
+Use an authenticated `gh` to preview or apply the proposed Status changes.
+
+```sh
+cargo run --manifest-path tools/factory/Cargo.toml --locked -- sync-project
+cargo run --manifest-path tools/factory/Cargo.toml --locked -- sync-project --apply
+```
+
+The factory uses remote main and the live coordination ledger. It only updates
+the Status of mapped, unarchived feature issues. Keep issue numbers in
+`backlog_issues` until moving them into `features` with a reviewed scope.
+A backlog mapping grants no scope or pickup permission.
+
+| Factory state, in priority order | Project Status |
+| --- | --- |
+| Claim with the integration slot | In review |
+| Any other claim, including stale ownership | In progress |
+| Recorded completion | Done |
+| Open issue, approved Ready handoff, reviewed scope and no reservation conflict | Ready |
+| Otherwise, including a closed issue without completion | Backlog |
+
+An incomplete merge releases ownership. Its remaining work can return to Ready.
+Closing a dependency cannot promote its successors. Before writing Ready the
+coordinator also checks the issue's `**Readiness:** ready ·` marker. Keep the
+issue mirror current. To suspend pickup, block the handoff on main. A manual
+column move may be repaired on the next run.
+
+Local CLI ownership changes trigger sync after the ledger commit. Heartbeats
+and read-only commands skip it. A warning means the ledger operation succeeded
+but the board may lag. Retry `sync-project --apply` separately. Each write
+rechecks the item and remote refs. Git and Projects cannot commit atomically.
+An interruption or concurrent update can leave partial changes. The next run
+reads current state and writes only outstanding differences.
+
+For hosted sync configure the Actions secret `FACTORY_PROJECT_TOKEN` with
+organization Projects read/write and repository Issues and metadata read.
+[GitHub's repository token cannot access organization Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/automating-projects-using-actions).
+The sync steps use accepted main with the credential supplied only at runtime.
+The Factory tests workflow runs sync on manual dispatch on main and twice per
+hour. Factory integration runs it after merge reconciliation. Missing
+credentials or failed writes surface as workflow errors. To retry, run
+`gh workflow run factory.yml --ref main`.
 
 ## Ownership and scope changes
 
@@ -249,11 +292,14 @@ cargo run --manifest-path tools/factory/Cargo.toml --locked -- complete --featur
 
 ### Automatic post-merge reconciliation
 
-The Factory integration workflow runs `reconcile-merge --pr NUMBER` when a PR
-merges. It builds accepted main only and writes the coordination ledger using the
+The Factory integration workflow runs `reconcile-merge --pr NUMBER` on the
+`pull_request` closed event for same-repository merges into main. This works
+independently of the pre-merge `pull_request_target` policy. It builds accepted
+main only and writes the coordination ledger using the
 Actions token; branch rules must permit that ordinary fast-forward write. It does
-not run candidate commands, require the original worktree identity, or edit issues
-or Project status. The Actions job summary records the outcome.
+not run candidate commands, require the original worktree identity or edit issues.
+A separate step syncs Project status after the ledger update. The Actions job
+summary records the outcome.
 
 A matching claim with complete stored integration evidence follows the same exact
 head, closing-issue and successor checks as manual `complete`. Otherwise the
@@ -279,9 +325,9 @@ merge. Merge automation never bypasses the required pre-merge reviews and checks
 
 Completion verifies a merged same-repository PR to main with the claimed branch,
 exact reserved head and closing reference to the feature. It records evidence and
-releases ownership. It does not close issues, edit Project status or auto-promote
-successors. GitHub may close the issue when its PR merges; that alone is not factory
-completion. Keep the slot until completion, or use explicit release/handoff if the
+releases ownership. It does not close issues or auto-promote successors. GitHub
+may close the issue when its PR merges. Factory completion requires evidence.
+Keep the slot until completion, or use explicit release/handoff if the
 work needs a different owner. Completion references are structurally checked;
 semantic validation of successor updates remains a reviewer responsibility.
 
@@ -325,8 +371,14 @@ The remote `factory/coordination` branch contains only versioned `state.json`.
 Each mutation commits on the observed head and uses a non-force push. A race loser
 reloads state and scheduling inputs. Only ledger pushes skip local Git hooks;
 application pushes keep their normal hooks. The latest 100 events are materialized;
-older events remain in Git history. This history is auditable under protected refs,
-not tamper-proof against repository administrators.
+older events remain in Git history. The ledger retains completed feature IDs
+as events leave the window. When a legacy writer omits this index, the factory
+rebuilds it from overlapping windows in Git history. The latest transition
+for each feature wins. Reads fail closed on missing or discontinuous history
+or if recovery would require looking back more than 10,000 commits. The next
+ledger mutation stores the index. Upgrade writers together to avoid repeated
+recovery. Protected refs make history auditable. Repository administrators
+can still rewrite it.
 
 The private `mythic-factory-id` file lives in each worktree's Git directory. Do not
 copy it to another active workspace. The factory works across separate clones and

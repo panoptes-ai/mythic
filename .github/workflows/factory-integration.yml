@@ -1,7 +1,10 @@
 name: Factory integration
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled, closed]
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+  pull_request:
+    branches: [main]
+    types: [closed]
   workflow_dispatch:
     inputs:
       pull_request:
@@ -49,9 +52,12 @@ jobs:
 
   reconcile:
     if: >-
-      (github.event.action == 'closed' && github.event.pull_request.merged == true) ||
-      (github.event_name == 'workflow_dispatch' && inputs.reconcile == true)
+      github.ref == 'refs/heads/main' && (
+        (github.event_name == 'pull_request' && github.event.pull_request.merged == true &&
+         github.event.pull_request.head.repo.full_name == github.repository) ||
+        (github.event_name == 'workflow_dispatch' && inputs.reconcile == true))
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
       pull-requests: read
@@ -79,3 +85,10 @@ jobs:
           tools/factory/target/debug/mythic-factory reconcile-merge --pr "$PR_NUMBER" > reconciliation.json
           cat reconciliation.json
           { echo '### Factory post-merge reconciliation'; echo '```json'; cat reconciliation.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Reconcile Project status after merge
+        if: github.repository == 'panoptes-ai/mythic'
+        env:
+          GH_TOKEN: ${{ secrets.FACTORY_PROJECT_TOKEN }}
+        run: |
+          : "${GH_TOKEN:?Configure FACTORY_PROJECT_TOKEN for organization Project access}"
+          tools/factory/target/debug/mythic-factory sync-project --apply

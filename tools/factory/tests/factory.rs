@@ -743,8 +743,26 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
         r#"#!/bin/sh
 case "$1:$2" in
   repo:view) printf '%s\n' '{"nameWithOwner":"panoptes-ai/mythic"}' ;;
+  issue:view) if [ -f "$FACTORY_TEST_PROJECT.blocked" ]; then echo false; else echo true; fi ;;
   api:user) printf '%s\n' '{"login":"alice"}' ;;
-  api:graphql) cat "$FACTORY_TEST_PROJECT" ;;
+  api:graphql)
+    file="$FACTORY_TEST_PROJECT"
+    case "$4" in
+      *updateProjectV2ItemFieldValue*)
+        [ ! -f "$file.fail" ] || exit 1
+        case "$*" in
+          *"project=proj -f field=status -f item=item-18 -f option=busy") cp "$file.busy" "$file" ;;
+          *"project=proj -f field=status -f item=item-18 -f option=ready") cp "$file.ready" "$file" ;;
+          *) exit 1 ;;
+        esac
+        echo '{"data":{"updateProjectV2ItemFieldValue":{"projectV2Item":{"id":"item-18"}}}}' ;;
+      *'field(name:"Status")'*)
+        if [ -f "$file.race" ]; then
+          git push -q origin HEAD:refs/heads/main || exit 1
+        fi
+        echo '{"data":{"organization":{"projectV2":{"id":"proj","field":{"id":"status","options":[{"name":"Ready","id":"ready"},{"name":"In progress","id":"busy"}]}}}}}' ;;
+      *) cat "$file" ;;
+    esac ;;
   pr:view) cat "$FACTORY_TEST_PR" ;;
   *) exit 1 ;;
 esac
@@ -759,6 +777,7 @@ esac
             .args(args)
             .current_dir(env.a.root.join("docs"))
             .env("PATH", &path)
+            .env_remove("GITHUB_ACTIONS")
             .env("FACTORY_TEST_PROJECT", &response)
             .env("FACTORY_TEST_PR", &pr_response)
             .output()?)
@@ -780,6 +799,32 @@ esac
             .collect::<Vec<_>>(),
         ["DSK-01", "FMT-01", "FMT-02", "FMT-03", "UX-01"]
     );
+    // Give the fake Project the expected starting state for all mapped issues.
+    let (_, features) = fixtures();
+    for (suffix, status) in [("ready", "Ready"), ("busy", "In progress")] {
+        let nodes: Vec<_> = project_rows(&policy).into_iter().map(|(number, row)| {
+            let title = row["title"].as_str().unwrap();
+            let id = title.split_once(':').unwrap().0;
+            let name = if number == 18 {
+                status
+            } else if features[id]["handoff"]["state"] == "ready" {
+                "Ready"
+            } else {
+                "Backlog"
+            };
+            json!({"id":row["item"],"isArchived":false,"fieldValueByName":{"name":name},
+                "content":{"number":number,"title":title,"state":"OPEN","repository":{"nameWithOwner":REPOSITORY},
+                "labels":{"nodes":[{"name":"type:feature"}],"pageInfo":{"hasNextPage":false}}}})
+        }).collect();
+        project["data"]["organization"]["projectV2"]["items"]["nodes"] = json!(nodes);
+        fs::write(
+            response.with_extension(format!("json.{suffix}")),
+            serde_json::to_vec(&project)?,
+        )?;
+    }
+    let ready = response.with_extension("json.ready");
+    let busy = response.with_extension("json.busy");
+    fs::copy(&ready, &response)?;
     let result = invoke(&["claim", "--feature", "UX-01"])?;
     assert!(
         result.status.success(),
@@ -788,6 +833,7 @@ esac
     );
     let result: Value = serde_json::from_slice(&result.stdout)?;
     let token = result["token"].as_str().unwrap();
+    assert!(fs::read(&response)? == fs::read(&busy)?);
     assert_eq!(env.a.read()?.1.claims.len(), 1);
     assert!(!invoke(&["claim", "--feature", "UX-01"])?.status.success());
     assert!(
@@ -800,6 +846,8 @@ esac
             .status
             .success()
     );
+    let fail = response.with_extension("json.fail");
+    fs::write(&fail, "")?;
     assert!(
         invoke(&[
             "release",
@@ -814,6 +862,33 @@ esac
         .success()
     );
     assert!(env.a.read()?.1.claims.is_empty());
+    // An API failure cannot roll back release. Preview is read-only.
+    let preview = invoke(&["sync-project"])?;
+    assert!(preview.status.success());
+    assert_eq!(
+        serde_json::from_slice::<Value>(&preview.stdout)?["changes"],
+        json!([
+            {"issue":18,"from":"In progress","to":"Ready"}
+        ])
+    );
+    assert!(!invoke(&["sync-project", "--apply"])?.status.success());
+    fs::remove_file(&fail)?;
+    let blocked = response.with_extension("json.blocked");
+    fs::write(&blocked, "")?;
+    assert!(!invoke(&["sync-project", "--apply"])?.status.success());
+    assert!(fs::read(&response)? == fs::read(&busy)?);
+    fs::remove_file(blocked)?;
+    let race = response.with_extension("json.race");
+    fs::write(&race, "")?;
+    env.a
+        .git(&["commit", "--allow-empty", "-m", "advance target"])?;
+    let stale = invoke(&["sync-project", "--apply"])?;
+    assert!(!stale.status.success());
+    assert!(String::from_utf8_lossy(&stale.stderr).contains("Factory changed"));
+    assert!(fs::read(&response)? == fs::read(&busy)?);
+    fs::remove_file(race)?;
+    assert!(invoke(&["sync-project", "--apply"])?.status.success());
+    assert!(fs::read(&response)? == fs::read(&ready)?);
     // Merge reconciliation runs from main without the original owner's token.
     assert!(invoke(&["claim", "--feature", "UX-01"])?.status.success());
     let (parent, mut state) = env.a.read()?;
@@ -824,6 +899,7 @@ esac
     pr["mergedAtSeconds"] = json!(mythic_factory::app::now()?);
     fs::write(&pr_response, serde_json::to_vec(&pr)?)?;
     env.a.git(&["switch", "main"])?;
+    env.a.git(&["merge", "--ff-only", "work/one"])?;
     let result = invoke(&["reconcile-merge", "--pr", "999"])?;
     assert!(
         result.status.success(),
@@ -919,4 +995,147 @@ fn invalid_or_delayed_merge_cannot_release_ownership() {
     pr["headRefName"] = json!("unrelated");
     s.reconcile_merge(&features, &pr, 130).unwrap();
     assert!(s.claims.contains_key("UX-01"));
+}
+
+fn project_rows(policy: &Policy) -> BTreeMap<u64, Value> {
+    policy
+        .features
+        .iter()
+        .map(|(id, p)| (id, &p.issue))
+        .chain(&policy.backlog_issues)
+        .map(|(id, &issue)| {
+            (
+                issue,
+                json!({
+                    "item":format!("item-{issue}"),"title":format!("{id}: title"),
+                    "labels":["type:feature"],"state":"OPEN","archived":false,"status":null
+                }),
+            )
+        })
+        .collect()
+}
+
+#[test]
+fn project_tracks_ownership_conflicts_and_integration_even_when_phase_is_stale() -> Result<()> {
+    let (policy, features) = fixtures();
+    let mut state = State::default();
+    let rows = project_rows(&policy);
+    let status = |s: &State, issue| {
+        mythic_factory::project::plan(&policy, &features, s, &rows)
+            .unwrap()
+            .into_iter()
+            .find(|change| change.issue == issue)
+            .unwrap()
+            .to
+    };
+    assert_eq!(status(&state, 25), "Ready");
+    let c = claim(&mut state, "FMT-01", "one");
+    assert_eq!(status(&state, 24), "In progress");
+    assert_eq!(status(&state, 25), "Backlog");
+    let o = owner(&c);
+    state.integrate(&features["FMT-01"], &o, slot(&c), 110)?;
+    assert_eq!(status(&state, 24), "In review");
+    let mut request = change("unintegrate", &o);
+    request.feature = "FMT-01";
+    state.change(&request)?;
+    assert_eq!(status(&state, 24), "In progress");
+    request.operation = "release";
+    state.change(&request)?;
+    assert_eq!(status(&state, 24), "Ready");
+    assert_eq!(status(&state, 25), "Ready");
+    Ok(())
+}
+
+#[test]
+fn project_repairs_drift_without_granting_unreviewed_work() -> Result<()> {
+    use mythic_factory::project::plan;
+    let (policy, mut features) = fixtures();
+    let mut state = State::default();
+    let mut rows = project_rows(&policy);
+    assert_eq!(rows.len(), features.len());
+    let c = claim(&mut state, "UX-01", "one");
+    state.reconcile_merge(&features, &merged_pr(), 130)?;
+    assert!(!state.claims.contains_key(&c.feature));
+    rows.get_mut(&18).unwrap()["status"] = json!("Done");
+    rows.get_mut(&21).unwrap()["state"] = json!("CLOSED");
+    rows.get_mut(&24).unwrap()["archived"] = json!(true);
+    features.get_mut("FMT-02").unwrap()["handoff"]["prerequisite_artifacts"][0]["accepted"] =
+        json!(false);
+    rows.insert(999, json!({"title":"UX-01: unrelated"}));
+    let changes = plan(&policy, &features, &state, &rows)?;
+    let status = |n| changes.iter().find(|u| u.issue == n).map(|u| u.to);
+    assert_eq!(status(18), Some("Ready"));
+    assert_eq!(status(21), Some("Backlog"));
+    assert_eq!(status(24), None);
+    assert_eq!(status(25), Some("Backlog"));
+    assert_eq!(status(30), Some("Backlog"));
+    assert_eq!(status(19), Some("Backlog"));
+    assert_eq!(status(999), None);
+    for update in changes {
+        rows.get_mut(&update.issue).unwrap()["status"] = json!(update.to);
+    }
+    assert!(plan(&policy, &features, &state, &rows)?.is_empty());
+    rows.get_mut(&18).unwrap()["title"] = json!("UX-02: wrong");
+    assert!(plan(&policy, &features, &state, &rows).is_err());
+    rows.remove(&18);
+    assert!(plan(&policy, &features, &state, &rows).is_err());
+    Ok(())
+}
+
+#[test]
+fn completed_issue_stays_done_after_event_rotation_and_reload() -> Result<()> {
+    let (policy, features) = fixtures();
+    let mut rows = project_rows(&policy);
+    let mut state = State::default();
+    let c = claim(&mut state, "UX-01", "one");
+    state.integrate(&features["UX-01"], &owner(&c), slot(&c), 110)?;
+    state.reconcile_merge(&features, &merged_pr(), 130)?;
+    let mut legacy = serde_json::to_value(state)?;
+    legacy.as_object_mut().unwrap().remove("completed");
+    let mut state: State = serde_json::from_value(legacy)?;
+    state.restore_completions(|_| unreachable!())?;
+    rows.get_mut(&18).unwrap()["status"] = json!("Ready");
+    rows.get_mut(&18).unwrap()["state"] = json!("CLOSED");
+    let done = |s: &State| {
+        mythic_factory::project::plan(&policy, &features, s, &rows)
+            .unwrap()
+            .iter()
+            .any(|u| u.issue == 18 && u.to == "Done")
+    };
+    assert!(done(&state));
+    let other = claim(&mut state, "FMT-01", "two");
+    let o = owner(&other);
+    let mut heartbeat = change("heartbeat", &o);
+    heartbeat.feature = "FMT-01";
+    for now in 140..245 {
+        heartbeat.now = now;
+        state.change(&heartbeat)?;
+    }
+    assert_eq!(state.events.len(), 100);
+    assert!(done(&serde_json::from_value(serde_json::to_value(state)?)?));
+    Ok(())
+}
+
+#[test]
+fn legacy_history_recovers_evicted_completion_but_respects_newer_claims() -> Result<()> {
+    let event = |id, operation| json!({"feature":id,"operation":operation});
+    let mut history = vec![event("FMT-02", "complete"), event("FMT-03", "complete")];
+    history.extend((0..140).map(|at| json!({"feature":"UX-01","operation":"heartbeat","at":at})));
+    history.push(event("FMT-03", "claim"));
+    let snapshot = |depth| {
+        let end: usize = history.len() - depth;
+        State {
+            completed: None,
+            events: history[end.saturating_sub(100)..end].to_vec(),
+            ..State::default()
+        }
+    };
+    let mut state = snapshot(0);
+    assert!(state.restore_completions(|_| Ok(State::default())).is_err());
+    assert!(state.completed.is_none());
+    state.restore_completions(|depth| Ok(snapshot(depth)))?;
+    let index = state.completed.unwrap();
+    assert!(index.contains("FMT-02"));
+    assert!(!index.contains("FMT-03"));
+    Ok(())
 }
