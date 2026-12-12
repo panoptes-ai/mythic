@@ -29,7 +29,7 @@
 | DSK-03 | feature | [#23 — DSK-03: Provide text interaction, keyboard access, and accessible semantics](https://github.com/panoptes-ai/mythic/issues/23) | DSK | blocked |
 | FMT-01 | feature | [#24 — FMT-01: Specify portable identity and versioned record schemas](https://github.com/panoptes-ai/mythic/issues/24) | FMT | ready |
 | FMT-02 | feature | [#25 — FMT-02: Define the provider-neutral execution contract](https://github.com/panoptes-ai/mythic/issues/25) | FMT | blocked |
-| FMT-03 | feature | [#26 — FMT-03: Validate and inspect portable records outside the app](https://github.com/panoptes-ai/mythic/issues/26) | FMT | blocked |
+| FMT-03 | feature | [#26 — FMT-03: Validate and inspect portable records outside the app](https://github.com/panoptes-ai/mythic/issues/26) | FMT | ready |
 | GIT-01 | feature | [#27 — GIT-01: Persist portable records in the repository with stable Git references](https://github.com/panoptes-ai/mythic/issues/27) | GIT | blocked |
 | GIT-02 | feature | [#28 — GIT-02: Detect external edits and maintain revision-specific evidence](https://github.com/panoptes-ai/mythic/issues/28) | GIT | blocked |
 | GIT-03 | feature | [#29 — GIT-03: Merge concurrent metadata and preserve recoverable conflicts](https://github.com/panoptes-ai/mythic/issues/29) | GIT | blocked |

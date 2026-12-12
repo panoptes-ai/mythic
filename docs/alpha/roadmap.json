@@ -919,9 +919,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "FMT-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ac01f396b49bdfafcef9322b73d6587ddfc6addd",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac01f396b49bdfafcef9322b73d6587ddfc6addd"
           },
           {
             "feature": "FMT-04",
@@ -1287,9 +1287,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "FMT-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ac01f396b49bdfafcef9322b73d6587ddfc6addd",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac01f396b49bdfafcef9322b73d6587ddfc6addd"
           },
           {
             "feature": "SEC-01",
@@ -2067,9 +2067,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "FMT-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ac01f396b49bdfafcef9322b73d6587ddfc6addd",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac01f396b49bdfafcef9322b73d6587ddfc6addd"
           },
           {
             "feature": "GIT-02",
@@ -3417,9 +3417,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "FMT-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ac01f396b49bdfafcef9322b73d6587ddfc6addd",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac01f396b49bdfafcef9322b73d6587ddfc6addd"
           },
           {
             "feature": "SEC-03",
@@ -3500,9 +3500,9 @@
           },
           {
             "feature": "FMT-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ac01f396b49bdfafcef9322b73d6587ddfc6addd",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac01f396b49bdfafcef9322b73d6587ddfc6addd"
           }
         ],
         "blockers": [
@@ -4552,13 +4552,13 @@
           },
           {
             "feature": "FMT-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ac01f396b49bdfafcef9322b73d6587ddfc6addd",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac01f396b49bdfafcef9322b73d6587ddfc6addd"
           }
         ],
         "blockers": [
-          "Consume exact version matching, immutable record revisions and non-destructive unknown-version rejection. FMT-03 remains unaccepted. Supported migration transitions, staging/restore and interruption recovery still require an explicit design; v0 does not invent a future migration.",
+          "Consume exact version matching, immutable record revisions and non-destructive unknown-version rejection. Supported migration transitions, staging/restore and interruption recovery still require an explicit design; v0 does not invent a future migration.",
           "A reviewer must still supply exact owned output paths, runnable feature-specific commands and expected results, decision limits, and a reviewed factory scope before Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",

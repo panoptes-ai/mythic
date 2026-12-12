@@ -69,7 +69,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 ### Prerequisite artifacts
 
 - MAP-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- FMT-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- FMT-03 v0 [inspector tree](https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac01f396b49bdfafcef9322b73d6587ddfc6addd) at `58d49635ac308aafb9dc6efcd4abd8de5f824adc` received [user acceptance](conductor://workspace?id=bf26eecc-35fb-44f8-8606-0bdec04e8067&session=fb542b50-e0ce-42cf-9f18-04389ae9f05d) on 2026-12-12. Use `mythic-inspect inspect --json -` for a record array or `request` and `offer` for one envelope each. See the [CLI codes](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/b9515cb0567bc75860cbaf8ee7ca13c63b090ed4) and [JSON and text goldens](https://api.github.com/repos/panoptes-ai/mythic/git/trees/24f08b1bcd58cf2b2838b3beca6f8305a552a2eb). Exit 0 includes partial exports, 1 rejects input and 2 signals a usage or operational failure. Distinguish an `invalid_reference` from an absent target. A `resolved_reference` confirms identity and revision only.
 
 ### Decision authority
 
