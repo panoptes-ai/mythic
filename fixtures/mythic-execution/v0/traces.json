@@ -1,0 +1,569 @@
+{
+  "completed": {
+    "request": {
+      "version": 0,
+      "operation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "authority": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+        "revision": 1
+      },
+      "objective": "Explain dependency ordering",
+      "instruction": "Inspect the supplied graph",
+      "delegated_choice": "Choose a traversal order",
+      "constraints": [
+        "Use only the supplied graph"
+      ],
+      "expected_result": "Ordered dependency list",
+      "evidence": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+        "revision": 1
+      },
+      "required": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "offer": {
+      "version": 0,
+      "guaranteed": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "steps": [
+      "effect",
+      "effect",
+      "disconnect",
+      "recover",
+      {
+        "evidence": {
+          "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+          "revision": 1
+        }
+      }
+    ],
+    "expected": {
+      "reason": "completed",
+      "effects": 1,
+      "detail": null
+    }
+  },
+  "disconnect": {
+    "request": {
+      "version": 0,
+      "operation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "authority": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+        "revision": 1
+      },
+      "objective": "Explain dependency ordering",
+      "instruction": "Inspect the supplied graph",
+      "delegated_choice": "Choose a traversal order",
+      "constraints": [
+        "Use only the supplied graph"
+      ],
+      "expected_result": "Ordered dependency list",
+      "evidence": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+        "revision": 1
+      },
+      "required": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "offer": {
+      "version": 0,
+      "guaranteed": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "steps": [
+      "effect",
+      "disconnect"
+    ],
+    "expected": {
+      "reason": "unknown",
+      "effects": 1,
+      "detail": null
+    }
+  },
+  "recovered": {
+    "request": {
+      "version": 0,
+      "operation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "authority": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+        "revision": 1
+      },
+      "objective": "Explain dependency ordering",
+      "instruction": "Inspect the supplied graph",
+      "delegated_choice": "Choose a traversal order",
+      "constraints": [
+        "Use only the supplied graph"
+      ],
+      "expected_result": "Ordered dependency list",
+      "evidence": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+        "revision": 1
+      },
+      "required": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "offer": {
+      "version": 0,
+      "guaranteed": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "steps": [
+      "disconnect",
+      "recover"
+    ],
+    "expected": {
+      "reason": "unknown",
+      "effects": 0,
+      "detail": null
+    }
+  },
+  "omitted": {
+    "request": {
+      "version": 0,
+      "operation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "authority": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+        "revision": 1
+      },
+      "objective": "Explain dependency ordering",
+      "instruction": "Inspect the supplied graph",
+      "delegated_choice": "Choose a traversal order",
+      "constraints": [
+        "Use only the supplied graph"
+      ],
+      "expected_result": "Ordered dependency list",
+      "evidence": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+        "revision": 1
+      },
+      "required": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "offer": {
+      "version": 0,
+      "guaranteed": [],
+      "effect": "observe"
+    },
+    "steps": [],
+    "expected": {
+      "reason": "unsupported",
+      "effects": 0,
+      "detail": "offline"
+    }
+  },
+  "widened-offer": {
+    "request": {
+      "version": 0,
+      "operation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "authority": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+        "revision": 1
+      },
+      "objective": "Explain dependency ordering",
+      "instruction": "Inspect the supplied graph",
+      "delegated_choice": "Choose a traversal order",
+      "constraints": [
+        "Use only the supplied graph"
+      ],
+      "expected_result": "Ordered dependency list",
+      "evidence": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+        "revision": 1
+      },
+      "required": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "offer": {
+      "version": 0,
+      "guaranteed": [
+        "offline"
+      ],
+      "effect": "modify"
+    },
+    "steps": [],
+    "expected": {
+      "reason": "denied",
+      "effects": 0,
+      "detail": null
+    }
+  },
+  "unresolved-authority": {
+    "request": {
+      "version": 0,
+      "operation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "authority": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000004",
+        "revision": 1
+      },
+      "objective": "Explain dependency ordering",
+      "instruction": "Inspect the supplied graph",
+      "delegated_choice": "Choose a traversal order",
+      "constraints": [
+        "Use only the supplied graph"
+      ],
+      "expected_result": "Ordered dependency list",
+      "evidence": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+        "revision": 1
+      },
+      "required": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "offer": {
+      "version": 0,
+      "guaranteed": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "steps": [],
+    "expected": {
+      "reason": "denied",
+      "effects": 0,
+      "detail": null
+    }
+  },
+  "revoked": {
+    "request": {
+      "version": 0,
+      "operation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "authority": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+        "revision": 1
+      },
+      "objective": "Explain dependency ordering",
+      "instruction": "Inspect the supplied graph",
+      "delegated_choice": "Choose a traversal order",
+      "constraints": [
+        "Use only the supplied graph"
+      ],
+      "expected_result": "Ordered dependency list",
+      "evidence": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+        "revision": 1
+      },
+      "required": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "offer": {
+      "version": 0,
+      "guaranteed": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "steps": [
+      "revoke",
+      "effect"
+    ],
+    "expected": {
+      "reason": "revoked",
+      "effects": 0,
+      "detail": null
+    }
+  },
+  "cancelled": {
+    "request": {
+      "version": 0,
+      "operation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "authority": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+        "revision": 1
+      },
+      "objective": "Explain dependency ordering",
+      "instruction": "Inspect the supplied graph",
+      "delegated_choice": "Choose a traversal order",
+      "constraints": [
+        "Use only the supplied graph"
+      ],
+      "expected_result": "Ordered dependency list",
+      "evidence": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+        "revision": 1
+      },
+      "required": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "offer": {
+      "version": 0,
+      "guaranteed": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "steps": [
+      "cancel",
+      "effect"
+    ],
+    "expected": {
+      "reason": "cancelled",
+      "effects": 0,
+      "detail": null
+    }
+  },
+  "future": {
+    "request": {
+      "version": 1,
+      "operation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "authority": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+        "revision": 1
+      },
+      "objective": "Explain dependency ordering",
+      "instruction": "Inspect the supplied graph",
+      "delegated_choice": "Choose a traversal order",
+      "constraints": [
+        "Use only the supplied graph"
+      ],
+      "expected_result": "Ordered dependency list",
+      "evidence": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+        "revision": 1
+      },
+      "required": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "offer": {
+      "version": 0,
+      "guaranteed": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "steps": [],
+    "expected": {
+      "reason": "unsupported-version",
+      "effects": 0,
+      "detail": null
+    }
+  },
+  "malformed": {
+    "request": {
+      "version": 0,
+      "operation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "authority": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+        "revision": 1
+      },
+      "objective": "Explain dependency ordering",
+      "instruction": "Inspect the supplied graph",
+      "delegated_choice": "Choose a traversal order",
+      "constraints": [
+        "Use only the supplied graph"
+      ],
+      "expected_result": "Ordered dependency list",
+      "evidence": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+        "revision": 1
+      },
+      "required": [
+        "offline"
+      ],
+      "extra": true,
+      "effect": "observe"
+    },
+    "offer": {
+      "version": 0,
+      "guaranteed": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "steps": [],
+    "expected": {
+      "reason": "malformed",
+      "effects": 0,
+      "detail": null
+    }
+  },
+  "best-effort": {
+    "request": {
+      "version": 0,
+      "operation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "authority": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+        "revision": 1
+      },
+      "objective": "Explain dependency ordering",
+      "instruction": "Inspect the supplied graph",
+      "delegated_choice": "Choose a traversal order",
+      "constraints": [
+        "Use only the supplied graph"
+      ],
+      "expected_result": "Ordered dependency list",
+      "evidence": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+        "revision": 1
+      },
+      "required": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "offer": {
+      "version": 0,
+      "guaranteed": [],
+      "effect": "observe",
+      "best_effort": [
+        "offline"
+      ]
+    },
+    "steps": [],
+    "expected": {
+      "reason": "malformed",
+      "effects": 0,
+      "detail": null
+    }
+  },
+  "widened-request": {
+    "request": {
+      "version": 0,
+      "operation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "authority": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+        "revision": 1
+      },
+      "objective": "Explain dependency ordering",
+      "instruction": "Inspect the supplied graph",
+      "delegated_choice": "Choose a traversal order",
+      "constraints": [
+        "Use only the supplied graph"
+      ],
+      "expected_result": "Ordered dependency list",
+      "evidence": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+        "revision": 1
+      },
+      "required": [
+        "offline"
+      ],
+      "effect": "modify"
+    },
+    "offer": {
+      "version": 0,
+      "guaranteed": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "steps": [],
+    "expected": {
+      "reason": "denied",
+      "effects": 0,
+      "detail": null
+    }
+  },
+  "stale-evidence": {
+    "request": {
+      "version": 0,
+      "operation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "authority": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+        "revision": 1
+      },
+      "objective": "Explain dependency ordering",
+      "instruction": "Inspect the supplied graph",
+      "delegated_choice": "Choose a traversal order",
+      "constraints": [
+        "Use only the supplied graph"
+      ],
+      "expected_result": "Ordered dependency list",
+      "evidence": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+        "revision": 1
+      },
+      "required": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "offer": {
+      "version": 0,
+      "guaranteed": [
+        "offline"
+      ],
+      "effect": "observe"
+    },
+    "steps": [
+      "effect",
+      "effect",
+      "disconnect",
+      "recover",
+      {
+        "evidence": {
+          "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+          "revision": 2
+        }
+      }
+    ],
+    "expected": {
+      "reason": "unknown",
+      "effects": 1,
+      "detail": null
+    }
+  }
+}

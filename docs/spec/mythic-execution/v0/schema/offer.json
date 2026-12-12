@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 0
+    },
+    "guaranteed": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,31}$"
+      }
+    },
+    "effect": {
+      "enum": [
+        "observe",
+        "modify"
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "guaranteed",
+    "effect"
+  ]
+}
