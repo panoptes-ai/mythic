@@ -47,7 +47,7 @@ An open, inspectable history of why and how the product evolved compounds across
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** implementation
+**Readiness:** ready · **Work type:** implementation
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -61,10 +61,12 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - CONTRIBUTING.md
 - src/README.md
 
-### Remaining blockers
+### Implementation
 
-- Consume schema validation and per-batch identity/revision conflict rules. Production imports must reject duplicate keys, preserve unknown-version bytes, resolve references explicitly, and provide secure file opening and resource bounds; the fixture checker is not the production CLI.
-- A reviewer must still supply exact owned output paths, runnable feature-specific commands and expected results, decision limits, and a reviewed factory scope before Ready.
+- tools/mythic-inspect/ only. Isolated Cargo workspace with Cargo.toml, generated Cargo.lock, src/, README.md, examples/ and tests/ with text and JSON goldens.
+- Start from current main containing this reviewed packet (planning baseline 53377a385b8fa622803e6dcb0ba529299fe9c5a8). Verify accepted artifacts, record the starting commit and claim FMT-03 before implementation.
+- Validate one JSON array per record batch against the v0 record schema and identity/revision rules. Validate individual requests and offers in separate modes against docs/spec/mythic-execution/v0/schema/{request,offer}.json. Use the fixture checkers as test references only.
+- Open regular files securely without following symlinks or racing path checks. Bound bytes, nesting, batch size and output. Reject duplicate keys before decoding. Preserve original bytes on every path.
 
 ### Prerequisite artifacts
 
@@ -78,20 +80,40 @@ Entry points: docs/spec/mythic-format/v0/schema/record.json; docs/spec/mythic-fo
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+The workspace user approved the CLI input convention and scope on 2026-12-12. Internal Rust design and diagnostic wording are delegated. Document and test machine codes and exit statuses. No Git layout decisions, repair, authority decisions, provider access or repository execution. AC-05 covers validation and inspection here. FMT-04 owns migration dry runs and their outstanding evidence.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
 
+Give each direct successor the accepted CLI revision, input modes, diagnostic codes, exit statuses, golden fixtures and remaining blockers. Keep migration verification explicit for FMT-04.
+
 Direct successors: GIT-01, SEC-03, MAP-01, MAP-04, MAP-05, FMT-04
 
 ## Verification
 
-- Run positive and negative schema fixtures through documented CLI commands
-- Assert inspection leaves input bytes unchanged and works headlessly without provider access
-- Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
+Future commands after implementation, from the repository root with jq, cached dependencies and no provider credentials.
+
+```sh
+manifest=tools/mythic-inspect/Cargo.toml
+cargo fmt --manifest-path "$manifest" -- --check
+cargo clippy --manifest-path "$manifest" --locked --all-targets -- -D warnings
+cargo test --manifest-path "$manifest" --locked
+cargo build --manifest-path "$manifest" --locked --offline
+for fixture in valid/all-kinds valid/unavailable invalid/future-version invalid/revision-conflict
+do
+  jq '.records' "fixtures/mythic-format/v0/$fixture.json" |
+    cargo run --offline --locked --manifest-path "$manifest" -- inspect --json -
+  echo "exit $?"
+done
+```
+
+All build checks must pass. Expect identities and relationships (0), unavailable evidence (0), unsupported version (1) and revision conflict (1), respectively.
+
+- Report absent exact revisions in partial exports as unknown, malformed references as invalid and unavailable evidence separately. Never fetch references.
+- Accept equivalent numeric replays. Report conflicting revisions in either order. Test truncated data, duplicate keys, excessive depth and size, symlinks and incompatible versions on original files with byte comparisons before and after inspection.
+- Test valid and invalid requests and offers independently. Verify offline with inert instruction strings and no subprocess, network or write effects.
 
 ## Out of scope
 

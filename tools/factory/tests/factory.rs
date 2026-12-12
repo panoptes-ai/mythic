@@ -778,7 +778,7 @@ esac
             .filter(|r| r["pickup_ready"] == true)
             .map(|r| r["feature"].as_str().unwrap())
             .collect::<Vec<_>>(),
-        ["DSK-01", "FMT-01", "FMT-02", "UX-01"]
+        ["DSK-01", "FMT-01", "FMT-02", "FMT-03", "UX-01"]
     );
     let result = invoke(&["claim", "--feature", "UX-01"])?;
     assert!(
