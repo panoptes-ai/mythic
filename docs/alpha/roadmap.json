@@ -1234,9 +1234,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "SEC-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ac24d8375613c1368113a26830fad6fe147a6402",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac24d8375613c1368113a26830fad6fe147a6402"
           },
           {
             "feature": "DSK-01",
@@ -1317,9 +1317,9 @@
           },
           {
             "feature": "SEC-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ac24d8375613c1368113a26830fad6fe147a6402",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac24d8375613c1368113a26830fad6fe147a6402"
           }
         ],
         "blockers": [
@@ -2773,9 +2773,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "SEC-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ac24d8375613c1368113a26830fad6fe147a6402",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac24d8375613c1368113a26830fad6fe147a6402"
           },
           {
             "feature": "RUN-03",
@@ -4026,9 +4026,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "SEC-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ac24d8375613c1368113a26830fad6fe147a6402",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac24d8375613c1368113a26830fad6fe147a6402"
           },
           {
             "feature": "DSK-01",
@@ -4194,9 +4194,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "SEC-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ac24d8375613c1368113a26830fad6fe147a6402",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac24d8375613c1368113a26830fad6fe147a6402"
           },
           {
             "feature": "SEC-04",
@@ -4549,9 +4549,9 @@
           },
           {
             "feature": "SEC-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ac24d8375613c1368113a26830fad6fe147a6402",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac24d8375613c1368113a26830fad6fe147a6402"
           }
         ],
         "blockers": [
