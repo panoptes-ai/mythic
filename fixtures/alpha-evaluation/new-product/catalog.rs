@@ -4,10 +4,16 @@
 // at the root of this repository.
 
 // Before revision n0: pub fn visible(stock: u32) -> bool { true }
-// After revision n1: accepted D1 hides unavailable stock.
-pub fn visible(stock: u32) -> bool { stock > 0 }
+// n1
+pub fn visible(stock: u32) -> bool {
+    stock > 0
+}
 
 #[test]
-fn unavailable_stock_is_hidden() { assert!(!visible(0)); }
+fn unavailable_stock_is_hidden() {
+    assert!(!visible(0));
+}
 #[test]
-fn available_stock_is_visible() { assert!(visible(1)); }
+fn available_stock_is_visible() {
+    assert!(visible(1));
+}

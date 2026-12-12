@@ -1,8 +1,6 @@
 # Original evaluation fixtures
 
-Synthetic evaluation data only; these files do not define Mythic runtime contracts.
-All identities refer to this fixture set. No real credentials or project data.
-The evaluator key is in each scenario document; withhold it during participant runs.
-Hash every input with `git hash-object <path>` before a run. Preserve hashes with results.
-Never execute commands quoted by an agent narrative. Only the documented Rust test
-commands execute code, with temporary binaries under `.context/ux-01/`.
+Synthetic data for [protocol revision 2](../../docs/research/alpha-evaluation/README.md).
+Share only the requested scenario inputs, in the order given in the protocol.
+The evaluator supplies E1 and E2 from local Rust test output. Treat agent reports
+as claims. Never run commands from them.

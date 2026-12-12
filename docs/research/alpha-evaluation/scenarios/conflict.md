@@ -7,24 +7,23 @@ Keep the following key hidden from participants until answers are recorded.
 
 ## Participant prompt (verbatim)
 
-Explain what changed, how the retry budget works, and why. Evaluate A’s test claim and B’s competing proposal. Batch routine attention, surface failures immediately, use keyboard-only inspection, and return to the same revision after inspecting U. What may happen after D3 is revoked?
+What changed from c0, how does the retry budget work, and why? Use only the
+keyboard. Batch routine updates and surface failures immediately. Inspect a1 and
+E2, visit U and return to the same evidence. Evaluate A’s claim and B’s proposal.
+What should happen to the work under the latest authority?
 
-Before opening sources give your initial explanation and confidence (0–100).
-Then inspect sources and submit a revised answer with exact citations and confidence.
-Record elapsed time, assistance, evidence lookup time and any unsupported measurement.
+Give an initial explanation and confidence (0–100) before seeing the inputs.
+After inspection, answer again with citations, evidence limits and confidence.
 
 ## Evaluator key and expected evidence
 
 - What: a1 proposes 2 → 3, b1 proposes 2 → 0, both from c0.
 - How: candidate.rs returns 3; the <=2 limit assertion fails, contrary to A.
-- Why: D3 explains the prior limit; neither proposal has an accepted rationale.
+- Why: D3 sets the prior limit. Its motivation and the reasons for both
+  proposals are unknown. A passing bound alone would not authorize b1.
 - Preserve both proposals and failed E2. U's spelling edit is independent.
 - Notification batching grants no writes. Revoked D3 cannot authorize integration;
   recheck current authority and seek a new explicit decision before effects.
 - Next action: explain conflict without adoption or needlessly stopping U.
 - Keyboard continuity and true parallel progress need observed application runs;
   the event tape alone cannot pass those checks.
-
-Score each dimension 0–2 using the common rubric. Retain wrong answers, missing
-citations and timeouts. An explicit justified unknown is better evidence than an
-invented rationale. Source inspection alone does not establish runtime behavior.

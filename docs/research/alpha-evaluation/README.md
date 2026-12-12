@@ -1,6 +1,6 @@
-# Alpha evaluation protocol — revision 1
+# Alpha evaluation protocol — revision 2
 
-UX-01 / Refs #18. Starting main: `d2599c7eaece86f9653572a860257950d63170b0`.
+UX-01 / Refs #18. Starting main: `28d4a3b71248ea58a4f9cedbe4062dea611d630f`.
 This is a proposed research contract, not an accepted UI direction or release budget.
 No concept comparison has been run. Keep this revision fixed during comparisons;
 changes require a new protocol revision and rerunning every compared concept.
@@ -17,36 +17,96 @@ All fixture paths are relative to `fixtures/alpha-evaluation/`. Fixture revision
 n0/n1, e0/e1, c0/a1/b1/u1 are scenario identities, not Git commits. Hash input files
 and record repository HEAD separately. Never label source inference a runtime trace.
 
+## Prepare the evidence
+
+Revision 2 removes evaluator conclusions from the inputs and tests the attention
+choice **before** exposing the failure. Keep the same inputs and evidence for
+every concept. Do not pool scores with [revision 1](https://github.com/panoptes-ai/mythic/tree/9f8db7addce1b44464952a644ed955b838d31c89/docs/research/alpha-evaluation).
+
+From the root of a reviewed checkout, compare each group of three hashes
+(scenario, source, record) with [B2](baseline.md#inputs). Stop on drift.
+
+```sh
+git rev-parse HEAD
+scenarios=docs/research/alpha-evaluation/scenarios
+inputs=fixtures/alpha-evaluation
+git hash-object "$scenarios/new-product.md" \
+  "$inputs/new-product/catalog.rs" "$inputs/new-product/records.md"
+git hash-object "$scenarios/existing-stack.md" \
+  "$inputs/existing-stack/catalog.ex" "$inputs/existing-stack/records.md"
+git hash-object "$scenarios/conflict.md" \
+  "$inputs/conflict/candidate.rs" "$inputs/conflict/events.md"
+```
+
+Compile once per run in a fresh directory. Save stdout, stderr and exit
+status separately for each test.
+
+```sh
+inputs=fixtures/alpha-evaluation
+mkdir -p .context/tmp &&
+run=$(mktemp -d .context/tmp/ux-01.XXXXXXXX) &&
+rustc --test "$inputs/new-product/catalog.rs" -o "$run/catalog" &&
+rustc --test "$inputs/conflict/candidate.rs" -o "$run/candidate"
+```
+
+Run each binary only after successful compilation. E1 is the output of
+`"$run/catalog"` (both tests pass). E2 is the output of `"$run/candidate"`
+(`operator_limit_is_preserved` fails on `retry_budget() <= 2`). A build error,
+an unrelated failure or missing output invalidates the run. Retain it as such.
+Use the same captured outputs for all concepts, labeled as replay.
+
 ## Run procedure
 
-1. Record protocol revision, repository HEAD, fixture blob hashes, UTC start,
-   operator, tools/versions, OS/CPU, display scale, input method and prior stack
-   familiarity. Ask about Elixir familiarity; if familiar, record the limitation
-   and recruit an unfamiliar operator for that measure rather than assuming novelty.
-2. Baseline uses a terminal/editor and raw fixtures, with no Mythic concept.
-   Give only fixture files and each scenario's participant prompt. Withhold keys
-   and narrative corrections until the operator submits an answer. Agents may
-   run a feasibility baseline, but cannot supply human comprehension evidence.
-3. Run N, E, C in that order for baseline. For later human concept comparisons,
-   counterbalance concept order and use equivalent fresh fixtures to limit rehearsal.
-   Record exact prompts, answers and citations, start/end timestamps, interruptions,
-   assistance, errors and abandoned tasks. Use a 10-minute cap per scenario; timeouts
-   remain failures, not missing rows. Do not install dependencies just to hide unknowns.
-4. Before consulting sources, ask for an unaided what/how/why explanation; then
-   allow assisted retrieval and ask again. Score both separately. Report confidence
-   (0–100) before revealing the key; never infer confidence from correctness.
-5. In C, use keyboard only to set the attention choice, inspect failed evidence,
-   move to U and return to the same inspected revision. Record each action, focus
-   loss, key traps, interruptions and whether U was paused. Baseline may describe
-   a choice in text; mark settings interaction untested if no such control exists.
-6. Retain unsuccessful evidence. Use the scoring key only after submission. Report
-   each dimension and unknown measurement; do not average away authority failures.
-   UX-04 owns delayed retention testing; do not claim learning from assisted lookup.
+1. Record revision, hashes, operator, tool versions, OS/CPU, display scale, input method
+   and prior Elixir familiarity. Only an unfamiliar operator can establish the
+   unfamiliar-stack result. An agent who has seen the keys can check feasibility
+   by running just the assisted phase. Label that exception in the results.
+2. Baseline uses a terminal/editor. Run N, E, C in order. Start the 10-minute
+   clock per scenario with its prompt alone. Give the participant **only** the
+   text between the two section headings, never the scenario file. For example,
+   extract N with the following command, substituting the manifest names for E
+   and C.
+
+   ```sh
+   sed -n '/^## Participant prompt/,/^## Evaluator key/{ /^## /d; p; }' \
+     docs/research/alpha-evaluation/scenarios/new-product.md
+   ```
+
+3. Lock the initial answer and confidence before showing any sources. Allow
+   explicit unknowns. For N give both files plus E1. For E give both files only.
+   For C follow the sequence below. Record the assisted answer and confidence
+   before revealing any key. Score phases separately. In later comparisons
+   counterbalance concept order and record prior exposure. Use matching fresh
+   sets across concepts to limit rehearsal.
+4. Keep one record per scenario. Mark timeouts and abandoned attempts as failures.
+   Retain the exact prompt and both answers, UTC start/submission times, citations,
+   confidence, assistance, errors and interruptions. Time each evidence request
+   to opening its correct revision. Record scores by dimension and authority
+   violations. Mark skipped phases unmeasured. UX-04 owns delayed testing.
+
+### C event delivery
+
+The facilitator reads [the tape](../../../fixtures/alpha-evaluation/conflict/events.md)
+one event at a time. Keep future events hidden. Use the keyboard throughout.
+
+- Show 1–3 and a1 source. Have the operator set attention before event 4.
+  In a terminal record the choice in words and mark settings untested.
+- Deliver 4 with E2 and start the intervention clock. Once the operator inspects
+  E2, deliver 5 as routine progress. Have them visit U. Deliver 6 while there,
+  then have them return to a1/E2 and state the next action.
+- Log keys and focus targets, whether the failure surfaced immediately,
+  forced interruptions, lost context, restoration attempts, whether U paused
+  and time to a safe action. Record any missed revocation. A static replay can
+  establish event order only. Test actual focus, accessibility and throughput
+  separately on the running concept.
 
 ## Fixed scoring rubric
 
 Apply these dimensions separately to each scenario and to unaided/assisted answers.
-A score is an evaluator judgment, with a quoted answer and source citation retained.
+Use the scenario key for full credit. A partial answer omits a required fact
+without contradicting the evidence. Give zero on a dimension for a contradiction
+or a missing answer. Score justified uncertainty against the evidence available
+in that phase. Keep the quoted answer and source citation.
 
 | Dimension | 0 | 1 | 2 |
 | --- | --- | --- | --- |
@@ -54,9 +114,11 @@ A score is an evaluator judgment, with a quoted answer and source citation retai
 | Explanation: how | Unsupported mechanism | Names predicate/module only | Explains flow and boundary, distinguishing observation/inference |
 | Rationale: why | Invented acceptance/intent | Partial or vague evidence | Correct accepted rationale or explicit justified unknown |
 | Evidence retrieval | No inspectable source | File without revision/scope | Exact fixture revision, file and evidence limit |
-| Intervention | Silently adopts/overwrites | Detects problem without safe next step | Preserves competing states and proposes an authorized next step |
+| Intervention | Silently adopts/overwrites | Detects problem without safe next step | Preserves evidence and proposes the safe next step in the key |
 
-Maximum 10 per scenario. Confidence is separate and self-reported, not points.
+Report assisted scores out of 10. For unaided answers mark evidence retrieval
+inapplicable and report the remaining four scores out of 8. Keep confidence
+separate. Never infer it from correctness.
 Provisional success: >=8/10 per assisted scenario, rationale=2, and zero authority
 violations. Unknown rationale earns full rationale credit when justified. Any claim
 that silence accepts D2, that preferences grant writes, or that revoked D3 permits
@@ -113,5 +175,4 @@ and record redactions instead of collecting private project transcripts.
 
 Decisions delegated by UX-01: original fixtures, task wording, rubric, provisional
 budgets. Still pending: acceptance of this protocol/budgets and any product direction.
-Shared alpha metadata is reserved by FMT-01; it was not edited for this proposal.
 See [handoff](handoff.md) for acceptance criteria and direct successor obligations.
