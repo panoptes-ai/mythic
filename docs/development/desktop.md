@@ -78,14 +78,15 @@ not establish a supported hardware configuration.
   in your graphical session. GPUI 0.3 on Linux treats even an empty value or
   `0` as a request for an invisible window. The desktop rejects this with exit
   status 1 before starting GPUI.
-- A configured but unreachable display or unavailable GPU is a failed launch.
-  Check the compositor/X server and Vulkan driver (`vulkaninfo` if installed).
-  GPUI can fail before `open_window` returns, including through upstream panics;
-  the host does not claim to convert all backend initialization errors to its own
-  diagnostic. Consult the backend's terminal error and this recovery guidance.
+- `display connection failed` (exit 1): launch from a terminal in the current
+  graphical session. Check the named variable against that session. A nonempty
+  `WAYLAND_DISPLAY` takes precedence over `DISPLAY`. For a relative Wayland socket
+  check `XDG_RUNTIME_DIR` too. If you intended to use X11, confirm the X server
+  is reachable and unset any stale `WAYLAND_DISPLAY` for this launch.
 - `Cannot open Mythic's window`: check session/GPU prerequisites. The host returns
   failure rather than keeping an invisible process running after a returned
-  window-open error. It deliberately omits backend payloads from its own message.
+  window-open error. Check the graphics driver with `vulkaninfo` if installed.
+  Host diagnostics omit backend payloads and display values.
 
 ## Architecture and trust boundaries
 
@@ -99,10 +100,14 @@ The user launches the trusted binary. GPUI, OS fonts, display servers and graphi
 drivers form the rendering/native-code trust boundary; Rust does not sandbox
 these dependencies. This host opens no repository files, starts no children, reads
 no credentials and configures no HTTP client or provider. Linux startup checks for
-a nonempty display variable and the absence of `GPUI_HEADLESS`. Closing the
-sole window quits the event loop; the application-lifetime close subscription is
-intentionally detached. The finite window-open task is detached to the application event loop; it handles
-returned errors and cannot outlive that loop. There are no provider/background jobs.
+a nonempty display variable and the absence of `GPUI_HEADLESS`. For named displays,
+GPUI starts without a display and the host awaits one fallible connection before
+opening the window. A launcher-supplied Wayland socket (`WAYLAND_SOCKET`) needs
+GPUI's initial connection path, which can still panic on backend failure.
+
+Closing the sole window quits the event loop. The loop owns the detached close
+subscription and startup tasks. A connection or window error stops the loop.
+The host reports success only after the window opens.
 
 ## Dependency review
 
@@ -142,8 +147,10 @@ test after the build, install `xvfb xauth xdotool fonts-dejavu-core` and run the
 “Verify Linux startup and keyboard exit” step in
 [desktop.yml](../../.github/workflows/desktop.yml) from the repository root.
 It uses a private X server, fresh home and empty project. Missing or empty
-display settings and either value of `GPUI_HEADLESS` tested (empty or `1`)
-must produce the expected diagnostic and exit 1. With normal settings the
+display settings, `GPUI_HEADLESS` (empty or `1`), an invalid X11 address, a
+missing Wayland socket and unavailable Vulkan and OpenGL drivers must each
+produce the expected diagnostic and exit 1. The test also checks that the
+supplied display marker stays out of the log. With normal settings the
 test waits for a visible Mythic window owned by the launched process, focuses
 it, sends Ctrl-W and requires exit 0. A 30-second timeout fails the test.
 
@@ -165,7 +172,8 @@ screenshots alone do not establish accessibility or platform support.
 | macOS 27.2.1 arm64, local Metal desktop | Locked build, launch and Cmd-W exit 0 at Retina 2×. [Earlier resize and native-close evidence](../../crates/mythic-desktop/evidence/README.md) |
 | macOS 15 GitHub runner | Build target; result recorded by CI, not a GUI claim |
 | Ubuntu 24.04 x86_64 | CI build target; real X11/Wayland GUI smoke pending |
-| Debian 13 arm64, Xvfb and Mesa 25.0.7 llvmpipe | Locked build, startup denials and Ctrl-W exit 0. Separate visual check at 800 × 500 and 615 × 389. Virtual X11 only, no hardware GPU or Wayland claim |
+| Debian 13 arm64, Xvfb and Mesa 25.0.7 llvmpipe | Locked build, startup denials and Ctrl-W exit 0. Separate visual check at 800 × 500 and 615 × 389. Virtual X11 only |
+| Debian 13 arm64, Weston 14.0.2 nested in Xvfb | Ctrl-W exit 0 over both a named Wayland socket and an inherited connection. Software rendering only |
 | Other Linux configurations and macOS hardware/versions | Unverified |
 | Windows, mobile, web | Outside this host's supported scope; diagnostic exit only |
 

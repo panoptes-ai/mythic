@@ -56,31 +56,73 @@ impl Render for FoundationView {
     }
 }
 
-pub fn run() -> ExitCode {
-    // The environment indicates whether a Linux display may be available; it is
-    // not proof that the display server or GPU is usable. GPUI owns that check.
-    #[cfg(target_os = "linux")]
-    if !["WAYLAND_DISPLAY", "DISPLAY"]
-        .iter()
-        .any(|name| std::env::var_os(name).is_some_and(|value| !value.is_empty()))
-    {
+#[cfg(target_os = "macos")]
+fn run_application(launch: impl FnOnce(&mut App) + 'static) {
+    gpui_platform::application().run(launch);
+}
+
+#[cfg(target_os = "linux")]
+fn run_application(launch: impl FnOnce(&mut App) + 'static) {
+    use gpui::{GraphicalEnvironment, WindowingRequest};
+
+    let mut environment = GraphicalEnvironment::detect();
+    let configured = |value: &std::ffi::OsString| !value.is_empty();
+    let wayland = environment.wayland_display.as_ref().is_some_and(configured);
+    if !wayland && !environment.x11_display.as_ref().is_some_and(configured) {
         eprintln!(
             "Cannot open Mythic: no Linux display is configured. Launch from a graphical Wayland/X11 session with a working GPU driver. See docs/development/desktop.md#troubleshooting."
         );
-        return ExitCode::FAILURE;
+        return;
     }
 
     // GPUI 0.3 treats even an empty override as headless. Its window would
     // open successfully without a surface or a way for the user to close it.
-    #[cfg(target_os = "linux")]
     if std::env::var_os("GPUI_HEADLESS").is_some() {
         eprintln!("Cannot open Mythic: unset GPUI_HEADLESS to launch the desktop window.");
-        return ExitCode::FAILURE;
+        return;
     }
 
-    let failed = Rc::new(Cell::new(false));
-    let window_failed = failed.clone();
-    gpui_platform::application().run(move |cx: &mut App| {
+    let display = if wayland {
+        // Only GPUI's initial connection can consume a launcher-provided socket.
+        if std::env::var_os("WAYLAND_SOCKET").is_some() {
+            gpui_platform::application().run(launch);
+            return;
+        }
+        // GPUI removes this from the environment when constructing the platform.
+        environment.activation_token = std::env::var("XDG_ACTIVATION_TOKEN")
+            .ok()
+            .filter(|s| !s.is_empty());
+        "WAYLAND_DISPLAY"
+    } else {
+        "DISPLAY"
+    };
+
+    // GPUI 0.3 panics on initial connection errors. Attach once through its
+    // fallible API instead, before creating any window or querying displays.
+    gpui_platform::application()
+        .with_windowing(WindowingRequest::Headless)
+        .run(move |cx| {
+            let connection = cx.request_windowing(WindowingRequest::Windowed(environment));
+            cx.spawn(async move |cx| {
+                if connection.await.is_err() {
+                    // Report the setting, never its value or the backend error.
+                    eprintln!(
+                        "Cannot open Mythic: display connection failed. Check {display} in your \
+                         graphical session. See docs/development/desktop.md#troubleshooting."
+                    );
+                    cx.update(|cx| cx.quit());
+                    return;
+                }
+                cx.update(launch);
+            })
+            .detach();
+        });
+}
+
+pub fn run() -> ExitCode {
+    let status = Rc::new(Cell::new(ExitCode::FAILURE));
+    let window_status = status.clone();
+    run_application(move |cx: &mut App| {
         #[cfg(target_os = "macos")]
         let close_key = "cmd-w";
         #[cfg(target_os = "linux")]
@@ -91,37 +133,41 @@ pub fn run() -> ExitCode {
             if cx.windows().is_empty() {
                 cx.quit();
             }
-        }).detach();
+        })
+        .detach();
         let bounds = Bounds::centered(None, size(px(800.), px(500.)), cx);
         let result = cx.open_window(
             WindowOptions {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),
-                titlebar: Some(TitlebarOptions { title: Some("Mythic".into()), ..Default::default() }),
+                titlebar: Some(TitlebarOptions {
+                    title: Some("Mythic".into()),
+                    ..Default::default()
+                }),
                 ..Default::default()
             },
-            |window, cx| cx.new(|cx| {
-                let focus = cx.focus_handle();
-                focus.focus(window, cx);
-                FoundationView { focus }
-            }),
+            |window, cx| {
+                cx.new(|cx| {
+                    let focus = cx.focus_handle();
+                    focus.focus(window, cx);
+                    FoundationView { focus }
+                })
+            },
         );
         // One finite startup task, owned by the application event loop. No
         // entity borrow crosses the window-creation await.
         cx.spawn(async move |cx| {
             match result.await {
-                Ok(_) => cx.update(|cx| cx.activate(true)),
+                Ok(_) => {
+                    window_status.set(ExitCode::SUCCESS);
+                    cx.update(|cx| cx.activate(true));
+                }
                 Err(_) => {
                     // Do not echo backend payloads, which can contain host paths.
                     eprintln!("Cannot open Mythic's window. Check the display session, graphics drivers and OS dependencies in docs/development/desktop.md#troubleshooting.");
-                    window_failed.set(true);
                     cx.update(|cx| cx.quit());
                 }
             }
         }).detach();
     });
-    if failed.get() {
-        ExitCode::FAILURE
-    } else {
-        ExitCode::SUCCESS
-    }
+    status.get()
 }
