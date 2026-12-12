@@ -71,7 +71,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 ### Prerequisite artifacts
 
 - RUN-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- SEC-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- SEC-01 v0 received [user acceptance](conductor://workspace?id=1a3f4eec-544e-4b8d-b6a5-7f86c757a40f&session=75ef229c-7e59-47c3-a940-6fd91068467f) at `66f93e53d9ba428ec6c6cdd971c312f0b4fa7017`. Use the [policy and decision table](https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac24d8375613c1368113a26830fad6fe147a6402) and [denial fixtures](https://api.github.com/repos/panoptes-ai/mythic/git/trees/c106b67d437ac15f8d49003ab5e358060a8d4bf9). Native enforcement remains unproven on macOS and Linux. Recheck ownership and authority after queue waits and before effects. Both `revoked` and `project-changed-while-queued` must prevent execution.
 
 ### Decision authority
 

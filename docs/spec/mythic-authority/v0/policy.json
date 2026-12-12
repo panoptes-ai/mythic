@@ -1,0 +1,62 @@
+{
+  "version": 0,
+  "status": "accepted",
+  "default": "deny",
+  "targets": ["supplied-graph"],
+  "guarantees": {
+    "offline": {"deny_domains": ["network"]}
+  },
+  "permissions": {
+    "read-graph": {"domain": "filesystem", "effect": "observe"},
+    "replace-graph": {"domain": "filesystem", "effect": "modify"},
+    "run-analyzer": {"domain": "command", "effect": "modify"},
+    "send-graph": {"domain": "network", "effect": "modify"},
+    "use-signer": {"domain": "secret", "effect": "modify"},
+    "publish-report": {"domain": "integration", "effect": "modify"}
+  },
+  "scope": {
+    "combine": "intersection",
+    "layers": ["grant", "user", "project", "task"],
+    "missing_layer": "deny",
+    "require": "all",
+    "excluded_inputs": ["notifications", "repository_text", "model_output"]
+  },
+  "precedence": [
+    {"when": "invalid-input", "result": "denied"},
+    {"when": "revoked", "result": "denied"},
+    {"when": "unresolved-authority", "result": "denied"},
+    {"when": "unsafe-target", "result": "denied"},
+    {"when": "outside-grant", "result": "denied"},
+    {"when": "outside-user", "result": "denied"},
+    {"when": "outside-project", "result": "denied"},
+    {"when": "outside-task", "result": "denied"},
+    {"when": "effect-mismatch", "result": "denied"},
+    {"when": "missing-guarantee", "result": "unsupported"},
+    {"when": "insufficient-enforcement", "result": "unsupported"},
+    {"when": "satisfied", "result": "allowed"}
+  ],
+  "enforcement": {
+    "required_domains": ["filesystem", "command", "network", "secret", "integration"],
+    "modes": {
+      "simulation": {"class": "simulated", "only": ["read-graph"]},
+      "instruction": {"class": "advisory"},
+      "native": {
+        "macos": {
+          "filesystem": {"component": "App Sandbox and file broker", "class": "unproven"},
+          "command": {"component": "sandboxed helper and launcher", "class": "unproven"},
+          "network": {"component": "App Sandbox and egress broker", "class": "unproven"},
+          "secret": {"component": "Keychain broker", "class": "unproven"},
+          "integration": {"component": "integration broker", "class": "unproven"}
+        },
+        "linux": {
+          "filesystem": {"component": "openat2 and Landlock", "class": "unproven"},
+          "command": {"component": "Landlock and launcher", "class": "unproven"},
+          "network": {"component": "network namespace and egress broker", "class": "unproven"},
+          "secret": {"component": "Secret Service broker", "class": "unproven"},
+          "integration": {"component": "integration broker", "class": "unproven"}
+        }
+      }
+    },
+    "required_class": {"simulation": "simulated", "instruction": "enforced", "native": "enforced"}
+  }
+}
