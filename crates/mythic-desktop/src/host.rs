@@ -70,6 +70,14 @@ pub fn run() -> ExitCode {
         return ExitCode::FAILURE;
     }
 
+    // GPUI 0.3 treats even an empty override as headless. Its window would
+    // open successfully without a surface or a way for the user to close it.
+    #[cfg(target_os = "linux")]
+    if std::env::var_os("GPUI_HEADLESS").is_some() {
+        eprintln!("Cannot open Mythic: unset GPUI_HEADLESS to launch the desktop window.");
+        return ExitCode::FAILURE;
+    }
+
     let failed = Rc::new(Cell::new(false));
     let window_failed = failed.clone();
     gpui_platform::application().run(move |cx: &mut App| {
