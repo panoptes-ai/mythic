@@ -236,13 +236,13 @@
         "prerequisite_artifacts": [
           {
             "feature": "UX-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:296d789d22845cf04e3d91c44ca4fc82c63243f7",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/296d789d22845cf04e3d91c44ca4fc82c63243f7"
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "An independent human baseline and reviewed factory scope for the concepts remain outstanding.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -3340,9 +3340,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "UX-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:296d789d22845cf04e3d91c44ca4fc82c63243f7",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/296d789d22845cf04e3d91c44ca4fc82c63243f7"
           },
           {
             "feature": "UX-03",
@@ -3352,7 +3352,7 @@
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "UX-03 still needs an accepted direction at an immutable revision. The independent and delayed testing scope still needs review.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",

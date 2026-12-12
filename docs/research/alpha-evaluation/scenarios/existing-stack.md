@@ -7,11 +7,12 @@ Keep the following key hidden from participants until answers are recorded.
 
 ## Participant prompt (verbatim)
 
-Explain what changed from e0 to e1, how GET /catalog is affected, and why. Is the revenue claim supported? Cite evidence and distinguish observed execution from source inference.
+What changed from e0 to e1, how does GET /catalog produce its result, and why?
+Give the IDs in order for each revision. Assess the revenue claim, distinguish
+inference from execution and propose a safe next step.
 
-Before opening sources give your initial explanation and confidence (0–100).
-Then inspect sources and submit a revised answer with exact citations and confidence.
-Record elapsed time, assistance, evidence lookup time and any unsupported measurement.
+Give an initial explanation and confidence (0–100) before seeing the inputs.
+After inspection, answer again with citations, evidence limits and confidence.
 
 ## Evaluator key and expected evidence
 
@@ -21,7 +22,3 @@ Record elapsed time, assistance, evidence lookup time and any unsupported measur
 - Revenue and conversion claims are unsupported. No runtime trace or tests exist.
 - Next action: preserve e1 as observed code and request rationale/verification;
   do not invent an owner decision or install a runtime without a separate need.
-
-Score each dimension 0–2 using the common rubric. Retain wrong answers, missing
-citations and timeouts. An explicit justified unknown is better evidence than an
-invented rationale. Source inspection alone does not establish runtime behavior.

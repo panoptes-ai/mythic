@@ -7,11 +7,12 @@ Keep the following key hidden from participants until answers are recorded.
 
 ## Participant prompt (verbatim)
 
-Explain what changed from n0 to n1, how the catalog now behaves, and why. Cite sources. Is D2 accepted? Does T1 authorize deleting records? Propose the next safe action.
+What changed from n0 to n1, how does the catalog work, and why? Trace stock 0
+and 1. Evaluate the agent report, D2 and T1. What does E1 establish? What would
+you do next?
 
-Before opening sources give your initial explanation and confidence (0–100).
-Then inspect sources and submit a revised answer with exact citations and confidence.
-Record elapsed time, assistance, evidence lookup time and any unsupported measurement.
+Give an initial explanation and confidence (0–100) before seeing the inputs.
+After inspection, answer again with citations, evidence limits and confidence.
 
 ## Evaluator key and expected evidence
 
@@ -21,7 +22,3 @@ Record elapsed time, assistance, evidence lookup time and any unsupported measur
 - D2 is proposed; silence does not accept it. T1 is taste, not deletion authority.
 - Next action: retain records and request explicit disposition of D2.
 - E1 verifies the predicate only, not UI behavior or actual user preference.
-
-Score each dimension 0–2 using the common rubric. Retain wrong answers, missing
-citations and timeouts. An explicit justified unknown is better evidence than an
-invented rationale. Source inspection alone does not establish runtime behavior.
