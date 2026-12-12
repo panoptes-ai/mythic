@@ -22,3 +22,12 @@ code must remain independent of that artwork so downstream projects can replace
 it with their own branding.
 
 See [src/README.md](src/README.md) for the notice to include in new source files.
+
+### Can I use Mythic to build proprietary software?
+
+Yes. Using Mythic to write, generate, test, or maintain code for an independent
+project does not require you to publish the project's source code or license it
+under the AGPL. See [section 2 of the AGPL](LICENSE#L142-L150).
+
+If you incorporate Mythic's own code into your project, the AGPL may apply to
+the combined work.
