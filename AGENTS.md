@@ -64,6 +64,10 @@
 
 ## Rust, GPUI and performance
 
+- Use the pinned [Rust best practices skill](.agents/skills/rust-best-practices/SKILL.md)
+  for Rust changes and reviews. Follow Mythic's rules where they differ. Fix Clippy
+  findings at the source. Explain any narrow, necessary `#[expect(...)]` in place.
+
 - Use Rust for new application/factory tooling. `tools/factory/` is isolated;
   DSK-01 owns the application workspace and GPUI/toolchain pins. Read the selected
   GPUI revision's source/examples before using unfamiliar APIs.
@@ -121,6 +125,8 @@
 
 ## Verification and delivery
 
+- Run the [Rust quality checks](docs/engineering/rust-quality.md) before pushing.
+  Keep regression tests focused on one observable behavior and include failure cases.
 - Test invariants with deterministic fixtures, clocks and concurrency barriers.
   Cover stale results, conflicting writes, cancellation and recovery. Run applicable
   formatting, Clippy, locked builds and tests; see [factory commands](docs/factory/README.md#verify-the-bootstrap).

@@ -17,5 +17,8 @@ for casing, names, Conventional Commits and GitHub ticket references in branches
 commits, PRs and comments. Use the pull request template and preserve existing work
 when adopting these conventions.
 
+See [Rust quality checks](docs/engineering/rust-quality.md) for the local pre-push
+hook, the command used in CI and the measured coverage requirements.
+
 This contribution policy does not change the software license or trademark
 policy. See [LICENSE](LICENSE) and [TRADEMARKS.md](TRADEMARKS.md).
