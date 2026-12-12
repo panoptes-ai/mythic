@@ -68,7 +68,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 ### Prerequisite artifacts
 
 - SEC-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- DSK-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- DSK-01: The workspace user accepted the [desktop foundation](https://github.com/panoptes-ai/mythic/tree/2c982d1fb24cd19c525e8161d18a0365dde8a85d) at `2c982d1fb24cd19c525e8161d18a0365dde8a85d` on 2026-12-12. [Rust 1.100.1 and GPUI 0.3.0](https://github.com/panoptes-ai/mythic/blob/2c982d1fb24cd19c525e8161d18a0365dde8a85d/Cargo.toml) were tested on macOS Metal and software-rendered Linux X11 and Wayland. Physical Linux GPU verification remains with REL-04. The [desktop entry point](https://github.com/panoptes-ai/mythic/blob/2c982d1fb24cd19c525e8161d18a0365dde8a85d/crates/mythic-desktop/src/main.rs) launches the GPUI host. The [core](https://github.com/panoptes-ai/mythic/blob/2c982d1fb24cd19c525e8161d18a0365dde8a85d/crates/mythic-core/src/lib.rs) runs `cargo test -p mythic-core --locked` without a display. Neither provides process isolation. SEC-01 still owns the enforcement policy.
 
 ### Decision authority
 

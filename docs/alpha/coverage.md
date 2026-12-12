@@ -31,6 +31,10 @@ Each row maps a confirmed requirement or necessary trust implication to explicit
 | R25 | Discover UX without anchoring to familiar or rejected screens | [UX-01](features/UX-01.md#acceptance-criteria) (AC-01–AC-06); [UX-02](features/UX-02.md#acceptance-criteria) (AC-01–AC-06); [UX-03](features/UX-03.md#acceptance-criteria) (AC-01–AC-06) |
 | R26 | Use Mythic to build Mythic, with capability release gates | [REL-03](features/REL-03.md#acceptance-criteria) (AC-01–AC-09); [REL-04](features/REL-04.md#acceptance-criteria) (AC-01–AC-06) |
 
+For R19, DSK-01 AC-01 verifies the native window lifecycle, including on
+software-rendered Linux displays. REL-04 AC-01 and AC-05 require the packaged
+alpha to run on physical Linux graphics hardware before release.
+
 ## Remaining discovery gates
 
 - UX-01–04 must establish actual interaction behavior, evaluation protocol, and measured budgets. No visual layout is approved by this matrix.

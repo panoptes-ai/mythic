@@ -350,6 +350,7 @@
       ],
       "verify": [
         "Build and launch on a documented macOS host and Linux host",
+        "For AC-01, exercise the native window and keyboard exit on both platforms. A software-rendered Linux GUI qualifies for the foundation. Record the display server and renderer. REL-04 owns physical Linux GPU verification.",
         "Run core tests headlessly and inspect license notices for new source files"
       ],
       "out": "Windows support, final layout, or bundling provider credentials.",
@@ -468,9 +469,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "DSK-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "2c982d1fb24cd19c525e8161d18a0365dde8a85d",
+            "artifact_url": "https://github.com/panoptes-ai/mythic/tree/2c982d1fb24cd19c525e8161d18a0365dde8a85d"
           },
           {
             "feature": "UX-03",
@@ -545,9 +546,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "DSK-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "2c982d1fb24cd19c525e8161d18a0365dde8a85d",
+            "artifact_url": "https://github.com/panoptes-ai/mythic/tree/2c982d1fb24cd19c525e8161d18a0365dde8a85d"
           },
           {
             "feature": "UX-03",
@@ -1216,9 +1217,9 @@
           },
           {
             "feature": "DSK-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "2c982d1fb24cd19c525e8161d18a0365dde8a85d",
+            "artifact_url": "https://github.com/panoptes-ai/mythic/tree/2c982d1fb24cd19c525e8161d18a0365dde8a85d"
           }
         ],
         "blockers": [
@@ -3241,6 +3242,7 @@
       ],
       "verify": [
         "Install/upgrade/uninstall release candidates on macOS and Linux",
+        "For AC-01 and AC-05, run the packaged alpha on physical Linux graphics hardware. Record the artifact hash, OS, display server, GPU, driver, active renderer and launch, resize and exit results. Verify hardware acceleration for each claimed Linux GPU configuration. Software rendering alone cannot pass this check.",
         "Verify artifact hashes, license notices, provider setup, and clean-checkout recovery instructions"
       ],
       "out": "Windows, live collaboration, remote execution, additional first-party providers, or replacing Git.",
@@ -3953,9 +3955,9 @@
           },
           {
             "feature": "DSK-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "2c982d1fb24cd19c525e8161d18a0365dde8a85d",
+            "artifact_url": "https://github.com/panoptes-ai/mythic/tree/2c982d1fb24cd19c525e8161d18a0365dde8a85d"
           }
         ],
         "blockers": [

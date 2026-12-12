@@ -84,6 +84,7 @@ Direct successors: None; supply evidence to the Alpha release gate.
 ## Verification
 
 - Install/upgrade/uninstall release candidates on macOS and Linux
+- For AC-01 and AC-05, run the packaged alpha on physical Linux graphics hardware. Record the artifact hash, OS, display server, GPU, driver, active renderer and launch, resize and exit results. Verify hardware acceleration for each claimed Linux GPU configuration. Software rendering alone cannot pass this check.
 - Verify artifact hashes, license notices, provider setup, and clean-checkout recovery instructions
 - Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
 

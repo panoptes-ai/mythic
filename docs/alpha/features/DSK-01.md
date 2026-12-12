@@ -108,6 +108,7 @@ Direct successors: DSK-02, DSK-03, SEC-02, SEC-04
 ## Verification
 
 - Build and launch on a documented macOS host and Linux host
+- For AC-01, exercise the native window and keyboard exit on both platforms. A software-rendered Linux GUI qualifies for the foundation. Record the display server and renderer. REL-04 owns physical Linux GPU verification.
 - Run core tests headlessly and inspect license notices for new source files
 - Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
 
