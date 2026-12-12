@@ -74,6 +74,10 @@ not establish a supported hardware configuration.
   Linux development packages above. Preserve the first Cargo diagnostic.
 - `no Linux display is configured`: start from a graphical session. Do not set
   dummy display values to bypass the guard. CI explicitly checks exit status 1.
+- `unset GPUI_HEADLESS`: run `env -u GPUI_HEADLESS cargo run -p mythic-desktop --locked`
+  in your graphical session. GPUI 0.3 on Linux treats even an empty value or
+  `0` as a request for an invisible window. The desktop rejects this with exit
+  status 1 before starting GPUI.
 - A configured but unreachable display or unavailable GPU is a failed launch.
   Check the compositor/X server and Vulkan driver (`vulkaninfo` if installed).
   GPUI can fail before `open_window` returns, including through upstream panics;
@@ -94,8 +98,8 @@ remain isolated, with their own lockfiles and manifests.
 The user launches the trusted binary. GPUI, OS fonts, display servers and graphics
 drivers form the rendering/native-code trust boundary; Rust does not sandbox
 these dependencies. This host opens no repository files, starts no children, reads
-no credentials and configures no HTTP client or provider. The Linux display check
-reads only display-variable presence and does not grant authority. Closing the
+no credentials and configures no HTTP client or provider. Linux startup checks for
+a nonempty display variable and the absence of `GPUI_HEADLESS`. Closing the
 sole window quits the event loop; the application-lifetime close subscription is
 intentionally detached. The finite window-open task is detached to the application event loop; it handles
 returned errors and cannot outlive that loop. There are no provider/background jobs.
@@ -133,8 +137,15 @@ license or security audit. REL-04 owns distribution compliance.
 ## Verification and acceptance handoff
 
 CI builds macOS 15 and Ubuntu 24.04, runs formatting, locked workspace check,
-Clippy, headless core test and linked desktop build. Linux additionally tests the
-missing-display denial. CI does **not** claim a graphical smoke test.
+Clippy, headless core test and linked desktop build. To repeat the Linux smoke
+test after the build, install `xvfb xauth xdotool fonts-dejavu-core` and run the
+“Verify Linux startup and keyboard exit” step in
+[desktop.yml](../../.github/workflows/desktop.yml) from the repository root.
+It uses a private X server, fresh home and empty project. Missing or empty
+display settings and either value of `GPUI_HEADLESS` tested (empty or `1`)
+must produce the expected diagnostic and exit 1. With normal settings the
+test waits for a visible Mythic window owned by the launched process, focuses
+it, sends Ctrl-W and requires exit 0. A 30-second timeout fails the test.
 
 The final PR records the exact tested commit, command outcomes and screenshots.
 Completion remains blocked until real macOS **and** Linux GUI evidence exists;
@@ -151,10 +162,11 @@ screenshots alone do not establish accessibility or platform support.
 
 | Configuration | Status |
 | --- | --- |
-| macOS 27.2.1 arm64, local Metal desktop | Locked build and GUI launch/resize/native-close pass; Retina 2×; see PR evidence |
+| macOS 27.2.1 arm64, local Metal desktop | Locked build, launch and Cmd-W exit 0 at Retina 2×. [Earlier resize and native-close evidence](../../crates/mythic-desktop/evidence/README.md) |
 | macOS 15 GitHub runner | Build target; result recorded by CI, not a GUI claim |
 | Ubuntu 24.04 x86_64 | CI build target; real X11/Wayland GUI smoke pending |
-| Linux arm64, other distributions, other macOS hardware/versions | Unverified |
+| Debian 13 arm64, Xvfb and Mesa 25.0.7 llvmpipe | Locked build, startup denials and Ctrl-W exit 0. Separate visual check at 800 × 500 and 615 × 389. Virtual X11 only, no hardware GPU or Wayland claim |
+| Other Linux configurations and macOS hardware/versions | Unverified |
 | Windows, mobile, web | Outside this host's supported scope; diagnostic exit only |
 
 Manual checks: launch from an empty directory, inspect native window title,
@@ -169,4 +181,4 @@ completion: DSK-02, DSK-03, SEC-02 and SEC-04. Until acceptance, they may inspec
 this PR's crate entry points and pins as proposed inputs only. DSK-02/03 remain
 blocked on UX-03; SEC-02/04 retain their other security/execution prerequisites.
 No successor is automatically promoted to Ready. Shared handoff edits require
-reserving `handoffs`; another feature currently retains that reservation.
+reserving `handoffs` first.
