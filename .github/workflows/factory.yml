@@ -1,5 +1,8 @@
 name: Factory tests
 on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -7,6 +10,7 @@ permissions:
   contents: read
 jobs:
   test:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -20,3 +24,24 @@ jobs:
       - run: cargo clippy --manifest-path tools/factory/Cargo.toml --locked --all-targets -- -D warnings
       - run: cargo test --manifest-path tools/factory/Cargo.toml --locked
       - run: cargo run --manifest-path tools/factory/Cargo.toml --locked -- validate-roadmap
+
+  sync-project:
+    if: >-
+      github.repository == 'panoptes-ai/mythic' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: factory-project
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Build accepted coordinator
+        run: cargo build --manifest-path tools/factory/Cargo.toml --locked
+      - name: Reconcile Project status
+        env:
+          GH_TOKEN: ${{ secrets.FACTORY_PROJECT_TOKEN }}
+        run: |
+          : "${GH_TOKEN:?Configure FACTORY_PROJECT_TOKEN for organization Project access}"
+          tools/factory/target/debug/mythic-factory sync-project --apply

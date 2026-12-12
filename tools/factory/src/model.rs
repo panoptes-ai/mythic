@@ -9,6 +9,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use uuid::Uuid;
 
 pub const REPOSITORY: &str = "panoptes-ai/mythic";
+const EVENT_WINDOW: usize = 100;
 pub const LEDGER: &str = "refs/heads/factory/coordination";
 pub const POLICY_PATH: &str = "docs/factory/policy.json";
 pub const ROADMAP_PATH: &str = "docs/alpha/roadmap.json";
@@ -37,6 +38,8 @@ pub struct Policy {
     pub stale_seconds: u64,
     pub maintenance_paths: Vec<String>,
     pub features: BTreeMap<String, Prepared>,
+    #[serde(default)]
+    pub backlog_issues: BTreeMap<String, u64>,
     pub additional_scopes: BTreeMap<String, Scope>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -77,6 +80,9 @@ pub struct State {
     pub claims: BTreeMap<String, Claim>,
     pub integration: Option<Integration>,
     pub events: Vec<Value>,
+    // Legacy v1 writers only stored the rolling event window.
+    #[serde(default)]
+    pub completed: Option<BTreeSet<String>>,
 }
 impl Default for State {
     fn default() -> Self {
@@ -85,6 +91,7 @@ impl Default for State {
             claims: BTreeMap::new(),
             integration: None,
             events: vec![],
+            completed: Some(BTreeSet::new()),
         }
     }
 }
@@ -226,6 +233,15 @@ pub fn parse_policy(policy: &str, roadmap: &str) -> Result<(Policy, Features)> {
             "Invalid verification commands"
         );
     }
+    for (id, &issue) in &policy.backlog_issues {
+        ensure!(
+            features.contains_key(id)
+                && !policy.features.contains_key(id)
+                && issue > 0
+                && issues.insert(issue),
+            "Invalid or duplicate backlog issue"
+        );
+    }
     for scope in policy.additional_scopes.values() {
         scope.validate()?;
     }
@@ -240,44 +256,53 @@ pub fn readiness(feature: &Value, prepared: &Prepared, rows: &BTreeMap<u64, Valu
             row["state"] == "OPEN" && row["status"] == "Ready" && row["archived"] == false,
             "Requires open, active issue explicitly Ready"
         );
-        ensure!(
-            array(row, "labels")?.contains(&json!("type:feature"))
-                && string(row, "title")?.starts_with(&format!("{}:", string(feature, "id")?)),
-            "Feature identity/type does not match"
-        );
-        let h = &feature["handoff"];
-        ensure!(
-            h["state"] == "ready" && array(h, "blockers")?.is_empty(),
-            "Handoff blocked"
-        );
-        for key in ["deliverables", "steps", "examples", "verification_commands"] {
-            ensure!(!array(h, key)?.is_empty(), "Missing handoff {key}");
-        }
-        for key in ["decision_limits", "successor_handoff"] {
-            string(h, key)?;
-        }
-        let artifacts = array(h, "prerequisite_artifacts")?;
-        let mut actual = BTreeSet::new();
-        for artifact in artifacts {
-            ensure!(
-                actual.insert(string(artifact, "feature")?.to_owned()),
-                "Duplicate prerequisite"
-            );
-            ensure!(artifact["accepted"] == true, "Unaccepted prerequisite");
-            string(artifact, "revision")?;
-            string(artifact, "artifact_url")?;
-        }
-        ensure!(
-            actual == names(feature, "deps")?,
-            "Prerequisite coverage missing"
-        );
-        Ok(())
+        validate_issue(string(feature, "id")?, row)?;
+        validate_handoff(feature)
     })();
     result
         .err()
         .map(|e| vec![e.to_string()])
         .unwrap_or_default()
 }
+pub fn validate_issue(id: &str, row: &Value) -> Result<()> {
+    ensure!(
+        array(row, "labels")?.contains(&json!("type:feature"))
+            && string(row, "title")?.starts_with(&format!("{id}:")),
+        "Feature identity/type does not match"
+    );
+    Ok(())
+}
+
+pub fn validate_handoff(feature: &Value) -> Result<()> {
+    let h = &feature["handoff"];
+    ensure!(
+        h["state"] == "ready" && array(h, "blockers")?.is_empty(),
+        "Handoff blocked"
+    );
+    for key in ["deliverables", "steps", "examples", "verification_commands"] {
+        ensure!(!array(h, key)?.is_empty(), "Missing handoff {key}");
+    }
+    for key in ["decision_limits", "successor_handoff"] {
+        string(h, key)?;
+    }
+    let artifacts = array(h, "prerequisite_artifacts")?;
+    let mut actual = BTreeSet::new();
+    for artifact in artifacts {
+        ensure!(
+            actual.insert(string(artifact, "feature")?.to_owned()),
+            "Duplicate prerequisite"
+        );
+        ensure!(artifact["accepted"] == true, "Unaccepted prerequisite");
+        string(artifact, "revision")?;
+        string(artifact, "artifact_url")?;
+    }
+    ensure!(
+        actual == names(feature, "deps")?,
+        "Prerequisite coverage missing"
+    );
+    Ok(())
+}
+
 pub fn packet(feature: &Value, prepared: &Prepared) -> Result<String> {
     digest(&json!({"feature": feature, "scope": prepared}))
 }
@@ -355,10 +380,67 @@ impl State {
         );
         Ok(c)
     }
+
+    /// Legacy transactions append one event per commit. Read overlapping
+    /// windows backwards so each feature's newest transition wins.
+    pub fn restore_completions(
+        &mut self,
+        mut ancestor: impl FnMut(usize) -> Result<State>,
+    ) -> Result<()> {
+        if self.completed.is_some() {
+            return Ok(());
+        }
+        let mut latest = BTreeMap::new();
+        let mut previous;
+        let mut page = &*self;
+        let mut depth = 0;
+        loop {
+            if let Some(index) = &page.completed {
+                for id in index {
+                    latest.entry(id.clone()).or_insert(true);
+                }
+                break;
+            }
+            for event in page.events.iter().rev() {
+                let id = string(event, "feature")?;
+                let operation = string(event, "operation")?;
+                latest
+                    .entry(id.to_owned())
+                    .or_insert(operation == "complete");
+            }
+            if page.events.len() < EVENT_WINDOW {
+                break;
+            }
+            depth += EVENT_WINDOW - 1;
+            ensure!(depth <= 10_000, "Legacy ledger exceeds migration limit");
+            let older = ancestor(depth)?;
+            ensure!(
+                older.events.last() == page.events.first(),
+                "Discontinuous ledger history"
+            );
+            previous = older;
+            page = &previous;
+        }
+        self.completed = Some(
+            latest
+                .into_iter()
+                .filter_map(|(id, done)| done.then_some(id))
+                .collect(),
+        );
+        Ok(())
+    }
+
     fn record(&mut self, operation: &str, c: &Claim, note: Value, now: u64) {
+        if let Some(index) = &mut self.completed {
+            if operation == "complete" {
+                index.insert(c.feature.clone());
+            } else {
+                index.remove(&c.feature);
+            }
+        }
         self.events.push(json!({"operation":operation,"feature":c.feature,"token":c.token,"actor":c.actor,"at":now,"note":note}));
-        if self.events.len() > 100 {
-            self.events.drain(..self.events.len() - 100);
+        if self.events.len() > EVENT_WINDOW {
+            self.events.drain(..self.events.len() - EVENT_WINDOW);
         }
     }
     pub fn reserve(

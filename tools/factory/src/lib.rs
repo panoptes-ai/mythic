@@ -6,4 +6,5 @@ pub mod app;
 pub mod git;
 pub mod github;
 pub mod model;
+pub mod project;
 pub mod roadmap;

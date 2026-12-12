@@ -232,9 +232,14 @@ impl Store for Repo {
             &self.remote,
             sha,
         ])?;
-        let state: State =
-            serde_json::from_str(&self.git(&["show", &format!("{sha}:state.json")])?)?;
-        state.validate()?;
+        let load = |revision: &str| -> Result<State> {
+            let state: State =
+                serde_json::from_str(&self.git(&["show", &format!("{revision}:state.json")])?)?;
+            state.validate()?;
+            Ok(state)
+        };
+        let mut state = load(sha)?;
+        state.restore_completions(|depth| load(&format!("{sha}~{depth}")))?;
         Ok((Some(sha.into()), state))
     }
     fn cas(&self, parent: Option<&str>, state: &State) -> Result<bool> {
