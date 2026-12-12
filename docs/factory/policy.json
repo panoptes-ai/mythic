@@ -34,6 +34,34 @@
       "reads": [],
       "checks": [["cargo", "run", "--manifest-path", "tools/format-fixtures/Cargo.toml", "--locked", "--"]],
       "paths": ["docs/spec/mythic-format/v0/", "fixtures/mythic-format/v0/", "tools/format-fixtures/"]
+    },
+    "FMT-03": {
+      "issue": 26,
+      "writes": ["code/portable-inspection"],
+      "reads": ["contract/portable-format", "contract/execution"],
+      "checks": [["cargo", "fmt", "--manifest-path", "tools/mythic-inspect/Cargo.toml", "--", "--check"], ["cargo", "clippy", "--manifest-path", "tools/mythic-inspect/Cargo.toml", "--locked", "--all-targets", "--", "-D", "warnings"], ["cargo", "test", "--manifest-path", "tools/mythic-inspect/Cargo.toml", "--locked"]],
+      "paths": ["tools/mythic-inspect/"]
+    },
+    "SEC-01": {
+      "issue": 30,
+      "writes": ["contract/authority"],
+      "reads": ["contract/execution"],
+      "checks": [],
+      "paths": ["docs/spec/mythic-authority/v0/", "fixtures/mythic-authority/v0/"]
+    },
+    "CDX-01": {
+      "issue": 37,
+      "writes": ["research/providers/codex"],
+      "reads": ["contract/execution"],
+      "checks": [],
+      "paths": ["docs/research/providers/codex/", "fixtures/providers/codex/"]
+    },
+    "CLD-01": {
+      "issue": 39,
+      "writes": ["research/providers/claude"],
+      "reads": ["contract/execution"],
+      "checks": [],
+      "paths": ["docs/research/providers/claude/", "fixtures/providers/claude/"]
     }
   },
   "additional_scopes": {

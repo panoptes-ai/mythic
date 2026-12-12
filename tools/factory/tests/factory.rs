@@ -93,6 +93,19 @@ fn three_foundations_coexist() {
     s.validate().unwrap();
 }
 #[test]
+fn execution_consumers_can_coexist_but_exclude_prerequisite_writers() {
+    let (policy, _) = fixtures();
+    let scope = |id: &str| &policy.features[id].scope;
+    let consumers = ["FMT-03", "SEC-01", "CDX-01", "CLD-01"];
+    for (i, id) in consumers.iter().enumerate() {
+        assert!(scope(id).conflicts(scope("FMT-02")), "{id}");
+        for other in &consumers[..i] {
+            assert!(!scope(id).conflicts(scope(other)), "{id} and {other}");
+        }
+    }
+    assert!(scope("FMT-03").conflicts(scope("FMT-01")));
+}
+#[test]
 fn duplicate_feature_workspace_branch_denied() {
     let (p, fs) = fixtures();
     let mut s = State::default();
