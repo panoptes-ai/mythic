@@ -33,16 +33,16 @@
 | GIT-01 | feature | [#27 — GIT-01: Persist portable records in the repository with stable Git references](https://github.com/panoptes-ai/mythic/issues/27) | GIT | blocked |
 | GIT-02 | feature | [#28 — GIT-02: Detect external edits and maintain revision-specific evidence](https://github.com/panoptes-ai/mythic/issues/28) | GIT | blocked |
 | GIT-03 | feature | [#29 — GIT-03: Merge concurrent metadata and preserve recoverable conflicts](https://github.com/panoptes-ai/mythic/issues/29) | GIT | blocked |
-| SEC-01 | feature | [#30 — SEC-01: Define authority policy and its local enforcement boundary](https://github.com/panoptes-ai/mythic/issues/30) | SEC | blocked |
+| SEC-01 | feature | [#30 — SEC-01: Define authority policy and its local enforcement boundary](https://github.com/panoptes-ai/mythic/issues/30) | SEC | ready |
 | SEC-02 | feature | [#31 — SEC-02: Enforce local process and filesystem execution boundaries](https://github.com/panoptes-ai/mythic/issues/31) | SEC | blocked |
 | SEC-03 | feature | [#32 — SEC-03: Record auditable operations and verify integrity boundaries](https://github.com/panoptes-ai/mythic/issues/32) | SEC | blocked |
 | RUN-01 | feature | [#33 — RUN-01: Implement task lifecycle and capability-aware dispatch](https://github.com/panoptes-ai/mythic/issues/33) | RUN | blocked |
 | RUN-02 | feature | [#34 — RUN-02: Isolate parallel execution workspaces and integrate changes deliberately](https://github.com/panoptes-ai/mythic/issues/34) | RUN | blocked |
 | RUN-03 | feature | [#35 — RUN-03: Cancel local tasks and confirm process-tree termination](https://github.com/panoptes-ai/mythic/issues/35) | RUN | blocked |
 | RUN-04 | feature | [#36 — RUN-04: Stream bounded events without coupling agent progress to rendering](https://github.com/panoptes-ai/mythic/issues/36) | RUN | blocked |
-| CDX-01 | feature | [#37 — CDX-01: Validate supported Codex authentication and capability mapping](https://github.com/panoptes-ai/mythic/issues/37) | CDX | blocked |
+| CDX-01 | feature | [#37 — CDX-01: Validate supported Codex authentication and capability mapping](https://github.com/panoptes-ai/mythic/issues/37) | CDX | ready |
 | CDX-02 | feature | [#38 — CDX-02: Implement the Codex local adapter and conformance evidence](https://github.com/panoptes-ai/mythic/issues/38) | CDX | blocked |
-| CLD-01 | feature | [#39 — CLD-01: Validate supported Claude authentication and capability mapping](https://github.com/panoptes-ai/mythic/issues/39) | CLD | blocked |
+| CLD-01 | feature | [#39 — CLD-01: Validate supported Claude authentication and capability mapping](https://github.com/panoptes-ai/mythic/issues/39) | CLD | ready |
 | CLD-02 | feature | [#40 — CLD-02: Implement the Claude local adapter and conformance evidence](https://github.com/panoptes-ai/mythic/issues/40) | CLD | blocked |
 | MAP-01 | feature | [#41 — MAP-01: Discover project structure with language-independent evidence](https://github.com/panoptes-ai/mythic/issues/41) | MAP | blocked |
 | MAP-02 | feature | [#42 — MAP-02: Connect decisions to architecture, changes, and product behavior](https://github.com/panoptes-ai/mythic/issues/42) | MAP | blocked |

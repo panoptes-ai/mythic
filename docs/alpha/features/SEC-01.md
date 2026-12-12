@@ -47,7 +47,7 @@ An open, inspectable history of why and how the product evolved compounds across
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** discovery
+**Readiness:** ready · **Work type:** discovery
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -60,10 +60,33 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/SEC-01.md
 - CONTRIBUTING.md
 - src/README.md
+- docs/spec/mythic-execution/v0/README.md
+- docs/spec/mythic-execution/v0/decisions.md
+- docs/spec/mythic-execution/v0/schema/request.json
+- docs/spec/mythic-execution/v0/schema/offer.json
+- fixtures/mythic-execution/v0/traces.json
 
-### Remaining blockers
+### Owned deliverables
 
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+- `docs/spec/mythic-authority/v0/README.md` for the proposed policy, trusted actors, platform limits and AC evidence. Put machine-readable precedence and enforcement classifications in `docs/spec/mythic-authority/v0/policy.json`.
+- `fixtures/mythic-authority/v0/cases.json` for synthetic inputs and expected pre-launch decisions, including the resolved authority revision, effective restrictions, enforcement class and reason.
+
+### Startup steps
+
+- Claim SEC-01 from current main containing this packet (planning baseline fb8a473088530b6ea5c93a5337225a885c6ca8a7). Record HEAD and check the pinned FMT-02 inputs for drift. Only acceptance annotations changed in the v0 spec since review.
+- Trace the request authority and effect through the offer and the fake host in `tools/execution-fixtures/src/main.rs`. Separate trusted settings from repository text. Cover filesystem, command, network, secret and integration operations.
+- Propose how user, project and task settings combine. Show the effective decision before dispatch and recheck before each effect. For macOS and Linux, cite platform sources and name the enforcing component, provider limits and evidence gaps for each operation.
+
+### Behavior examples
+
+- With an adopted observation grant and matching supported offer, show the permitted scope. Changing only notification frequency must leave the decision identical.
+- A request for modification under that grant, an unresolved revision or repository instructions claiming approval must never widen authority. A required restriction with only advisory support blocks launch until an explicit policy change.
+
+### Verification commands and procedures
+
+- Run `cargo run --manifest-path tools/execution-fixtures/Cargo.toml --locked --` from the root. Expect exit 0 and 13 conformance cases. This checks the synthetic contract only.
+- After authoring the policy and cases, parse each JSON file with `jq -e 'type == "object" or type == "array"' FILE` (exit 0). Independently derive each expected decision from the precedence table, then compare scope, reason and enforcement class on both platform profiles.
+- Walk through `unresolved-authority`, `widened-offer` and `revoked` in the trace suite. Expect zero effects. Include inert cases for symlinks, traversal, child processes and misleading instructions. Treat unverified mechanisms as unproven and retain discrepancies.
 
 ### Prerequisite artifacts
 
@@ -71,12 +94,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+Choose the proposed representation and fixtures. No changes to FMT-02, runtime enforcement, desktop UI, provider access or real grants. Distinguish policy review from OS enforcement evidence.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Give every direct successor the accepted policy revision, decision table, denial fixtures, platform assumptions and unresolved enforcement gaps.
 
 Direct successors: SEC-02, SEC-03, CFG-02, SEC-04, SEC-06, RUN-06
 

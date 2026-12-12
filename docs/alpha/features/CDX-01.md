@@ -47,7 +47,7 @@ Provider independence preserves accumulated product understanding while executio
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** discovery
+**Readiness:** ready · **Work type:** discovery
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -60,10 +60,37 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/CDX-01.md
 - CONTRIBUTING.md
 - src/README.md
+- docs/spec/mythic-execution/v0/README.md
+- docs/spec/mythic-execution/v0/decisions.md
+- docs/spec/mythic-execution/v0/schema/request.json
+- docs/spec/mythic-execution/v0/schema/offer.json
+- fixtures/mythic-execution/v0/traces.json
 
-### Remaining blockers
+### Owned deliverables
 
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+- `docs/research/providers/codex/README.md` for the exact Codex version, supported access path, dated official references, reproduction steps, capability table and AC evidence.
+- `fixtures/providers/codex/compatibility.json` for a redacted synthetic exchange and outcomes. Label each observation as measured, documented, simulated or unknown.
+
+### Startup steps
+
+- Claim CDX-01 from current main containing this packet (planning baseline fb8a473088530b6ea5c93a5337225a885c6ca8a7). Record HEAD and check the pinned FMT-02 inputs for drift. Only acceptance annotations changed in the v0 spec since review.
+- Check the exact Codex version and supported modes against the official [authentication](https://developers.openai.com/codex/auth/) and [non-interactive use](https://developers.openai.com/codex/noninteractive/) guides. Distinguish supported login modes from plan assumptions.
+- Map requests, offers, event correlation, tools, permissions, cancellation, resume, evidence, revocation and context visibility to exact guarantees or gaps. Use the trace cases as comparisons. Omit every unproven guarantee from the offer.
+
+### Behavior examples
+
+- A matching observe exchange with the requested evidence revision can complete once. Require independent confirmation of termination before reporting cancellation.
+- A request requiring `offline` against an offer without it yields `unsupported` with detail `offline` and zero effects. Never send that request to a provider.
+- An expired login on a supported version requires supported sign-in. An incompatible version requires a compatibility decision. Keep ambiguous failures unknown. Disconnect or stale evidence cannot prove completion.
+
+### Verification commands and procedures
+
+- Run `cargo run --manifest-path tools/execution-fixtures/Cargo.toml --locked --` from the root. Expect exit 0 and 13 conformance cases. This checks the synthetic contract only.
+- Before starting Codex, require a disposable isolated guest with a fresh home, empty work directory and clean configuration. No shared mounts, host services, inherited environment, credentials or project context. Disable hooks, MCP, plugins, memory and automatic instruction loading. The host must prevent the model from invoking tools, reading files or executing commands. Stop if the chosen mode cannot meet these conditions.
+- With external network blocked and no login, verify that the same guest policy denies access to a synthetic marker outside its workspace. Route a dry run to a local test sink. Verify the approved synthetic prompt arrives without the marker or derived content. Record only the checks and results. Missing isolation evidence blocks the live step.
+- For AC-01 obtain explicit approval for destination, payload and cost. Allow only the approved provider endpoints. Have the operator use supported Codex sign-in inside the guest, with credentials inaccessible to the model and tools. Recheck isolation, effective settings and authorization immediately before dispatch.
+- Use the documented non-interactive interface once with only the synthetic task “Reply with exactly MYTHIC_OK”. Bound runtime and output, confirm termination and discard the guest. Require success, exact final text MYTHIC_OK, zero tool actions and no workspace changes. Record the sanitized procedure and outcome. Keep completion blocked without real evidence.
+- Compare simulated access and version failures with the documented recovery paths. Inspect the fixture and tracked diff for private content. Retain only allowlisted synthetic fields and sanitized outcomes, never raw logs, account identifiers or secrets.
 
 ### Prerequisite artifacts
 
@@ -71,12 +98,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+Choose a documented Codex integration to evaluate. Pickup grants no provider access. No credential extraction, account changes, adapter implementation, contract changes or claims beyond the tested version and mode.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Give CDX-02 the accepted capability table and redacted fixture revision, exact harness and access prerequisites, observed limits and remaining blockers.
 
 Direct successors: CDX-02
 

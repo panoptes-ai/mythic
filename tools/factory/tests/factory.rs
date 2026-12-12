@@ -911,7 +911,9 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
             .filter(|r| r["pickup_ready"] == true)
             .map(|r| r["feature"].as_str().unwrap())
             .collect::<Vec<_>>(),
-        ["DSK-01", "FMT-01", "FMT-02", "FMT-03", "UX-01"]
+        [
+            "CDX-01", "CLD-01", "DSK-01", "FMT-01", "FMT-02", "FMT-03", "SEC-01", "UX-01"
+        ]
     );
     // Give the fake Project the expected starting state for all mapped issues.
     let (_, features) = fixtures();
@@ -1175,6 +1177,8 @@ fn project_repairs_drift_without_granting_unreviewed_work() -> Result<()> {
     rows.get_mut(&24).unwrap()["archived"] = json!(true);
     features.get_mut("FMT-02").unwrap()["handoff"]["prerequisite_artifacts"][0]["accepted"] =
         json!(false);
+    // Simulate a registered scope whose handoff is still awaiting review.
+    features.get_mut("SEC-01").unwrap()["handoff"]["state"] = json!("blocked");
     rows.insert(999, json!({"title":"UX-01: unrelated"}));
     let changes = plan(&policy, &features, &state, &rows)?;
     let status = |n| changes.iter().find(|u| u.issue == n).map(|u| u.to);
