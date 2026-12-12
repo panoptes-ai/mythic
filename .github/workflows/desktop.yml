@@ -48,12 +48,22 @@ jobs:
             shift
             env "$@" "$desktop" >"$XDG_RUNTIME_DIR/startup.log" 2>&1 || result=$?
             test "$result" -eq 1
+            if grep -Fq 'private-display' "$XDG_RUNTIME_DIR/startup.log"; then
+              echo 'Startup diagnostic exposed a display value' >&2
+              exit 1
+            fi
             grep -F "$message" "$XDG_RUNTIME_DIR/startup.log"
           }
           expect_denial 'no Linux display is configured' -u DISPLAY
           expect_denial 'no Linux display is configured' DISPLAY= WAYLAND_DISPLAY=
           expect_denial 'unset GPUI_HEADLESS' GPUI_HEADLESS=
           expect_denial 'unset GPUI_HEADLESS' GPUI_HEADLESS=1
+          expect_denial 'display connection failed. Check DISPLAY' DISPLAY=private-display
+          # A missing Wayland socket must fail even with a working X11 display.
+          expect_denial 'display connection failed. Check WAYLAND_DISPLAY' WAYLAND_DISPLAY=private-display
+          # Disable both Vulkan and the OpenGL fallback for this launch only.
+          expect_denial "Cannot open Mythic's window" VK_DRIVER_FILES=/dev/null \
+            __EGL_VENDOR_LIBRARY_FILENAMES=/dev/null LIBGL_DRIVERS_PATH=/dev/null
 
           "$desktop" &
           pid=$!

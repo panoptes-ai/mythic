@@ -68,7 +68,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Prerequisite artifacts
 
-- DSK-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- DSK-01: The workspace user accepted the [desktop foundation](https://github.com/panoptes-ai/mythic/tree/2c982d1fb24cd19c525e8161d18a0365dde8a85d) at `2c982d1fb24cd19c525e8161d18a0365dde8a85d` on 2026-12-12. [Rust 1.100.1 and GPUI 0.3.0](https://github.com/panoptes-ai/mythic/blob/2c982d1fb24cd19c525e8161d18a0365dde8a85d/Cargo.toml) were tested on macOS Metal and software-rendered Linux X11 and Wayland. Physical Linux GPU verification remains with REL-04. Start with [FoundationView](https://github.com/panoptes-ai/mythic/blob/2c982d1fb24cd19c525e8161d18a0365dde8a85d/crates/mythic-desktop/src/host.rs) and the [headless core](https://github.com/panoptes-ai/mythic/blob/2c982d1fb24cd19c525e8161d18a0365dde8a85d/crates/mythic-core/src/lib.rs). Run `cargo check --workspace --locked` and `cargo test -p mythic-core --locked`. UX-03 still owns the interaction model.
 - UX-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 
 ### Decision authority
