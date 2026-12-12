@@ -107,6 +107,8 @@ fn pending_artifacts_cannot_be_promoted_to_ready() -> Result<()> {
         let h = &mut v["features"][1]["handoff"];
         h["state"] = json!("ready");
         h["blockers"] = json!([]);
+        // The live roadmap may already have accepted this prerequisite.
+        h["prerequisite_artifacts"][0]["accepted"] = json!(false);
         for key in [
             "deliverables",
             "steps",
