@@ -1554,9 +1554,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "RUN-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:e7cfd9d27480bf2dbeea93e0ea8f0b6946b61823",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/e7cfd9d27480bf2dbeea93e0ea8f0b6946b61823"
           },
           {
             "feature": "GIT-03",
@@ -1708,9 +1708,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "RUN-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:e7cfd9d27480bf2dbeea93e0ea8f0b6946b61823",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/e7cfd9d27480bf2dbeea93e0ea8f0b6946b61823"
           },
           {
             "feature": "DSK-02",
@@ -4701,9 +4701,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "RUN-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:e7cfd9d27480bf2dbeea93e0ea8f0b6946b61823",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/e7cfd9d27480bf2dbeea93e0ea8f0b6946b61823"
           },
           {
             "feature": "SEC-01",
@@ -4713,7 +4713,7 @@
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "Both prerequisites are accepted. Scheduling still needs a reviewed factory scope and a complete Ready handoff.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
