@@ -209,7 +209,7 @@ pub fn run(repo: &Repo, args: Args) -> Result<Value> {
         let (current_policy, current_features) = repo.policy(&target)?;
         current_reservation(claim, &current_policy, &current_features)?;
         let candidate = repo.candidate(claim, &target)?;
-        validate_evidence(&evidence, feature, &candidate, &target, false)?;
+        validate_evidence(&evidence, feature, &candidate, &target)?;
         let checks = repo.verify_commands(&current_policy.features[&args.feature].checks)?;
         repo.verify_roadmap(&candidate, &target)?;
         return transact(repo, |s| {

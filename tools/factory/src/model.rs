@@ -567,7 +567,7 @@ impl State {
             slot.feature == c.feature && slot.token == c.token,
             "Integration identity mismatch"
         );
-        validate_evidence(&slot.evidence, feature, &slot.head, &slot.target, false)?;
+        validate_evidence(&slot.evidence, feature, &slot.head, &slot.target)?;
         c.updated = now;
         c.phase = "integrating".into();
         self.claims.insert(c.feature.clone(), c.clone());
@@ -653,7 +653,7 @@ impl State {
             slot.token == c.token && !note.is_empty(),
             "Wrong integration owner or missing note"
         );
-        validate_evidence(evidence, feature, &slot.head, &slot.target, true)?;
+        validate_evidence(evidence, feature, &slot.head, &slot.target)?;
         let mut a = evidence.clone();
         let mut b = slot.evidence.clone();
         a.as_object_mut()
@@ -701,13 +701,7 @@ pub struct Change<'a> {
     pub branch: &'a str,
     pub scope: Option<(&'a str, &'a Scope)>,
 }
-pub fn validate_evidence(
-    e: &Value,
-    feature: &Value,
-    head: &str,
-    target: &str,
-    completion: bool,
-) -> Result<()> {
+pub fn validate_evidence(e: &Value, feature: &Value, head: &str, target: &str) -> Result<()> {
     ensure!(
         e["version"] == 1 && e["feature"] == feature["id"],
         "Wrong evidence identity/version"
@@ -736,22 +730,25 @@ pub fn validate_evidence(
     string(&e["review"], "accepted_by")?;
     string(&e["review"], "url")?;
     array(e, "decisions")?;
-    if completion {
-        let successors = e["successors"]
-            .as_object()
-            .context("Missing successor handoffs")?;
-        ensure!(
-            successors.keys().cloned().collect::<BTreeSet<_>>()
-                == names(&feature["handoff"], "direct_successors")?,
-            "Every direct successor needs a handoff"
-        );
-        for row in successors.values() {
-            for key in ["artifact_url", "revision", "handoff_url"] {
-                string(row, key)?;
-            }
-            array(row, "remaining_blockers")?;
+
+    // Automatic reconciliation has only the packet stored at integration.
+    let successors = e["successors"]
+        .as_object()
+        .context("Missing successor handoffs")?;
+    let required = names(&feature["handoff"], "direct_successors")?;
+    for id in &required {
+        let row = successors
+            .get(id)
+            .with_context(|| format!("Missing successor handoff for {id}"))?;
+        for key in ["artifact_url", "revision", "handoff_url"] {
+            string(row, key).with_context(|| format!("Invalid handoff for {id}"))?;
         }
+        array(row, "remaining_blockers").with_context(|| format!("Invalid handoff for {id}"))?;
     }
+    ensure!(
+        successors.len() == required.len(),
+        "Unexpected successor handoff"
+    );
     Ok(())
 }
 pub fn check_receipts(slot: &Integration, prepared: &Prepared) -> Result<()> {

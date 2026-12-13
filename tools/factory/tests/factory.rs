@@ -285,7 +285,7 @@ fn ready_requires_live_status_and_accepted_handoff() {
 fn evidence_requires_all_criteria_exact_revisions_and_successors() {
     let (_, fs) = fixtures();
     let valid = evidence("UX-01");
-    validate_evidence(&valid, &fs["UX-01"], "head", "target", true).unwrap();
+    validate_evidence(&valid, &fs["UX-01"], "head", "target").unwrap();
     for (key, value) in [
         ("head", json!("other")),
         ("target", json!("other")),
@@ -296,14 +296,66 @@ fn evidence_requires_all_criteria_exact_revisions_and_successors() {
     ] {
         let mut bad = valid.clone();
         bad[key] = value;
-        assert!(validate_evidence(&bad, &fs["UX-01"], "head", "target", true).is_err());
+        assert!(validate_evidence(&bad, &fs["UX-01"], "head", "target").is_err());
     }
     for result in ["fail", "not-run", "unknown"] {
         let mut bad = valid.clone();
         bad["criteria"]["AC-01"]["result"] = json!(result);
-        assert!(validate_evidence(&bad, &fs["UX-01"], "head", "target", false).is_err());
+        assert!(validate_evidence(&bad, &fs["UX-01"], "head", "target").is_err());
     }
 }
+#[test]
+fn successor_handoff_errors_identify_the_feature_and_field() {
+    let (_, features) = fixtures();
+    let mut packet = evidence("UX-01");
+    for field in [
+        "artifact_url",
+        "revision",
+        "handoff_url",
+        "remaining_blockers",
+    ] {
+        let original = packet["successors"]["UX-02"][field].take();
+        let error = validate_evidence(&packet, &features["UX-01"], "head", "target").unwrap_err();
+        let message = format!("{error:#}");
+        assert!(
+            message.contains("UX-02") && message.contains(field),
+            "{message}"
+        );
+        packet["successors"]["UX-02"][field] = original;
+    }
+}
+
+#[test]
+fn feature_without_successors_requires_an_empty_handoff_map() {
+    let (_, features) = fixtures();
+    let mut packet = evidence("REL-04");
+    validate_evidence(&packet, &features["REL-04"], "head", "target").unwrap();
+    packet["successors"]["extra"] = json!({});
+    assert!(validate_evidence(&packet, &features["REL-04"], "head", "target").is_err());
+}
+
+#[test]
+fn missing_successor_handoffs_leave_integration_available_for_retry() {
+    let (_, features) = fixtures();
+    let mut state = State::default();
+    let claim = claim(&mut state, "SEC-01", "one");
+    let mut candidate = slot(&claim);
+    candidate
+        .evidence
+        .as_object_mut()
+        .unwrap()
+        .remove("successors");
+
+    let error = state
+        .integrate(&features["SEC-01"], &owner(&claim), candidate, 110)
+        .unwrap_err();
+    assert!(error.to_string().contains("Missing successor handoffs"));
+    assert!(state.integration.is_none());
+    state
+        .integrate(&features["SEC-01"], &owner(&claim), slot(&claim), 111)
+        .unwrap();
+}
+
 #[test]
 fn integration_exclusive_and_failure_retains_claims() {
     let (_, fs) = fixtures();
@@ -402,6 +454,25 @@ fn duplicate_and_truncated_project_data_denied() {
     p["data"]["organization"]["projectV2"]["items"]["nodes"] = json!([bad]);
     assert!(github::project_pages(|_| Ok(p.clone())).is_err());
 }
+#[test]
+fn trusted_check_rejects_legacy_reservation_missing_a_successor() {
+    let (policy, features) = fixtures();
+    let mut state = State::default();
+    let claim = claim(&mut state, "UX-01", "one");
+    let mut legacy = slot(&claim);
+    legacy.evidence["successors"]
+        .as_object_mut()
+        .unwrap()
+        .remove("UX-02");
+    state.integration = Some(legacy);
+    let pr = json!({"state":"OPEN","isCrossRepository":false,"baseRefName":"main",
+        "headRefName":"work/one","headRefOid":"head","labels":[]});
+    let paths = ["docs/research/alpha-evaluation/baseline.md".into()];
+
+    let error = github::check(&state, &policy, &features, &pr, &paths, "target", 101).unwrap_err();
+    assert!(error.to_string().contains("UX-02"));
+}
+
 #[test]
 fn trusted_check_requires_exact_fresh_candidate_and_owned_paths() {
     let (p, fs) = fixtures();

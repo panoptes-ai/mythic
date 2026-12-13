@@ -270,8 +270,10 @@ Local command receipts and supplied review links are not remote attestations.
 
 ## Evidence packet and completion
 
-The following illustrates the structure, not passing evidence. Include **every**
-AC ID from the feature. `procedure` identifies the actual command or reproducible
+The example shows one criterion and one successor for brevity. Before running
+`integrate`, include **every** AC ID and exactly the features listed in
+`handoff.direct_successors`. Use `"successors": {}` for a feature with none.
+`procedure` identifies the actual command or reproducible
 manual steps; `evidence` links immutable logs, fixtures, observations and environment.
 Do not put raw secrets, private transcripts or sensitive payloads in this packet:
 it is stored on the remote coordination branch.
@@ -311,10 +313,14 @@ checks coverage and references; a reviewer must assess their truth and authority
 decision, status, authority and versioned reference. It does not define the future
 FMT record schema.
 
-Before completion, provide every direct successor entry. Update the actual
-repository/GitHub handoffs, retaining other blockers. Do not mark successors Ready.
-The completion packet must retain the accepted evidence used for integration;
-only successor handoff entries may be enriched afterward.
+Automatic reconciliation uses the packet stored at integration. Both `integrate`
+and the trusted pre-merge check validate successor handoffs. If an older
+reservation lacks a handoff, correct the packet, rerun `integrate` for the
+current candidate and request a fresh check before merging.
+
+Update the repository and GitHub handoffs before completion, retaining other
+blockers. Do not mark successors Ready. Manual `complete` may enrich successor
+entries while preserving all other accepted evidence.
 
 ```sh
 cargo run --manifest-path tools/factory/Cargo.toml --locked -- complete --feature FMT-01 --token TOKEN \

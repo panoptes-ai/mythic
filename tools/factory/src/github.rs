@@ -180,7 +180,7 @@ pub fn check(
         paths.iter().all(|p| permits(p, &c.scope.paths)),
         "Unreserved changed paths"
     );
-    validate_evidence(&slot.evidence, &features[&c.feature], head, target, false)?;
+    validate_evidence(&slot.evidence, &features[&c.feature], head, target)?;
     check_receipts(slot, &policy.features[&c.feature])?;
     Ok(json!({"head":head,"mode":"reserved feature","feature":c.feature}))
 }
