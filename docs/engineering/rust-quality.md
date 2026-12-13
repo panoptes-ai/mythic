@@ -36,13 +36,14 @@ The existing desktop matrix, trusted integration check and review rules still ap
 
 ## What fails the check
 
-The application workspace, security libraries and four isolated tools must
+The application workspace, independent libraries and four isolated tools must
 pass rustfmt, locked compilation and linking, Clippy and tests with all features.
 Checks and Clippy cover all targets. Warnings, redundant clones and needless
 collections fail the build. The runner tests all targets and separately runs
 library doctests.
-The [security scopes](../factory/README.md#security-implementations) use
-independent workspaces. Each manifest triggers its checks as soon as it exists.
+The [security libraries](../factory/README.md#security-implementations) and
+[runtime, decision and context libraries](../factory/README.md#parallel-headless-libraries)
+use independent workspaces. Each manifest triggers its checks as soon as it exists.
 Register new isolated manifests and library doctests in the runner when adding them.
 
 LLVM counts covered lines under each tool's `src/` using fresh profiles per run.

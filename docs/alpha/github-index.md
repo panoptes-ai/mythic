@@ -36,7 +36,7 @@
 | SEC-01 | feature | [#30 — SEC-01: Define authority policy and its local enforcement boundary](https://github.com/panoptes-ai/mythic/issues/30) | SEC | ready |
 | SEC-02 | feature | [#31 — SEC-02: Enforce local process and filesystem execution boundaries](https://github.com/panoptes-ai/mythic/issues/31) | SEC | ready |
 | SEC-03 | feature | [#32 — SEC-03: Record auditable operations and verify integrity boundaries](https://github.com/panoptes-ai/mythic/issues/32) | SEC | ready |
-| RUN-01 | feature | [#33 — RUN-01: Implement task lifecycle and capability-aware dispatch](https://github.com/panoptes-ai/mythic/issues/33) | RUN | blocked |
+| RUN-01 | feature | [#33 — RUN-01: Implement task lifecycle and capability-aware dispatch](https://github.com/panoptes-ai/mythic/issues/33) | RUN | ready |
 | RUN-02 | feature | [#34 — RUN-02: Isolate parallel execution workspaces and integrate changes deliberately](https://github.com/panoptes-ai/mythic/issues/34) | RUN | blocked |
 | RUN-03 | feature | [#35 — RUN-03: Cancel local tasks and confirm process-tree termination](https://github.com/panoptes-ai/mythic/issues/35) | RUN | blocked |
 | RUN-04 | feature | [#36 — RUN-04: Stream bounded events without coupling agent progress to rendering](https://github.com/panoptes-ai/mythic/issues/36) | RUN | blocked |
@@ -58,7 +58,7 @@
 | REL-03 | feature | [#52 — REL-03: Use Mythic to deliver a real Mythic change and evaluate understanding](https://github.com/panoptes-ai/mythic/issues/52) | REL | blocked |
 | REL-04 | feature | [#53 — REL-04: Package and publish the macOS/Linux alpha with honest support boundaries](https://github.com/panoptes-ai/mythic/issues/53) | REL | blocked |
 | UX-04 | feature | [#55 — UX-04: Evaluate retained understanding and independent judgment](https://github.com/panoptes-ai/mythic/issues/55) | UX | blocked |
-| MAP-04 | feature | [#56 — MAP-04: Capture and revise decisions from ongoing work](https://github.com/panoptes-ai/mythic/issues/56) | MAP | blocked |
+| MAP-04 | feature | [#56 — MAP-04: Capture and revise decisions from ongoing work](https://github.com/panoptes-ai/mythic/issues/56) | MAP | ready |
 | MAP-05 | feature | [#57 — MAP-05: Define semantic architecture relationship contracts](https://github.com/panoptes-ai/mythic/issues/57) | MAP | blocked |
 | MAP-06 | feature | [#58 — MAP-06: Correlate observed execution with architecture claims](https://github.com/panoptes-ai/mythic/issues/58) | MAP | blocked |
 | ACT-04 | feature | [#59 — ACT-04: Execute higher-level proposals and reconcile verified results](https://github.com/panoptes-ai/mythic/issues/59) | ACT | blocked |
@@ -66,7 +66,7 @@
 | ACT-06 | feature | [#61 — ACT-06: Launch and identify revision-specific product alternatives](https://github.com/panoptes-ai/mythic/issues/61) | ACT | blocked |
 | SEC-04 | feature | [#62 — SEC-04: Isolate credential access and redact sensitive diagnostics](https://github.com/panoptes-ai/mythic/issues/62) | SEC | ready |
 | SEC-05 | feature | [#63 — SEC-05: Revoke and re-evaluate authority during execution](https://github.com/panoptes-ai/mythic/issues/63) | SEC | blocked |
-| SEC-06 | feature | [#64 — SEC-06: Control provider-bound context and resist instruction contamination](https://github.com/panoptes-ai/mythic/issues/64) | SEC | blocked |
+| SEC-06 | feature | [#64 — SEC-06: Control provider-bound context and resist instruction contamination](https://github.com/panoptes-ai/mythic/issues/64) | SEC | ready |
 | MAP-07 | feature | [#65 — MAP-07: Derive semantic relationships from source evidence](https://github.com/panoptes-ai/mythic/issues/65) | MAP | blocked |
 | MAP-08 | feature | [#66 — MAP-08: Inspect, author, and correct semantic architecture relationships](https://github.com/panoptes-ai/mythic/issues/66) | MAP | blocked |
 | RUN-05 | feature | [#67 — RUN-05: Reconcile durable task state after restart](https://github.com/panoptes-ai/mythic/issues/67) | RUN | blocked |
