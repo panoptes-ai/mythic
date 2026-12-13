@@ -8,7 +8,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 const QUERY: &str = r#"query($owner:String!,$number:Int!,$cursor:String) {
  organization(login:$owner) { projectV2(number:$number) {
-  items(first:100,after:$cursor) {
+  items(first:100,after:$cursor,archivedStates:[ARCHIVED,NOT_ARCHIVED]) {
    pageInfo { hasNextPage endCursor }
    nodes {
     id isArchived
