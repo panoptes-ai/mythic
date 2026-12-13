@@ -71,7 +71,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - DSK-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - GIT-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - MAP-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- FMT-04: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- FMT-04 received [user acceptance](conductor://workspace?id=f1f36150-22d8-433a-a216-f428c027dc35&session=9080aecf-1ff8-4965-976c-b9c4ad6d7d29) at `acd5488b2c5127495c5a77e055d8e7e47d677cda` for the [fixture migration tool](https://api.github.com/repos/panoptes-ai/mythic/git/trees/82c1c65ad6538504ded373d7c444746dde07207f). `mythic-migrate transitions` lists zero production transitions. Only `--fixture` converts [fixture-a](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/473493fbef55e64efd465a8c12e2f8b52eaa7002) to v0. Save the `dry-run` plan digest separately. Apply binds the original bytes, schema and output. Verify the published bundle against that digest before restoring to a fresh name. See the [commands and recovery steps](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/246c5f95786046d95ed05ffb31420db7d4c9eb5c). Run `cargo test --manifest-path tools/mythic-migrate/Cargo.toml --locked --all-features` for the no-overwrite and interruption checks. Leave unsupported imports intact. Onboarding must never infer fixture mode or retry a migration automatically.
 
 ### Decision authority
 
