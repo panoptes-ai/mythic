@@ -68,7 +68,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Prerequisite artifacts
 
-- RUN-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- RUN-01 received [user acceptance](conductor://workspace?id=adc9ca7c-4c5b-47e5-9ed9-fbb3e0810e86&session=17061625-9f64-448e-bbcb-a32b47f5b88b) at `14fa21a03c3e8b63793ca62dc8012cf02909d3b2` for the [headless simulation](https://api.github.com/repos/panoptes-ai/mythic/git/trees/e7cfd9d27480bf2dbeea93e0ea8f0b6946b61823). See `crates/mythic-runtime/src/lib.rs` and run `cargo test --manifest-path crates/mythic-runtime/Cargo.toml --locked --test lifecycle` for the fake adapter and all 13 v0 traces. Bind each workspace to `Binding.task` and the operation revision. `Runtime::dispatch` rejects a second job for that revision. Recheck current authority at `Command::Observe`. A cancellation request alone cannot release a workspace. Disconnect leaves the outcome unknown and `Recover` only reconnects the same in-memory exchange. GIT-03 remains pending.
 - GIT-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 
 ### Decision authority
