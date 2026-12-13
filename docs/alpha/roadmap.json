@@ -2319,9 +2319,9 @@
           },
           {
             "feature": "MAP-04",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:26fd18f9dea605c6e363b2856f900ca8cad77f93",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/26fd18f9dea605c6e363b2856f900ca8cad77f93"
           },
           {
             "feature": "MAP-05",
@@ -4871,9 +4871,9 @@
           },
           {
             "feature": "MAP-04",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:26fd18f9dea605c6e363b2856f900ca8cad77f93",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/26fd18f9dea605c6e363b2856f900ca8cad77f93"
           },
           {
             "feature": "UX-03",

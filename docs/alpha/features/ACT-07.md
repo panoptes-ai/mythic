@@ -71,7 +71,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 ### Prerequisite artifacts
 
 - ACT-06: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- MAP-04: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-04 received [user acceptance](conductor://workspace?id=76e6ad04-e5c4-4bd0-aa0b-6df5deed3fd9&session=f7f5bce4-db85-45d0-9492-217c63f130c4) at `20e58b657e39c5cf7aba90ffb6682252cc0cddb5` for [`crates/mythic-decisions`](https://api.github.com/repos/panoptes-ai/mythic/git/trees/26fd18f9dea605c6e363b2856f900ca8cad77f93). Pin the annotation to a `Reference` in `Decisions::history` and retain `Source::evidence` and optional `Source::audit` from `src/lib.rs`. Preserve conflicts and redacted or unavailable selections. Never rebind an annotation to the latest decision or infer adoption from critique. Run `cargo test --manifest-path crates/mythic-decisions/Cargo.toml --locked --test capture` for 16 passing cases including forks and redaction. The [v0 sample](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/e2f8971a4b4d5b3a60c9f1a09bafc4d91d3dec8e) supersedes decision …0010 with …0012 revision 2. The [inspector procedure](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/51428d5013b4abcb819be8d725e6245de5094c4a) accepts all 15 records and leaves three external references unknown. Only the trusted host can authenticate actions, recheck delegation and approve disclosure.
 - UX-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - DSK-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 

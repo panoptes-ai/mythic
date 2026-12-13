@@ -1,0 +1,257 @@
+[
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000010",
+    "kind": "decision",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-13T12:00:00Z",
+    "revision": 1,
+    "schema_version": 0,
+    "sources": [
+      {
+        "content_id": "sha256:8532da808046d17e8692cd48893386b250e542a177da3d5eeedb0a10cf32e984",
+        "reference": "urn:uuid:00000000-0000-4000-8000-000000000210 revision 2"
+      }
+    ],
+    "text": "Keep drafts for a week"
+  },
+  {
+    "availability": "available",
+    "classification": "explicit",
+    "content_id": "sha256:8532da808046d17e8692cd48893386b250e542a177da3d5eeedb0a10cf32e984",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000210",
+    "kind": "evidence",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-13T12:00:00Z",
+    "revision": 2,
+    "schema_version": 0,
+    "sources": [],
+    "text": "Selected direct action",
+    "verification": "unknown"
+  },
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000110",
+    "kind": "relationship",
+    "lifecycle": "proposed",
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000010",
+      "revision": 1
+    },
+    "observed_at": "2026-12-13T12:00:00Z",
+    "predicate": "supports",
+    "revision": 1,
+    "schema_version": 0,
+    "sources": [],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000210",
+      "revision": 2
+    },
+    "text": "Captured by urn:uuid:00000000-0000-4000-8000-000000000001\nAttributed to urn:uuid:00000000-0000-4000-8000-000000000001\nScope urn:uuid:00000000-0000-4000-8000-000000000003 revision 7"
+  },
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000010",
+    "kind": "decision",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-13T12:00:00Z",
+    "revision": 2,
+    "schema_version": 0,
+    "sources": [],
+    "text": "Keep drafts for one day"
+  },
+  {
+    "availability": "unavailable",
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000211",
+    "kind": "evidence",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-13T12:00:00Z",
+    "revision": 2,
+    "schema_version": 0,
+    "sources": [],
+    "text": "Selected message",
+    "verification": "unknown"
+  },
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000110",
+    "kind": "relationship",
+    "lifecycle": "proposed",
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000010",
+      "revision": 2
+    },
+    "observed_at": "2026-12-13T12:00:00Z",
+    "predicate": "supports",
+    "revision": 2,
+    "schema_version": 0,
+    "sources": [],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000211",
+      "revision": 2
+    },
+    "text": "Captured by urn:uuid:00000000-0000-4000-8000-000000000001\nAttributed to urn:uuid:00000000-0000-4000-8000-000000000001\nScope urn:uuid:00000000-0000-4000-8000-000000000003 revision 7\nIntent amended by urn:uuid:00000000-0000-4000-8000-000000000001\nAction provenance urn:uuid:00000000-0000-4000-8000-000000000041 revision 4\nRationale \"Limit local storage\"\nAlternative \"Discard on close\""
+  },
+  {
+    "adoption": {
+      "actor": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "basis": "explicit-adoption",
+      "reference": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000042",
+        "revision": 4
+      }
+    },
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000010",
+    "kind": "decision",
+    "lifecycle": "accepted",
+    "observed_at": "2026-12-13T12:00:00Z",
+    "revision": 3,
+    "schema_version": 0,
+    "sources": [],
+    "text": "Keep drafts for one day"
+  },
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000110",
+    "kind": "relationship",
+    "lifecycle": "proposed",
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000010",
+      "revision": 3
+    },
+    "observed_at": "2026-12-13T12:00:00Z",
+    "predicate": "supports",
+    "revision": 3,
+    "schema_version": 0,
+    "sources": [],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000211",
+      "revision": 2
+    },
+    "text": "Captured by urn:uuid:00000000-0000-4000-8000-000000000001\nAttributed to urn:uuid:00000000-0000-4000-8000-000000000001\nScope urn:uuid:00000000-0000-4000-8000-000000000003 revision 7\nAdopted by urn:uuid:00000000-0000-4000-8000-000000000001\nAction provenance urn:uuid:00000000-0000-4000-8000-000000000042 revision 4\nRationale \"Limit local storage\"\nAlternative \"Discard on close\""
+  },
+  {
+    "classification": "inferred",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000012",
+    "kind": "decision",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-13T12:00:00Z",
+    "revision": 1,
+    "schema_version": 0,
+    "sources": [],
+    "text": "Let each project set retention"
+  },
+  {
+    "availability": "redacted",
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000212",
+    "kind": "evidence",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-13T12:00:00Z",
+    "revision": 2,
+    "schema_version": 0,
+    "sources": [],
+    "text": "Selected message",
+    "verification": "unknown"
+  },
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000112",
+    "kind": "relationship",
+    "lifecycle": "proposed",
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000012",
+      "revision": 1
+    },
+    "observed_at": "2026-12-13T12:00:00Z",
+    "predicate": "supports",
+    "revision": 1,
+    "schema_version": 0,
+    "sources": [],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000212",
+      "revision": 2
+    },
+    "text": "Captured by urn:uuid:00000000-0000-4000-8000-000000000002\nAttributed to urn:uuid:00000000-0000-4000-8000-000000000001\nScope urn:uuid:00000000-0000-4000-8000-000000000003 revision 7"
+  },
+  {
+    "adoption": {
+      "actor": "urn:uuid:00000000-0000-4000-8000-000000000002",
+      "basis": "delegated-authority",
+      "delegation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000071",
+        "revision": 3
+      },
+      "reference": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000070",
+        "revision": 4
+      }
+    },
+    "classification": "inferred",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000012",
+    "kind": "decision",
+    "lifecycle": "accepted",
+    "observed_at": "2026-12-13T12:00:00Z",
+    "revision": 2,
+    "schema_version": 0,
+    "sources": [],
+    "text": "Let each project set retention"
+  },
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000112",
+    "kind": "relationship",
+    "lifecycle": "proposed",
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000012",
+      "revision": 2
+    },
+    "observed_at": "2026-12-13T12:00:00Z",
+    "predicate": "supports",
+    "revision": 2,
+    "schema_version": 0,
+    "sources": [],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000212",
+      "revision": 2
+    },
+    "text": "Captured by urn:uuid:00000000-0000-4000-8000-000000000002\nAttributed to urn:uuid:00000000-0000-4000-8000-000000000001\nScope urn:uuid:00000000-0000-4000-8000-000000000003 revision 7\nAdopted by urn:uuid:00000000-0000-4000-8000-000000000002\nAction provenance urn:uuid:00000000-0000-4000-8000-000000000070 revision 4\nResponsible user urn:uuid:00000000-0000-4000-8000-000000000001\nEffective contract urn:uuid:00000000-0000-4000-8000-000000000072 revision 6"
+  },
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000010",
+    "kind": "decision",
+    "lifecycle": "superseded",
+    "observed_at": "2026-12-13T12:00:00Z",
+    "revision": 4,
+    "schema_version": 0,
+    "sources": [],
+    "superseded_by": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000012",
+      "revision": 2
+    },
+    "text": "Keep drafts for one day"
+  },
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000110",
+    "kind": "relationship",
+    "lifecycle": "proposed",
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000010",
+      "revision": 4
+    },
+    "observed_at": "2026-12-13T12:00:00Z",
+    "predicate": "supports",
+    "revision": 4,
+    "schema_version": 0,
+    "sources": [],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000211",
+      "revision": 2
+    },
+    "text": "Captured by urn:uuid:00000000-0000-4000-8000-000000000001\nAttributed to urn:uuid:00000000-0000-4000-8000-000000000001\nScope urn:uuid:00000000-0000-4000-8000-000000000003 revision 7\nSuperseded by urn:uuid:00000000-0000-4000-8000-000000000001\nAction provenance urn:uuid:00000000-0000-4000-8000-000000000043 revision 4\nRationale \"Limit local storage\"\nAlternative \"Discard on close\""
+  }
+]
