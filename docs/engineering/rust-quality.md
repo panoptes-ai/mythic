@@ -36,13 +36,14 @@ The existing desktop matrix, trusted integration check and review rules still ap
 
 ## What fails the check
 
-The application workspace, independent libraries and four isolated tools must
+The application workspace, independent libraries and isolated tools must
 pass rustfmt, locked compilation and linking, Clippy and tests with all features.
 Checks and Clippy cover all targets. Warnings, redundant clones and needless
 collections fail the build. The runner tests all targets and separately runs
 library doctests.
-The [security libraries](../factory/README.md#security-implementations) and
+The [security libraries](../factory/README.md#security-implementations),
 [runtime, decision and context libraries](../factory/README.md#parallel-headless-libraries)
+and [scheduler and migration tool](../factory/README.md#scheduling-and-migration)
 use independent workspaces. Each manifest triggers its checks as soon as it exists.
 Register new isolated manifests and library doctests in the runner when adding them.
 
@@ -56,6 +57,7 @@ their higher minimum. Missing, empty or inconsistent reports fail.
 | Execution fixtures | 92% | Tests and full trace suite |
 | Format fixtures | 90% | Tests, round trips and rejection of empty, oversized or non-file fixtures |
 | Inspector | 90% | Partial export, request and offer validation, conflicts, malformed input, limits and CLI usage |
+| Migration tool | 90% | Fixture migration, recovery and rejection tests plus the `transitions` command |
 
 The inspector's integration tests clear the environment and assert that no extra
 files appear. They still run without instrumentation. The [coverage cases](../../tools/factory/examples/quality/cli.rs)

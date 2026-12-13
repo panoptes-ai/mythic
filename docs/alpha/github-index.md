@@ -70,6 +70,6 @@
 | MAP-07 | feature | [#65 — MAP-07: Derive semantic relationships from source evidence](https://github.com/panoptes-ai/mythic/issues/65) | MAP | blocked |
 | MAP-08 | feature | [#66 — MAP-08: Inspect, author, and correct semantic architecture relationships](https://github.com/panoptes-ai/mythic/issues/66) | MAP | blocked |
 | RUN-05 | feature | [#67 — RUN-05: Reconcile durable task state after restart](https://github.com/panoptes-ai/mythic/issues/67) | RUN | blocked |
-| RUN-06 | feature | [#68 — RUN-06: Schedule parallel tasks within user-configured resource budgets](https://github.com/panoptes-ai/mythic/issues/68) | RUN | blocked |
-| FMT-04 | feature | [#69 — FMT-04: Migrate portable record versions safely](https://github.com/panoptes-ai/mythic/issues/69) | FMT | blocked |
+| RUN-06 | feature | [#68 — RUN-06: Schedule parallel tasks within user-configured resource budgets](https://github.com/panoptes-ai/mythic/issues/68) | RUN | ready |
+| FMT-04 | feature | [#69 — FMT-04: Migrate portable record versions safely](https://github.com/panoptes-ai/mythic/issues/69) | FMT | ready |
 | ACT-07 | feature | [#70 — ACT-07: Annotate experienced alternatives with state and revision context](https://github.com/panoptes-ai/mythic/issues/70) | ACT | blocked |
