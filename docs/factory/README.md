@@ -94,6 +94,25 @@ shared quality runner also checks each library as it lands. Keep platform
 evidence separate from automated results. Reserve `handoffs` before editing
 shared alpha metadata and include every successor in the integration packet.
 
+## Parallel headless libraries
+
+These three scopes can run together in separate worktrees. Each owns a Rust
+library with its own workspace, lockfile, fixtures, tests and evidence. The
+root workspace stays unchanged. The policy reserves the following inputs for
+reading, so a writer of any listed input blocks that particular worker.
+
+| Feature | Owned directory | Read reservations |
+| --- | --- | --- |
+| [RUN-01](../alpha/features/RUN-01.md) | `crates/mythic-runtime/` | Execution, authority, enforcement and audit |
+| [MAP-04](../alpha/features/MAP-04.md) | `crates/mythic-decisions/` | Portable format, inspector, audit and their execution and authority fixtures |
+| [SEC-06](../alpha/features/SEC-06.md) | `crates/mythic-context/` | Authority, execution and credentials |
+
+RUN-01 dispatches to a fake adapter only. MAP-04 checks adoption through
+trusted host input and exports v0 records. SEC-06 tests provider exclusions
+offline with synthetic data. None requires another worker's proposed API,
+live provider access or application UI changes. Use the checks in each
+handoff and reserve `handoffs` separately for successor updates.
+
 ## Worker startup
 
 Create/select your own isolated worktree and branch at current `origin/main`.

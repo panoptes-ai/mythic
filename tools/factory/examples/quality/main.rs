@@ -152,6 +152,9 @@ fn main() -> Result<()> {
         "crates/mythic-enforcement/Cargo.toml",
         "crates/mythic-audit/Cargo.toml",
         "crates/mythic-credentials/Cargo.toml",
+        "crates/mythic-runtime/Cargo.toml",
+        "crates/mythic-decisions/Cargo.toml",
+        "crates/mythic-context/Cargo.toml",
     ] {
         if Path::new(manifest).try_exists()? {
             check(manifest)?;

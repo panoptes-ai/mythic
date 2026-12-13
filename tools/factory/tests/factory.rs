@@ -153,6 +153,52 @@ fn security_scopes_exclude_writers_of_their_inputs() {
 }
 
 #[test]
+fn runtime_decisions_and_context_stay_ready_during_parallel_pickup() -> Result<()> {
+    let (policy, features) = fixtures();
+    let rows = project_rows(&policy);
+    let mut state = State::default();
+    for (id, issue) in [("RUN-01", 33), ("MAP-04", 56), ("SEC-06", 64)] {
+        let plan = mythic_factory::project::plan(&policy, &features, &state, &rows)?;
+        assert!(
+            plan.iter().any(|u| u.issue == issue && u.to == "Ready"),
+            "{id}"
+        );
+        claim(&mut state, id, id);
+    }
+    state.validate()
+}
+
+#[test]
+fn headless_workers_only_own_their_library() {
+    let (policy, _) = fixtures();
+    for (id, directory) in [
+        ("RUN-01", "crates/mythic-runtime/"),
+        ("MAP-04", "crates/mythic-decisions/"),
+        ("SEC-06", "crates/mythic-context/"),
+    ] {
+        assert_eq!(policy.features[id].scope.paths, [directory], "{id}");
+    }
+}
+
+#[test]
+fn headless_workers_exclude_writers_of_contracts_and_test_inputs() {
+    let (policy, _) = fixtures();
+    for (id, writers) in [
+        ("RUN-01", &["SEC-02", "SEC-03"][..]),
+        ("MAP-04", &["FMT-01", "FMT-03", "SEC-03"]),
+        ("SEC-06", &["SEC-04"]),
+    ] {
+        let scope = &policy.features[id].scope;
+        for writer in ["FMT-02", "SEC-01"].iter().chain(writers) {
+            assert!(
+                scope.conflicts(&policy.features[*writer].scope),
+                "{id} and {writer}"
+            );
+        }
+    }
+}
+
+#[test]
 fn duplicate_feature_workspace_branch_denied() {
     let (p, fs) = fixtures();
     let mut s = State::default();
@@ -1031,8 +1077,8 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
             .map(|r| r["feature"].as_str().unwrap())
             .collect::<Vec<_>>(),
         [
-            "CDX-01", "CLD-01", "DSK-01", "FMT-01", "FMT-02", "FMT-03", "SEC-01", "SEC-02",
-            "SEC-03", "SEC-04", "UX-01"
+            "CDX-01", "CLD-01", "DSK-01", "FMT-01", "FMT-02", "FMT-03", "MAP-04", "RUN-01",
+            "SEC-01", "SEC-02", "SEC-03", "SEC-04", "SEC-06", "UX-01"
         ]
     );
     // Give the fake Project the expected starting state for all mapped issues.
