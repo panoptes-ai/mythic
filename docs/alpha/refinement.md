@@ -35,3 +35,13 @@ This closes gaps in confirmed alpha ambitions and their trust requirements. It d
 A second pass expands 46 features to 52 with six ownership splits: MAP-07 source derivation and MAP-08 semantic editing/navigation are separated from MAP-05 domain contracts; RUN-05 restart and RUN-06 scheduling are separated from RUN-03 cancellation; FMT-04 migration is separated from FMT-03 inspection; ACT-07 annotation is separated from ACT-06 launching alternatives. Earlier counts above describe the prior revision.
 
 UX-01, DSK-01, and FMT-01 now have concrete Ready handoffs with output paths, current repository context, startup steps, behavioral examples, verification procedures, and delegated decision limits. Downstream tickets explicitly identify missing accepted artifacts instead of pretending future interfaces exist. The pickup policy and AGENTS.md require successor enrichment before predecessor completion and a reviewed gate before Ready. Structural validation does not establish semantic trust or prove a task’s tests passed.
+
+## Human evidence before choosing an interaction model
+
+Three discovery features bring the roadmap to 55. UX-05 separates the human
+baseline from UX-01's assisted feasibility run. UX-02 still compares concepts.
+UX-06 applies that comparison to one real change before UX-03 records a
+direction. UX-07 can run alongside UX-02 after UX-05. It tests the benefit
+and cost of history over repeated changes. UX-04 retains delayed transfer
+testing and REL-03 retains integrated self-development on the native product.
+Negative findings are valid research outcomes. A missing run is an open gate.

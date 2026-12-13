@@ -18,6 +18,9 @@ Human judgment and retained understanding remain connected to the actual product
 - [UX-02 — Compare contrasting evidence-backed interaction concepts](../../features/UX-02.md)
 - [UX-03 — Record the interaction decision and acceptance examples](../../features/UX-03.md)
 - [UX-04 — Evaluate retained understanding and independent judgment](../../features/UX-04.md)
+- [UX-05 — Establish an independent human comprehension baseline](../../features/UX-05.md)
+- [UX-06 — Demonstrate the Mythic experience on a real product change](../../features/UX-06.md)
+- [UX-07 — Measure compounding understanding across successive changes](../../features/UX-07.md)
 
 ## Exit criteria
 

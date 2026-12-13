@@ -73,3 +73,6 @@
 | RUN-06 | feature | [#68 — RUN-06: Schedule parallel tasks within user-configured resource budgets](https://github.com/panoptes-ai/mythic/issues/68) | RUN | ready |
 | FMT-04 | feature | [#69 — FMT-04: Migrate portable record versions safely](https://github.com/panoptes-ai/mythic/issues/69) | FMT | ready |
 | ACT-07 | feature | [#70 — ACT-07: Annotate experienced alternatives with state and revision context](https://github.com/panoptes-ai/mythic/issues/70) | ACT | blocked |
+| UX-05 | feature | [#112 — UX-05: Establish an independent human comprehension baseline](https://github.com/panoptes-ai/mythic/issues/112) | UX | ready |
+| UX-06 | feature | [#113 — UX-06: Demonstrate the Mythic experience on a real product change](https://github.com/panoptes-ai/mythic/issues/113) | UX | blocked |
+| UX-07 | feature | [#114 — UX-07: Measure compounding understanding across successive changes](https://github.com/panoptes-ai/mythic/issues/114) | UX | blocked |
