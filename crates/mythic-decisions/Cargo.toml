@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Panoptes Research, Inc.
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms under AGPL-3.0 Section 7 apply. See TRADEMARKS.md
+# at the root of this repository.
+
+[package]
+name = "mythic-decisions"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace]
+resolver = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+mythic-audit = { path = "../mythic-audit" }
+serde_json = "1"
+sha2 = { version = "0.11", default-features = false }
