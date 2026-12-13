@@ -46,7 +46,7 @@ An open, inspectable history of why and how the product evolved compounds across
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** implementation
+**Readiness:** ready · **Work type:** implementation
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -59,11 +59,36 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/SEC-02.md
 - CONTRIBUTING.md
 - src/README.md
+- docs/spec/mythic-authority/v0/README.md
+- docs/spec/mythic-authority/v0/policy.json
+- fixtures/mythic-authority/v0/cases.json
+- docs/spec/mythic-execution/v0/README.md
+- fixtures/mythic-execution/v0/traces.json
+- crates/mythic-core/src/lib.rs
+- docs/development/desktop.md
 
-### Remaining blockers
+### Owned deliverables
 
-- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+- Own only `crates/mythic-enforcement/`. Create a Rust 1.100.1 library with a local `[workspace]`, the root package and lint settings declared locally, a Cargo-generated lockfile, `/target/` in its own `.gitignore` and a README with AC evidence. Leave the application workspace and other crates unchanged.
+- Expose headless launch and effect checks in `src/lib.rs`, with platform implementations in `src/`. Return the operation revision, effective policy revision, outcome, mechanism, class and limitations. Keep the helper, native tests and synthetic resources in the crate.
+
+### Startup steps
+
+- Claim SEC-02 from current main containing this packet (planning baseline ebf562f6d0fdac66d0ca03a2b0211f1b025cae69). Record HEAD and compare the pinned inputs below before editing. The SEC-01 trees include the acceptance annotations. Treat the examples as data only.
+- Trace the v0 precedence table from a trusted host decision to a bound target. Keep the existing `native` case unproven. Demonstrate a separate, explicitly configured test profile with a fixed inert helper and a disposable directory.
+- Bind the executable, arguments, environment, working directory, resources and descendants. Check all required domains including prohibited effects. Recheck identity and authority immediately before each effect. Block if the platform cannot enforce the full scope.
+
+### Behavior examples
+
+- `traversal` and `symlink` return `denied` with `unsafe-target`. `child-process` returns `outside-grant`. An unverified native profile returns `unsupported` with `insufficient-enforcement`. All release an empty scope.
+- With explicit test authority and verified controls, the permitted helper produces one expected marker. Replace the target at a barrier before use or withdraw project permission while queued. The original approval must cause no write or launch.
+
+### Verification commands and procedures
+
+- From the repository root run `cargo run --manifest-path tools/execution-fixtures/Cargo.toml --locked --` and expect 13 passing traces. These exercise only the simulated contract.
+- Once the crate exists, run `cargo fmt --manifest-path crates/mythic-enforcement/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-enforcement/Cargo.toml --locked --all-features --all-targets -- -D warnings`, `cargo test --manifest-path crates/mythic-enforcement/Cargo.toml --locked --all-features`. Expect exit 0 for each.
+- On disposable macOS and Linux hosts run the new `tests/native.rs` with the documented test profile. Independently check the permitted result, unchanged out-of-scope files, zero traffic to the local test listener in offline mode, child restrictions, bounded output and confirmed process-tree cleanup. Repeat without a required control and expect no launch.
+- Record OS build, mechanism configuration, actual effects and sanitized denial evidence for each profile. Require a real allowed case and real denials on each supported OS. Simulation, skipped cases and an unsupported-only result cannot establish enforcement.
 
 ### Prerequisite artifacts
 
@@ -72,12 +97,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+Choose platform mechanisms within SEC-01 and document their limits. No weakening the v0 policy, modifying host settings, provider access, credential handling, runtime wiring or mid-run revocation implementation. Keep unsupported modes closed.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Give RUN-01 and SEC-05 the accepted launch interface, decision and effect boundaries, tested platform matrix, failure fixtures and remaining gaps.
 
 Direct successors: RUN-01, SEC-05
 

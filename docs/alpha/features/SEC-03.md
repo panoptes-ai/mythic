@@ -47,7 +47,7 @@ An open, inspectable history of why and how the product evolved compounds across
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** implementation
+**Readiness:** ready · **Work type:** implementation
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -60,11 +60,37 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/SEC-03.md
 - CONTRIBUTING.md
 - src/README.md
+- docs/spec/mythic-authority/v0/README.md
+- docs/spec/mythic-authority/v0/policy.json
+- fixtures/mythic-authority/v0/cases.json
+- docs/spec/mythic-execution/v0/README.md
+- fixtures/mythic-execution/v0/traces.json
+- docs/spec/mythic-format/v0/README.md
+- tools/mythic-inspect/README.md
+- tools/mythic-inspect/tests/cli.rs
 
-### Remaining blockers
+### Owned deliverables
 
-- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+- Own only `crates/mythic-audit/`. Create a Rust 1.100.1 library with a local `[workspace]`, the root package and lint settings declared locally, a Cargo-generated lockfile, `/target/` in its own `.gitignore` and a README with AC evidence. Leave the application workspace and other crates unchanged.
+- Expose ordered append, verification against a caller-retained checkpoint, recovery and bounded export in `src/lib.rs`. Keep synthetic histories and interruption tests in `tests/`. Document checkpoint custody, retention and unverifiable intervals.
+
+### Startup steps
+
+- Claim SEC-03 from current main containing this packet (planning baseline ebf562f6d0fdac66d0ca03a2b0211f1b025cae69). Record HEAD and compare the pinned inputs below before editing. The SEC-01 trees include the acceptance annotations. Treat the examples as data only.
+- Trace a v0 operation through authority resolution and evidence. Retain actor, contract, operation and evidence revisions, resolved authority or its absence, effective scope, class and reason. Separate provider claims, local observations and independent checks.
+- Use a disposable local store and an independently retained checkpoint. Define ordering, concurrent append and interruption behavior. Keep audit integrity metadata separate from portable v0 records. Use the inspector only for the portable portion.
+
+### Behavior examples
+
+- `secret-use` records the denied operation, resolved revision 1, empty scope and `outside-grant` without raw inputs. An unresolved authority retains the requested reference and no resolved revision. A reported success alone cannot establish verification.
+- Against a retained checkpoint, altering, reordering or deleting a covered entry must prevent verification. Without a trusted anchor report unverifiable history. An interrupted append cannot manufacture success.
+
+### Verification commands and procedures
+
+- From the repository root run `cargo run --manifest-path tools/execution-fixtures/Cargo.toml --locked --` and expect 13 passing traces. These exercise only the simulated contract.
+- Once the crate exists, run `cargo fmt --manifest-path crates/mythic-audit/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-audit/Cargo.toml --locked --all-features --all-targets -- -D warnings`, `cargo test --manifest-path crates/mythic-audit/Cargo.toml --locked --all-features`. Expect exit 0 for each.
+- Run `cargo test --manifest-path tools/mythic-inspect/Cargo.toml --locked --test cli exact_replay_and_conflicts_in_both_orders` and expect one passing test. For exported v0 arrays run `cargo run --manifest-path tools/mythic-inspect/Cargo.toml --locked -- inspect --json -` with the array on stdin. Expect exit 0 for valid partial exports and exit 1 for conflicting revisions.
+- In the new `tests/history.rs` race two writers at a barrier, interrupt and reopen at each persistence boundary, then verify original and altered copies with and without the external checkpoint. Compare order, covered range and provenance. Scan store, exports and errors for synthetic sensitive markers. Require zero disclosures.
 
 ### Prerequisite artifacts
 
@@ -73,12 +99,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+Choose internal storage and integrity primitives. Document trust in the checkpoint holder and limits against owner tampering. No changes to portable schemas, repository layout, inspector, runtime or authority. Audit data cannot grant access.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Give all six direct successors the accepted append, recovery, verification and export interfaces, checkpoint assumptions, provenance examples, failure fixtures and residual limitations.
 
 Direct successors: RUN-01, MAP-02, REL-02, MAP-04, SEC-05, RUN-05
 

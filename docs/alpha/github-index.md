@@ -34,8 +34,8 @@
 | GIT-02 | feature | [#28 — GIT-02: Detect external edits and maintain revision-specific evidence](https://github.com/panoptes-ai/mythic/issues/28) | GIT | blocked |
 | GIT-03 | feature | [#29 — GIT-03: Merge concurrent metadata and preserve recoverable conflicts](https://github.com/panoptes-ai/mythic/issues/29) | GIT | blocked |
 | SEC-01 | feature | [#30 — SEC-01: Define authority policy and its local enforcement boundary](https://github.com/panoptes-ai/mythic/issues/30) | SEC | ready |
-| SEC-02 | feature | [#31 — SEC-02: Enforce local process and filesystem execution boundaries](https://github.com/panoptes-ai/mythic/issues/31) | SEC | blocked |
-| SEC-03 | feature | [#32 — SEC-03: Record auditable operations and verify integrity boundaries](https://github.com/panoptes-ai/mythic/issues/32) | SEC | blocked |
+| SEC-02 | feature | [#31 — SEC-02: Enforce local process and filesystem execution boundaries](https://github.com/panoptes-ai/mythic/issues/31) | SEC | ready |
+| SEC-03 | feature | [#32 — SEC-03: Record auditable operations and verify integrity boundaries](https://github.com/panoptes-ai/mythic/issues/32) | SEC | ready |
 | RUN-01 | feature | [#33 — RUN-01: Implement task lifecycle and capability-aware dispatch](https://github.com/panoptes-ai/mythic/issues/33) | RUN | blocked |
 | RUN-02 | feature | [#34 — RUN-02: Isolate parallel execution workspaces and integrate changes deliberately](https://github.com/panoptes-ai/mythic/issues/34) | RUN | blocked |
 | RUN-03 | feature | [#35 — RUN-03: Cancel local tasks and confirm process-tree termination](https://github.com/panoptes-ai/mythic/issues/35) | RUN | blocked |
@@ -64,7 +64,7 @@
 | ACT-04 | feature | [#59 — ACT-04: Execute higher-level proposals and reconcile verified results](https://github.com/panoptes-ai/mythic/issues/59) | ACT | blocked |
 | ACT-05 | feature | [#60 — ACT-05: Undo adopted changes with dependency and side-effect awareness](https://github.com/panoptes-ai/mythic/issues/60) | ACT | blocked |
 | ACT-06 | feature | [#61 — ACT-06: Launch and identify revision-specific product alternatives](https://github.com/panoptes-ai/mythic/issues/61) | ACT | blocked |
-| SEC-04 | feature | [#62 — SEC-04: Isolate credential access and redact sensitive diagnostics](https://github.com/panoptes-ai/mythic/issues/62) | SEC | blocked |
+| SEC-04 | feature | [#62 — SEC-04: Isolate credential access and redact sensitive diagnostics](https://github.com/panoptes-ai/mythic/issues/62) | SEC | ready |
 | SEC-05 | feature | [#63 — SEC-05: Revoke and re-evaluate authority during execution](https://github.com/panoptes-ai/mythic/issues/63) | SEC | blocked |
 | SEC-06 | feature | [#64 — SEC-06: Control provider-bound context and resist instruction contamination](https://github.com/panoptes-ai/mythic/issues/64) | SEC | blocked |
 | MAP-07 | feature | [#65 — MAP-07: Derive semantic relationships from source evidence](https://github.com/panoptes-ai/mythic/issues/65) | MAP | blocked |

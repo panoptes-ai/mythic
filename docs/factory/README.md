@@ -70,6 +70,30 @@ The three discovery scopes have no automated policy commands. Their handoffs
 must specify manual procedures and expected results before pickup. Registration
 grants no provider access and reserves no application or adapter code.
 
+## Security implementations
+
+Three workers can share read access to the accepted authority and execution
+contracts. Each owns one headless Rust library, including its fixtures, tests
+and documentation. Use a local `[workspace]` and lockfile in each directory
+so workers can build independently without editing the root manifests.
+
+| Feature | Owned directory | Additional read reservations |
+| --- | --- | --- |
+| [SEC-02](../alpha/features/SEC-02.md) | `crates/mythic-enforcement/` | Desktop foundation |
+| [SEC-03](../alpha/features/SEC-03.md) | `crates/mythic-audit/` | Portable format and inspector |
+| [SEC-04](../alpha/features/SEC-04.md) | `crates/mythic-credentials/` | Desktop foundation and Codex login evidence |
+
+The handoffs pin the accepted SEC-01 artifacts. The historical ledger recorded
+an incomplete merge because its packet omitted successor entries. The explicit
+policy acceptance and matching fixture revisions are the basis for pickup.
+No native enforcement, credential access or audit implementation is accepted
+by registering these scopes.
+
+The policy runs formatting, Clippy and tests once each crate exists. The
+shared quality runner also checks each library as it lands. Keep platform
+evidence separate from automated results. Reserve `handoffs` before editing
+shared alpha metadata and include every successor in the integration packet.
+
 ## Worker startup
 
 Create/select your own isolated worktree and branch at current `origin/main`.
