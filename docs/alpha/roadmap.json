@@ -1449,9 +1449,9 @@
           },
           {
             "feature": "SEC-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:36f0993e92eb5af8c78f615afe738dd5122ee730",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/36f0993e92eb5af8c78f615afe738dd5122ee730"
           },
           {
             "feature": "SEC-03",
@@ -4185,9 +4185,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "SEC-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:36f0993e92eb5af8c78f615afe738dd5122ee730",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/36f0993e92eb5af8c78f615afe738dd5122ee730"
           },
           {
             "feature": "SEC-03",

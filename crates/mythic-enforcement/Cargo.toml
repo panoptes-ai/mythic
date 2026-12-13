@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 Panoptes Research, Inc.
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms under AGPL-3.0 Section 7 apply; see TRADEMARKS.md at the root of this repository.
+
+[package]
+name = "mythic-enforcement"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace]
+resolver = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[features]
+marker-test = ["dep:close_fds", "dep:rustix", "dep:seatbelt-rs", "dep:seccompiler", "dep:libc", "dep:sha2", "dep:tempfile"]
+
+[[bin]]
+name = "mythic-marker"
+path = "src/bin/marker.rs"
+required-features = ["marker-test"]
+
+[[test]]
+name = "native"
+required-features = ["marker-test"]
+
+[dependencies]
+close_fds = { version = "=0.3.2", optional = true }
+rustix = { version = "=1.1.6", features = ["process"], optional = true }
+sha2 = { version = "=0.10.9", optional = true }
+tempfile = { version = "=3.27.0", optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+seatbelt-rs = { version = "=0.1.0", optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = { version = "=0.2.191", optional = true }
+seccompiler = { version = "=0.5.0", optional = true }
+
+[dev-dependencies]
+serde_json = "1"

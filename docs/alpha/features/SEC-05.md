@@ -70,7 +70,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Prerequisite artifacts
 
-- SEC-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- SEC-02 [accepted by the workspace user](conductor://workspace?id=41ff7093-6d23-4e26-b453-a0acd88abbac&session=a84a559e-3584-4c70-8649-f288808fb86b) at `851027493512a979948b7f101f41d6f32f3a1f84` for the fixed offline marker only. The [crate, AC evidence and failure fixtures](https://api.github.com/repos/panoptes-ai/mythic/git/trees/36f0993e92eb5af8c78f615afe738dd5122ee730) cover Debian 13 arm64 in a disposable container and macOS 27.2.1 arm64 with an explicit exception for local disposable directories. General native commands remain blocked. Use `src/marker.rs` and `tests/native.rs` for `MarkerTest::launch` and `commit` checks. Serialize admission against policy changes and check again after waiting. Revocation fences the marker. Live stop acknowledgement remains open. SEC-03, RUN-03 and Ready review remain pending.
 - SEC-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - RUN-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 
