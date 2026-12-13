@@ -820,7 +820,8 @@ case "$1:$2" in
           git push -q origin HEAD:refs/heads/main || exit 1
         fi
         echo '{"data":{"organization":{"projectV2":{"id":"proj","field":{"id":"status","options":[{"name":"Ready","id":"ready"},{"name":"In progress","id":"busy"}]}}}}}' ;;
-      *) cat "$file" ;;
+      *'archivedStates:[ARCHIVED,NOT_ARCHIVED]'*) cat "$file" ;;
+      *) echo "Expected active and archived Project items" >&2; exit 1 ;;
     esac ;;
   pr:view) cat "$FACTORY_TEST_PR" ;;
   *) exit 1 ;;
@@ -928,7 +929,7 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
             } else {
                 "Backlog"
             };
-            json!({"id":row["item"],"isArchived":false,"fieldValueByName":{"name":name},
+            json!({"id":row["item"],"isArchived":id == "CLD-01","fieldValueByName":{"name":name},
                 "content":{"number":number,"title":title,"state":"OPEN","repository":{"nameWithOwner":REPOSITORY},
                 "labels":{"nodes":[{"name":"type:feature"}],"pageInfo":{"hasNextPage":false}}}})
         }).collect();
@@ -941,6 +942,10 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
     let ready = response.with_extension("json.ready");
     let busy = response.with_extension("json.busy");
     fs::copy(&ready, &response)?;
+    // The archived Ready card stays in the sync inventory but cannot be claimed.
+    let deferred = invoke(&["claim", "--feature", "CLD-01"])?;
+    assert!(!deferred.status.success());
+    assert!(String::from_utf8_lossy(&deferred.stderr).contains("Requires open, active issue"));
     let result = invoke(&["claim", "--feature", "UX-01"])?;
     assert!(
         result.status.success(),

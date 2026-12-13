@@ -139,8 +139,11 @@ A backlog mapping grants no scope or pickup permission.
 An incomplete merge releases ownership. Its remaining work can return to Ready.
 Closing a dependency cannot promote its successors. Before writing Ready the
 coordinator also checks the issue's `**Readiness:** ready ·` marker. Keep the
-issue mirror current. To suspend pickup, block the handoff on main. A manual
-column move may be repaired on the next run.
+issue mirror current. To defer an unclaimed Ready feature, archive its Project
+item. Pickup excludes archived items and sync preserves their Status. Unarchive
+the item to resume normal eligibility checks. Archiving never releases a claim.
+If the handoff itself is no longer ready, block it on main. A manual column
+move may be repaired on the next run.
 
 Local CLI ownership changes trigger sync after the ledger commit. Heartbeats
 and read-only commands skip it. A warning means the ledger operation succeeded
