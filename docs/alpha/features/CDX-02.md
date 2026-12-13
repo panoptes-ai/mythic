@@ -69,7 +69,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Prerequisite artifacts
 
-- CDX-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- CDX-01 received [user acceptance](conductor://workspace?id=975ec4c5-6058-4c14-9c2b-e2ad64fd41b8&session=9466eeae-a5a9-4148-9ad9-bf309d555bb9) at `4eb71a20eddc3a36447186e1e9d41d5766941950`. Use the [capability map](https://api.github.com/repos/panoptes-ai/mythic/git/trees/e850b5ef2e0324fa73bf1bc3ce070ea59e264543) and [redacted fixture](https://api.github.com/repos/panoptes-ai/mythic/git/trees/ebf15fa950750020eb1b188f64ddc29f3c30865d). Codex CLI 0.177.3 returned `MYTHIC_OK` in one ephemeral JSONL turn using the operator's ChatGPT sign-in on macOS arm64. The disposable guest exception was for that run only. Reject `offline` before dispatch. Keep full isolation, outbound context visibility and remote cancellation unproven. FMT-02 is unchanged.
 - RUN-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - RUN-04: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - SEC-04: pending accepted artifact, interface, and revision; issue closure is insufficient.

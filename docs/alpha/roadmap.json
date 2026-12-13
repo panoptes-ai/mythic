@@ -1817,9 +1817,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "CDX-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:e850b5ef2e0324fa73bf1bc3ce070ea59e264543",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/e850b5ef2e0324fa73bf1bc3ce070ea59e264543"
           },
           {
             "feature": "RUN-03",

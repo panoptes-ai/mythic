@@ -1,0 +1,106 @@
+{
+  "documented": {
+    "harness": "codex-cli",
+    "version": "0.177.3",
+    "source_revision": "58a34cdec07973026e933ce8ee6d436df11d22b9",
+    "mode": "exec --json --ephemeral",
+    "authentication": "ChatGPT sign-in"
+  },
+  "measured": {
+    "host": "macOS 27.2.1 arm64",
+    "cli_version": "0.177.3",
+    "fmt_02_cases_passed": 13,
+    "local_receiver": {
+      "marker_read_denied": true,
+      "repository_read_probe_denied": true,
+      "other_executable_probe_denied": true,
+      "exact_single_user_prompt": true,
+      "marker_or_project_match": false,
+      "authorization_header": false,
+      "advertised_tools": 0,
+      "intentional_http_status": 400
+    },
+    "live": {
+      "environment": "native macOS",
+      "authentication": "ChatGPT sign-in",
+      "requested_model": "gpt-6-luna",
+      "invocations": 1,
+      "final_text": "MYTHIC_OK",
+      "completed_messages": 1,
+      "tool_events": 0,
+      "feature_warning": "skip_host_skill_discovery",
+      "turn_completed": true,
+      "exit_code": 0,
+      "elapsed_ms": 2061,
+      "process_group_ended": true,
+      "work_directory_remained_empty": true
+    }
+  },
+  "unknown": [
+    "complete_tool_and_file_isolation",
+    "complete_live_outbound_payload",
+    "remote_termination",
+    "live_expiry_classification"
+  ],
+  "simulated": {
+    "exchange": {
+      "request": {
+        "version": 0,
+        "operation": {"id": "urn:uuid:00000000-0000-4000-8000-000000000001", "revision": 1},
+        "authority": {"id": "urn:uuid:00000000-0000-4000-8000-000000000002", "revision": 1},
+        "objective": "Check the reply",
+        "instruction": "Reply with exactly MYTHIC_OK",
+        "constraints": ["No tools or file access"],
+        "expected_result": "MYTHIC_OK",
+        "evidence": {"id": "urn:uuid:00000000-0000-4000-8000-000000000003", "revision": 1},
+        "required": [],
+        "effect": "observe"
+      },
+      "offer": {"version": 0, "guaranteed": [], "effect": "observe"},
+      "steps": [
+        "effect",
+        "effect",
+        {"evidence": {"id": "urn:uuid:00000000-0000-4000-8000-000000000003", "revision": 1}}
+      ],
+      "expected": {"reason": "completed", "effects": 1, "detail": null}
+    },
+    "events": [
+      {"type": "thread.started", "thread_id": "synthetic"},
+      {"type": "turn.started"},
+      {"type": "item.completed", "item": {"id": "item_0", "type": "agent_message", "text": "MYTHIC_OK"}},
+      {"type": "turn.completed"}
+    ],
+    "variants": {
+      "offline": {
+        "required": ["offline"],
+        "steps": [],
+        "expected": {"reason": "unsupported", "effects": 0, "detail": "offline"}
+      },
+      "disconnect": {
+        "steps": ["effect", "disconnect"],
+        "expected": {"reason": "unknown", "effects": 1, "detail": null}
+      },
+      "stale-evidence": {
+        "steps": ["effect", {"evidence": {"id": "urn:uuid:00000000-0000-4000-8000-000000000003", "revision": 2}}],
+        "expected": {"reason": "unknown", "effects": 1, "detail": null}
+      },
+      "unconfirmed-interrupt": {
+        "steps": ["effect"],
+        "expected": {"reason": "unknown", "effects": 1, "detail": null}
+      },
+      "confirmed-cancel": {
+        "steps": ["cancel", "effect"],
+        "expected": {"reason": "cancelled", "effects": 0, "detail": null}
+      },
+      "revocation": {
+        "steps": ["revoke", "effect"],
+        "expected": {"reason": "revoked", "effects": 0, "detail": null}
+      }
+    },
+    "preflight": [
+      {"version": "0.177.2", "login": "unchecked", "stop": "review-version"},
+      {"version": "0.177.3", "login": "confirmed-expired", "stop": "sign-in"},
+      {"version": "0.177.3", "login": "ambiguous", "stop": "unknown"}
+    ]
+  }
+}
