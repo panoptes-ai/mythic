@@ -47,7 +47,7 @@ An open, inspectable history of why and how the product evolved compounds across
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** implementation
+**Readiness:** ready · **Work type:** implementation
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -60,11 +60,41 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/GIT-01.md
 - CONTRIBUTING.md
 - src/README.md
+- docs/spec/mythic-format/v0/README.md
+- docs/spec/mythic-format/v0/schema/record.json
+- fixtures/mythic-format/v0/valid/rebase.json
+- tools/mythic-inspect/README.md
+- tools/mythic-inspect/src/input.rs
+- tools/mythic-inspect/src/inspect.rs
+- tools/mythic-inspect/examples/partial.json
+- tools/mythic-migrate/README.md
+- tools/mythic-migrate/src/storage.rs
+- tools/mythic-migrate/tests/migration.rs
 
-### Remaining blockers
+### Owned deliverables
 
-- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+- Own only `crates/mythic-store/`. Use Rust 1.100.1, a local `[workspace]`, root-equivalent package and lint settings, a Cargo-generated lockfile and a local `/target/` ignore rule.
+- Implement headless read, publish and export operations in `src/lib.rs`. Put synthetic inputs under `fixtures/` and local clone and fault tests in `tests/persistence.rs`. Document the proposed layout, trust assumptions, bounds, retention, recovery and AC evidence in `README.md`.
+
+### Startup steps
+
+- Claim GIT-01 on current main containing this handoff. Record HEAD. Compare `git rev-parse HEAD:tools/mythic-inspect HEAD:tools/mythic-migrate` with both accepted trees below and stop on drift. Planning baseline is `6960ea2c8e619cd5e9cba75a119f65fc6539b304`.
+- Separate tracked `.mythic/` v0 records from ignored local state. Publish only the exact records approved for sharing by the trusted caller. Screen text and opaque references before publication. Keep credentials, raw output, caches, migration bundles and staging out of tracked data and diagnostics. Schema validity and repository contents grant no authority.
+- Bind a decision and change to exact source bytes with the v0 SHA-256 `content_id` before committing. Preserve UUIDs, revisions, provenance and relationship endpoints across checkout. Treat references as inert. Report unavailable external bytes separately from the immutable evidence claim. Never fetch, execute or substitute another revision.
+- Bound reads, decoding, record counts and exports. Apply FMT-03 validation and conflict semantics to the full history being published. Reject duplicate keys, unsupported versions and divergent replays without rewriting input. FMT-04 provides a fixture exercise only.
+- Confine operations to a caller-selected trusted root. Refuse traversal, link substitution and unsafe file types. Stage privately on the destination filesystem, recheck authority and expected state before atomic publication and preserve prior revisions. Fail closed on stale writers or unsupported guarantees. Distinguish incomplete staging from a committed write whose acknowledgement was lost.
+
+### Behavior examples
+
+- Commit synthetic source and its linked records together. Clone locally without caches. Recompute the source digest and compare exported identities, revisions and links. In the inspector partial example the missing decision revision 2 stays unknown even though revision 1 exists.
+- Remove the external payload for an available evidence claim. Expect an unavailable lookup with the original identity intact. Retry after interruption and race divergent writes for one identity and revision. Expect no partial record, duplicate history or silent replacement.
+
+### Verification commands and procedures
+
+- Run `cargo test --manifest-path tools/mythic-inspect/Cargo.toml --locked --test cli` and `cargo test --manifest-path tools/mythic-migrate/Cargo.toml --locked --all-features`. Expect both suites to pass. Run `cargo run --manifest-path tools/mythic-migrate/Cargo.toml --locked -- transitions` and expect zero production transitions.
+- After creating the crate, run `cargo fmt --manifest-path crates/mythic-store/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-store/Cargo.toml --locked --all-features --all-targets -- -D warnings` and `cargo test --manifest-path crates/mythic-store/Cargo.toml --locked --all-features`. Require exit 0 on macOS and Linux and record both environments.
+- Once implemented, run `cargo test --manifest-path crates/mythic-store/Cargo.toml --locked --test persistence`. In disposable repositories only, check the tracked file list and staged bytes for synthetic secret and cache markers. Inject read-only failures, link swaps, competing writes and interruptions before and after publication. Verify original records survive and unrelated files stay untouched.
+- From the trusted build checkout, pipe the clean clone’s exported record array to `cargo run --manifest-path tools/mythic-inspect/Cargo.toml --locked -- inspect --json -`. Expect exit 0 and compare each reference by path and code, including `unknown_reference` for the partial case.
 
 ### Prerequisite artifacts
 
@@ -73,12 +103,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+Choose the internal API and propose a bounded layout, ignore rules and retention policy for review. No changes to v0, production migrations, automatic staging or commits in user repositories, provider access or UI. Leave change detection to GIT-02 and merge resolution to GIT-03.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Give GIT-02 and GIT-03 the accepted layout, source identities, revision and conflict rules. Give CFG-01 and CFG-03 the tracked/local boundary, initialization and recovery steps, export limits and missing evidence behavior. Include immutable fixture and test revisions for all four.
 
 Direct successors: GIT-02, GIT-03, CFG-01, CFG-03
 

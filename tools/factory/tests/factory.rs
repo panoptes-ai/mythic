@@ -249,12 +249,35 @@ fn scheduling_and_migration_can_be_claimed_together() -> Result<()> {
 }
 
 #[test]
+fn repository_storage_excludes_writers_of_all_format_inputs() {
+    let (policy, _) = fixtures();
+    let scope = &policy.features["GIT-01"].scope;
+    for writer in ["FMT-01", "FMT-02", "FMT-03", "FMT-04"] {
+        assert!(scope.conflicts(&policy.features[writer].scope), "{writer}");
+    }
+}
+
+#[test]
+fn repository_storage_can_start_during_human_evaluation() -> Result<()> {
+    let (policy, features) = fixtures();
+    assert_eq!(policy.features["GIT-01"].issue, 27);
+    let mut state = State::default();
+    claim(&mut state, "UX-05", "study");
+    let rows = project_rows(&policy);
+    let updates = mythic_factory::project::plan(&policy, &features, &state, &rows)?;
+    assert!(updates.iter().any(|u| u.issue == 27 && u.to == "Ready"));
+    claim(&mut state, "GIT-01", "store");
+    state.validate()
+}
+
+#[test]
 fn headless_workers_only_own_their_library() {
     let (policy, _) = fixtures();
     for (id, directory) in [
         ("RUN-01", "crates/mythic-runtime/"),
         ("MAP-04", "crates/mythic-decisions/"),
         ("SEC-06", "crates/mythic-context/"),
+        ("GIT-01", "crates/mythic-store/"),
     ] {
         assert_eq!(policy.features[id].scope.paths, [directory], "{id}");
     }
@@ -1159,8 +1182,9 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
             .map(|r| r["feature"].as_str().unwrap())
             .collect::<Vec<_>>(),
         [
-            "CDX-01", "CLD-01", "DSK-01", "FMT-01", "FMT-02", "FMT-03", "FMT-04", "MAP-04",
-            "RUN-01", "RUN-06", "SEC-01", "SEC-02", "SEC-03", "SEC-04", "SEC-06", "UX-01", "UX-05"
+            "CDX-01", "CLD-01", "DSK-01", "FMT-01", "FMT-02", "FMT-03", "FMT-04", "GIT-01",
+            "MAP-04", "RUN-01", "RUN-06", "SEC-01", "SEC-02", "SEC-03", "SEC-04", "SEC-06",
+            "UX-01", "UX-05"
         ]
     );
     // Give the fake Project the expected starting state for all mapped issues.

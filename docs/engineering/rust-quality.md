@@ -42,8 +42,9 @@ Checks and Clippy cover all targets. Warnings, redundant clones and needless
 collections fail the build. The runner tests all targets and separately runs
 library doctests.
 The [security libraries](../factory/README.md#security-implementations),
-[runtime, decision and context libraries](../factory/README.md#parallel-headless-libraries)
-and [scheduler and migration tool](../factory/README.md#scheduling-and-migration)
+[runtime, decision and context libraries](../factory/README.md#parallel-headless-libraries),
+[scheduler and migration tool](../factory/README.md#scheduling-and-migration),
+and [repository storage library](../factory/README.md#repository-storage)
 use independent workspaces. Each manifest triggers its checks as soon as it exists.
 Register new isolated manifests and library doctests in the runner when adding them.
 
