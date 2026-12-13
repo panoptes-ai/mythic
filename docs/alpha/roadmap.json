@@ -1720,9 +1720,9 @@
           },
           {
             "feature": "RUN-06",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:d124f6fc94bc5729d1bbd3f28588625553cc6203",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/d124f6fc94bc5729d1bbd3f28588625553cc6203"
           }
         ],
         "blockers": [
@@ -1937,9 +1937,9 @@
           },
           {
             "feature": "RUN-06",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:d124f6fc94bc5729d1bbd3f28588625553cc6203",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/d124f6fc94bc5729d1bbd3f28588625553cc6203"
           }
         ],
         "blockers": [
@@ -2152,9 +2152,9 @@
           },
           {
             "feature": "RUN-06",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:d124f6fc94bc5729d1bbd3f28588625553cc6203",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/d124f6fc94bc5729d1bbd3f28588625553cc6203"
           }
         ],
         "blockers": [
@@ -2869,9 +2869,9 @@
           },
           {
             "feature": "RUN-06",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:d124f6fc94bc5729d1bbd3f28588625553cc6203",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/d124f6fc94bc5729d1bbd3f28588625553cc6203"
           }
         ],
         "blockers": [
@@ -3057,9 +3057,9 @@
           },
           {
             "feature": "RUN-06",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:d124f6fc94bc5729d1bbd3f28588625553cc6203",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/d124f6fc94bc5729d1bbd3f28588625553cc6203"
           }
         ],
         "blockers": [

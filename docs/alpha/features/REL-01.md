@@ -73,7 +73,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - CDX-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - CLD-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - MAP-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- RUN-06: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- RUN-06 received [user acceptance](conductor://workspace?id=82727131-3460-4778-b9df-408ef6dd3c3b&session=0d379dfc-4456-43c3-8b11-18ced6319bba) at `92935d5c50a336647b4cb4aa129bf1e5d3a31834` for the [headless scheduler](https://api.github.com/repos/panoptes-ai/mythic/git/trees/d124f6fc94bc5729d1bbd3f28588625553cc6203). See `crates/mythic-scheduler/src/lib.rs` and the [budget, metrics and soak evidence](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/4f5933b4e3942bf1f5d89f3f4b7cab1ce1bd36b1). Run `cargo test --manifest-path crates/mythic-scheduler/Cargo.toml --locked --test scheduling`. FIFO admission preserves budget provenance. Only confirmed termination frees a started slot. Mandatory OS limits are unsupported. Replay `bounded_soak` with seeds 17 and 83. Each run released 210 jobs with three slots, depth eight and 7 ms maximum simulated local wait. Measure provider and network latency separately. No product threshold follows from these samples. DSK-02, RUN-04, CDX-02, CLD-02 and MAP-03 remain pending.
 
 ### Decision authority
 
