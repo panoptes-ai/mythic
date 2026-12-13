@@ -14,6 +14,34 @@
       "checks": [],
       "paths": ["docs/research/alpha-evaluation/", "fixtures/alpha-evaluation/"]
     },
+    "UX-02": {
+      "issue": 19,
+      "writes": ["research/interaction-concepts"],
+      "reads": ["product/evaluation", "research/human-baseline"],
+      "checks": [],
+      "paths": ["docs/research/interaction-concepts/"]
+    },
+    "UX-05": {
+      "issue": 112,
+      "writes": ["research/human-baseline"],
+      "reads": ["product/evaluation"],
+      "checks": [],
+      "paths": ["docs/research/human-baseline/"]
+    },
+    "UX-06": {
+      "issue": 113,
+      "writes": ["research/change-walkthrough"],
+      "reads": ["product/evaluation", "research/interaction-concepts", "code/task-scheduling", "code/task-lifecycle", "code/enforcement", "code/audit", "contract/authority", "contract/execution"],
+      "checks": [],
+      "paths": ["docs/research/change-walkthrough/"]
+    },
+    "UX-07": {
+      "issue": 114,
+      "writes": ["research/history-study"],
+      "reads": ["product/evaluation", "research/human-baseline"],
+      "checks": [],
+      "paths": ["docs/research/history-study/"]
+    },
     "DSK-01": {
       "issue": 21,
       "writes": ["code/desktop-foundation"],
@@ -154,7 +182,6 @@
     }
   },
   "backlog_issues": {
-    "UX-02": 19,
     "UX-03": 20,
     "DSK-02": 22,
     "DSK-03": 23,

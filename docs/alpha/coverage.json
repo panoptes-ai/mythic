@@ -68,6 +68,17 @@
             "AC-08",
             "AC-09"
           ]
+        },
+        {
+          "feature": "UX-06",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
         }
       ],
       "status": "Specified; not implemented or validated"
@@ -330,6 +341,28 @@
             "AC-07",
             "AC-08",
             "AC-09"
+          ]
+        },
+        {
+          "feature": "UX-05",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "UX-07",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
           ]
         }
       ],
@@ -974,6 +1007,28 @@
         },
         {
           "feature": "UX-03",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "UX-05",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "UX-06",
           "criteria": [
             "AC-01",
             "AC-02",

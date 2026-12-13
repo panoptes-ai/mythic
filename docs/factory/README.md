@@ -129,6 +129,26 @@ provider access. FMT-04 exercises a fixture-only transition into v0 with
 recoverable originals. The inspector remains read-only. No production schema
 transition is authorized. Reserve `handoffs` separately for successor updates.
 
+## Human evaluation and concept studies
+
+Only UX-05 has a Ready packet among these four scopes. The facilitator can
+prepare the session independently. Completion requires a consenting human
+who has not seen the keys. Keep identifying information and raw responses
+outside the repository, issues and coordination ledger. Use the manual
+procedures in the handoffs. Automated checks cannot attest human judgment.
+
+| Feature | Owned directory under `docs/research/` | Input |
+| --- | --- | --- |
+| [UX-05](../alpha/features/UX-05.md) | `human-baseline/` | UX-01 revision 2 protocol and fixtures |
+| [UX-02](../alpha/features/UX-02.md) | `interaction-concepts/` | Protocol and accepted human baseline |
+| [UX-06](../alpha/features/UX-06.md) | `change-walkthrough/` | Concept comparison and pinned scheduler evidence |
+| [UX-07](../alpha/features/UX-07.md) | `history-study/` | Protocol and accepted human baseline |
+
+UX-02 and UX-07 can share the accepted baseline once each has a reviewed
+Ready packet. UX-06 informs UX-03. No study grants authority to contact a
+participant, call a provider or edit application UI. Reserve `handoffs`
+separately when recording accepted evidence in successors.
+
 ## Worker startup
 
 Create/select your own isolated worktree and branch at current `origin/main`.

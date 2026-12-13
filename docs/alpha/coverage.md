@@ -4,14 +4,14 @@ Each row maps a confirmed requirement or necessary trust implication to explicit
 
 | ID | Requirement | Acceptance owners |
 | --- | --- | --- |
-| R01 | Understand product change, architecture, and its decisions | [MAP-02](features/MAP-02.md#acceptance-criteria) (AC-01–AC-07); [MAP-05](features/MAP-05.md#acceptance-criteria) (AC-01–AC-07); [MAP-07](features/MAP-07.md#acceptance-criteria) (AC-01–AC-08); [MAP-08](features/MAP-08.md#acceptance-criteria) (AC-01–AC-08); [REL-03](features/REL-03.md#acceptance-criteria) (AC-01–AC-09) |
+| R01 | Understand product change, architecture, and its decisions | [MAP-02](features/MAP-02.md#acceptance-criteria) (AC-01–AC-07); [MAP-05](features/MAP-05.md#acceptance-criteria) (AC-01–AC-07); [MAP-07](features/MAP-07.md#acceptance-criteria) (AC-01–AC-08); [MAP-08](features/MAP-08.md#acceptance-criteria) (AC-01–AC-08); [REL-03](features/REL-03.md#acceptance-criteria) (AC-01–AC-09) · [UX-06](features/UX-06.md#acceptance-criteria) (AC-01–AC-06) |
 | R02 | Decision capture during conversation and action; suggestions are not acceptance | [MAP-04](features/MAP-04.md#acceptance-criteria) (AC-01–AC-09) |
 | R03 | Live, exact versioned evidence with visible uncertainty | [GIT-02](features/GIT-02.md#acceptance-criteria) (AC-01–AC-06); [MAP-03](features/MAP-03.md#acceptance-criteria) (AC-01–AC-06); [SEC-03](features/SEC-03.md#acceptance-criteria) (AC-01–AC-06) |
 | R04 | Control both application and system architecture | [ACT-01](features/ACT-01.md#acceptance-criteria) (AC-01–AC-08); [MAP-05](features/MAP-05.md#acceptance-criteria) (AC-01–AC-07); [MAP-08](features/MAP-08.md#acceptance-criteria) (AC-01–AC-08) |
 | R05 | Complete bidirectional implementation/verification/reconciliation | [ACT-04](features/ACT-04.md#acceptance-criteria) (AC-01–AC-09) |
 | R06 | Direct code, English, and delegated control with fluid scope | [ACT-01](features/ACT-01.md#acceptance-criteria) (AC-01–AC-08); [ACT-02](features/ACT-02.md#acceptance-criteria) (AC-01–AC-07) |
 | R07 | Follow actual behavior, manipulate structure, and exercise failures | [MAP-06](features/MAP-06.md#acceptance-criteria) (AC-01–AC-08); [MAP-07](features/MAP-07.md#acceptance-criteria) (AC-01–AC-08); [MAP-08](features/MAP-08.md#acceptance-criteria) (AC-01–AC-08); [ACT-04](features/ACT-04.md#acceptance-criteria) (AC-01–AC-09); [ACT-03](features/ACT-03.md#acceptance-criteria) (AC-01–AC-06) |
-| R08 | Learn through participation; retain and defend understanding | [UX-04](features/UX-04.md#acceptance-criteria) (AC-01–AC-07); [REL-03](features/REL-03.md#acceptance-criteria) (AC-01–AC-09) |
+| R08 | Learn through participation; retain and defend understanding | [UX-04](features/UX-04.md#acceptance-criteria) (AC-01–AC-07); [REL-03](features/REL-03.md#acceptance-criteria) (AC-01–AC-09) · [UX-05](features/UX-05.md#acceptance-criteria) (AC-01–AC-06) · [UX-07](features/UX-07.md#acceptance-criteria) (AC-01–AC-06) |
 | R09 | Preserve and evolve taste, vision, UI, and UX | [ACT-02](features/ACT-02.md#acceptance-criteria) (AC-01–AC-07); [ACT-06](features/ACT-06.md#acceptance-criteria) (AC-01–AC-08); [ACT-07](features/ACT-07.md#acceptance-criteria) (AC-01–AC-08) |
 | R10 | Share inspectable understanding outside Mythic | [CFG-03](features/CFG-03.md#acceptance-criteria) (AC-01–AC-06); [FMT-03](features/FMT-03.md#acceptance-criteria) (AC-01–AC-06) |
 | R11 | Open, versioned format and contract mapped to Git | [FMT-01](features/FMT-01.md#acceptance-criteria) (AC-01–AC-07); [FMT-02](features/FMT-02.md#acceptance-criteria) (AC-01–AC-06); [FMT-03](features/FMT-03.md#acceptance-criteria) (AC-01–AC-06); [FMT-04](features/FMT-04.md#acceptance-criteria) (AC-01–AC-08); [GIT-01](features/GIT-01.md#acceptance-criteria) (AC-01–AC-06) |
@@ -28,7 +28,7 @@ Each row maps a confirmed requirement or necessary trust implication to explicit
 | R22 | Provider-bound context privacy and hostile-instruction boundaries | [SEC-06](features/SEC-06.md#acceptance-criteria) (AC-01–AC-08) |
 | R23 | Auditable history and honest integrity limits | [SEC-03](features/SEC-03.md#acceptance-criteria) (AC-01–AC-06); [REL-02](features/REL-02.md#acceptance-criteria) (AC-01–AC-06) |
 | R24 | Safe correction, reversal, and conflict handling | [MAP-04](features/MAP-04.md#acceptance-criteria) (AC-01–AC-09); [GIT-03](features/GIT-03.md#acceptance-criteria) (AC-01–AC-06); [ACT-05](features/ACT-05.md#acceptance-criteria) (AC-01–AC-08) |
-| R25 | Discover UX without anchoring to familiar or rejected screens | [UX-01](features/UX-01.md#acceptance-criteria) (AC-01–AC-06); [UX-02](features/UX-02.md#acceptance-criteria) (AC-01–AC-06); [UX-03](features/UX-03.md#acceptance-criteria) (AC-01–AC-06) |
+| R25 | Discover UX without anchoring to familiar or rejected screens | [UX-01](features/UX-01.md#acceptance-criteria) (AC-01–AC-06); [UX-02](features/UX-02.md#acceptance-criteria) (AC-01–AC-06); [UX-03](features/UX-03.md#acceptance-criteria) (AC-01–AC-06) · [UX-05](features/UX-05.md#acceptance-criteria) (AC-01–AC-06) · [UX-06](features/UX-06.md#acceptance-criteria) (AC-01–AC-06) |
 | R26 | Use Mythic to build Mythic, with capability release gates | [REL-03](features/REL-03.md#acceptance-criteria) (AC-01–AC-09); [REL-04](features/REL-04.md#acceptance-criteria) (AC-01–AC-06) |
 
 For R19, DSK-01 AC-01 verifies the native window lifecycle, including on
@@ -37,7 +37,7 @@ alpha to run on physical Linux graphics hardware before release.
 
 ## Remaining discovery gates
 
-- UX-01–04 must establish actual interaction behavior, evaluation protocol, and measured budgets. No visual layout is approved by this matrix.
+- UX-01–07 must establish actual interaction behavior, evaluation protocol, and measured budgets. No visual layout is approved by this matrix.
 - SEC-01/02/05/06 and provider feasibility tickets must validate OS/harness enforcement and context-visibility limits. An incompatible mode cannot silently claim compliance.
 - FMT and GIT tickets select exact schemas/layouts and preservation mechanisms; a format proposal is not an implemented interoperability guarantee.
 - MAP-05/06 must demonstrate semantic and observed-behavior evidence; a source inventory or generated summary alone cannot pass.
