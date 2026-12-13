@@ -1,0 +1,53 @@
+[
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000065",
+    "revision": 1,
+    "kind": "evidence",
+    "operation": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "revision": 1
+    },
+    "text": "Provider reported success",
+    "observed_at": "2026-12-13T00:00:00Z",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "sources": [],
+    "availability": "redacted",
+    "verification": "unknown"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000066",
+    "revision": 1,
+    "kind": "evidence",
+    "operation": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "revision": 1
+    },
+    "text": "Local process failed",
+    "observed_at": "2026-12-13T00:00:00Z",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "sources": [],
+    "availability": "redacted",
+    "verification": "unknown"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000067",
+    "revision": 1,
+    "kind": "evidence",
+    "operation": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "revision": 1
+    },
+    "text": "Independent check failed",
+    "observed_at": "2026-12-13T00:00:00Z",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "sources": [],
+    "availability": "redacted",
+    "verification": "unknown"
+  }
+]

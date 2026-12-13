@@ -71,7 +71,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 ### Prerequisite artifacts
 
 - RUN-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- SEC-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- SEC-03 received [user acceptance](conductor://workspace?id=1da0763b-2c1a-4cfd-ad8d-7858570c62d3&session=c1f58391-9038-4fe9-aff8-5cd6d933ab85) at `c907b0342bf339be795a84b562c1ddc4b07f1041`. In [`crates/mythic-audit`](https://api.github.com/repos/panoptes-ai/mythic/git/trees/87cbc334d6ee5f73d9ae72a7e03067d6abf30af0), `Writer::append` returns a checkpoint the host must retain independently. `History::verify` covers only the anchored prefix, `recover` trims only a torn tail and `export` returns up to 256 covered entries. A complete unanchored frame blocks writes. See `src/lib.rs` and run `cargo test --manifest-path crates/mythic-audit/Cargo.toml --locked --test history` for provenance, integrity and recovery cases. Reopen and verify against the latest retained checkpoint. Never replay an effect from the log. Preserve a complete unanchored frame for reconciliation and keep the outcome unknown. Test restarts before and after checkpoint retention.
 
 ### Decision authority
 

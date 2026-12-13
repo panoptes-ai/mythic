@@ -1455,13 +1455,12 @@
           },
           {
             "feature": "SEC-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:87cbc334d6ee5f73d9ae72a7e03067d6abf30af0",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/87cbc334d6ee5f73d9ae72a7e03067d6abf30af0"
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -2286,9 +2285,9 @@
           },
           {
             "feature": "SEC-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:87cbc334d6ee5f73d9ae72a7e03067d6abf30af0",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/87cbc334d6ee5f73d9ae72a7e03067d6abf30af0"
           },
           {
             "feature": "MAP-04",
@@ -3141,9 +3140,9 @@
           },
           {
             "feature": "SEC-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:87cbc334d6ee5f73d9ae72a7e03067d6abf30af0",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/87cbc334d6ee5f73d9ae72a7e03067d6abf30af0"
           },
           {
             "feature": "SEC-05",
@@ -3553,13 +3552,12 @@
           },
           {
             "feature": "SEC-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:87cbc334d6ee5f73d9ae72a7e03067d6abf30af0",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/87cbc334d6ee5f73d9ae72a7e03067d6abf30af0"
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -4191,9 +4189,9 @@
           },
           {
             "feature": "SEC-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:87cbc334d6ee5f73d9ae72a7e03067d6abf30af0",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/87cbc334d6ee5f73d9ae72a7e03067d6abf30af0"
           },
           {
             "feature": "RUN-03",
@@ -4547,9 +4545,9 @@
           },
           {
             "feature": "SEC-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:87cbc334d6ee5f73d9ae72a7e03067d6abf30af0",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/87cbc334d6ee5f73d9ae72a7e03067d6abf30af0"
           }
         ],
         "blockers": [
