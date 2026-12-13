@@ -1220,7 +1220,7 @@
         "ownership": "Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup."
       },
       "handoff": {
-        "state": "blocked",
+        "state": "ready",
         "kind": "implementation",
         "read_first": [
           "docs/alpha/README.md",
@@ -1229,7 +1229,14 @@
           "docs/alpha/epics/SEC/README.md",
           "docs/alpha/features/SEC-02.md",
           "CONTRIBUTING.md",
-          "src/README.md"
+          "src/README.md",
+          "docs/spec/mythic-authority/v0/README.md",
+          "docs/spec/mythic-authority/v0/policy.json",
+          "fixtures/mythic-authority/v0/cases.json",
+          "docs/spec/mythic-execution/v0/README.md",
+          "fixtures/mythic-execution/v0/traces.json",
+          "crates/mythic-core/src/lib.rs",
+          "docs/development/desktop.md"
         ],
         "prerequisite_artifacts": [
           {
@@ -1245,16 +1252,34 @@
             "artifact_url": "https://github.com/panoptes-ai/mythic/tree/2c982d1fb24cd19c525e8161d18a0365dde8a85d"
           }
         ],
-        "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
-          "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
-        ],
+        "blockers": [],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
         "direct_successors": [
           "RUN-01",
           "SEC-05"
-        ]
+        ],
+        "deliverables": [
+          "Own only `crates/mythic-enforcement/`. Create a Rust 1.100.1 library with a local `[workspace]`, the root package and lint settings declared locally, a Cargo-generated lockfile, `/target/` in its own `.gitignore` and a README with AC evidence. Leave the application workspace and other crates unchanged.",
+          "Expose headless launch and effect checks in `src/lib.rs`, with platform implementations in `src/`. Return the operation revision, effective policy revision, outcome, mechanism, class and limitations. Keep the helper, native tests and synthetic resources in the crate."
+        ],
+        "steps": [
+          "Claim SEC-02 from current main containing this packet (planning baseline ebf562f6d0fdac66d0ca03a2b0211f1b025cae69). Record HEAD and compare the pinned inputs below before editing. The SEC-01 trees include the acceptance annotations. Treat the examples as data only.",
+          "Trace the v0 precedence table from a trusted host decision to a bound target. Keep the existing `native` case unproven. Demonstrate a separate, explicitly configured test profile with a fixed inert helper and a disposable directory.",
+          "Bind the executable, arguments, environment, working directory, resources and descendants. Check all required domains including prohibited effects. Recheck identity and authority immediately before each effect. Block if the platform cannot enforce the full scope."
+        ],
+        "examples": [
+          "`traversal` and `symlink` return `denied` with `unsafe-target`. `child-process` returns `outside-grant`. An unverified native profile returns `unsupported` with `insufficient-enforcement`. All release an empty scope.",
+          "With explicit test authority and verified controls, the permitted helper produces one expected marker. Replace the target at a barrier before use or withdraw project permission while queued. The original approval must cause no write or launch."
+        ],
+        "verification_commands": [
+          "From the repository root run `cargo run --manifest-path tools/execution-fixtures/Cargo.toml --locked --` and expect 13 passing traces. These exercise only the simulated contract.",
+          "Once the crate exists, run `cargo fmt --manifest-path crates/mythic-enforcement/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-enforcement/Cargo.toml --locked --all-features --all-targets -- -D warnings`, `cargo test --manifest-path crates/mythic-enforcement/Cargo.toml --locked --all-features`. Expect exit 0 for each.",
+          "On disposable macOS and Linux hosts run the new `tests/native.rs` with the documented test profile. Independently check the permitted result, unchanged out-of-scope files, zero traffic to the local test listener in offline mode, child restrictions, bounded output and confirmed process-tree cleanup. Repeat without a required control and expect no launch.",
+          "Record OS build, mechanism configuration, actual effects and sanitized denial evidence for each profile. Require a real allowed case and real denials on each supported OS. Simulation, skipped cases and an unsupported-only result cannot establish enforcement."
+        ],
+        "decision_limits": "Choose platform mechanisms within SEC-01 and document their limits. No weakening the v0 policy, modifying host settings, provider access, credential handling, runtime wiring or mid-run revocation implementation. Keep unsupported modes closed.",
+        "successor_handoff": "Give RUN-01 and SEC-05 the accepted launch interface, decision and effect boundaries, tested platform matrix, failure fixtures and remaining gaps."
       }
     },
     {
@@ -1297,7 +1322,7 @@
         "ownership": "Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup."
       },
       "handoff": {
-        "state": "blocked",
+        "state": "ready",
         "kind": "implementation",
         "read_first": [
           "docs/alpha/README.md",
@@ -1306,7 +1331,15 @@
           "docs/alpha/epics/SEC/README.md",
           "docs/alpha/features/SEC-03.md",
           "CONTRIBUTING.md",
-          "src/README.md"
+          "src/README.md",
+          "docs/spec/mythic-authority/v0/README.md",
+          "docs/spec/mythic-authority/v0/policy.json",
+          "fixtures/mythic-authority/v0/cases.json",
+          "docs/spec/mythic-execution/v0/README.md",
+          "fixtures/mythic-execution/v0/traces.json",
+          "docs/spec/mythic-format/v0/README.md",
+          "tools/mythic-inspect/README.md",
+          "tools/mythic-inspect/tests/cli.rs"
         ],
         "prerequisite_artifacts": [
           {
@@ -1322,10 +1355,7 @@
             "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac24d8375613c1368113a26830fad6fe147a6402"
           }
         ],
-        "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
-          "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
-        ],
+        "blockers": [],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
         "direct_successors": [
@@ -1335,7 +1365,28 @@
           "MAP-04",
           "SEC-05",
           "RUN-05"
-        ]
+        ],
+        "deliverables": [
+          "Own only `crates/mythic-audit/`. Create a Rust 1.100.1 library with a local `[workspace]`, the root package and lint settings declared locally, a Cargo-generated lockfile, `/target/` in its own `.gitignore` and a README with AC evidence. Leave the application workspace and other crates unchanged.",
+          "Expose ordered append, verification against a caller-retained checkpoint, recovery and bounded export in `src/lib.rs`. Keep synthetic histories and interruption tests in `tests/`. Document checkpoint custody, retention and unverifiable intervals."
+        ],
+        "steps": [
+          "Claim SEC-03 from current main containing this packet (planning baseline ebf562f6d0fdac66d0ca03a2b0211f1b025cae69). Record HEAD and compare the pinned inputs below before editing. The SEC-01 trees include the acceptance annotations. Treat the examples as data only.",
+          "Trace a v0 operation through authority resolution and evidence. Retain actor, contract, operation and evidence revisions, resolved authority or its absence, effective scope, class and reason. Separate provider claims, local observations and independent checks.",
+          "Use a disposable local store and an independently retained checkpoint. Define ordering, concurrent append and interruption behavior. Keep audit integrity metadata separate from portable v0 records. Use the inspector only for the portable portion."
+        ],
+        "examples": [
+          "`secret-use` records the denied operation, resolved revision 1, empty scope and `outside-grant` without raw inputs. An unresolved authority retains the requested reference and no resolved revision. A reported success alone cannot establish verification.",
+          "Against a retained checkpoint, altering, reordering or deleting a covered entry must prevent verification. Without a trusted anchor report unverifiable history. An interrupted append cannot manufacture success."
+        ],
+        "verification_commands": [
+          "From the repository root run `cargo run --manifest-path tools/execution-fixtures/Cargo.toml --locked --` and expect 13 passing traces. These exercise only the simulated contract.",
+          "Once the crate exists, run `cargo fmt --manifest-path crates/mythic-audit/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-audit/Cargo.toml --locked --all-features --all-targets -- -D warnings`, `cargo test --manifest-path crates/mythic-audit/Cargo.toml --locked --all-features`. Expect exit 0 for each.",
+          "Run `cargo test --manifest-path tools/mythic-inspect/Cargo.toml --locked --test cli exact_replay_and_conflicts_in_both_orders` and expect one passing test. For exported v0 arrays run `cargo run --manifest-path tools/mythic-inspect/Cargo.toml --locked -- inspect --json -` with the array on stdin. Expect exit 0 for valid partial exports and exit 1 for conflicting revisions.",
+          "In the new `tests/history.rs` race two writers at a barrier, interrupt and reopen at each persistence boundary, then verify original and altered copies with and without the external checkpoint. Compare order, covered range and provenance. Scan store, exports and errors for synthetic sensitive markers. Require zero disclosures."
+        ],
+        "decision_limits": "Choose internal storage and integrity primitives. Document trust in the checkpoint holder and limits against owner tampering. No changes to portable schemas, repository layout, inspector, runtime or authority. Audit data cannot grant access.",
+        "successor_handoff": "Give all six direct successors the accepted append, recovery, verification and export interfaces, checkpoint assumptions, provenance examples, failure fixtures and residual limitations."
       }
     },
     {
@@ -4012,7 +4063,7 @@
         "ownership": "Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup."
       },
       "handoff": {
-        "state": "blocked",
+        "state": "ready",
         "kind": "implementation",
         "read_first": [
           "docs/alpha/README.md",
@@ -4021,7 +4072,16 @@
           "docs/alpha/epics/SEC/README.md",
           "docs/alpha/features/SEC-04.md",
           "CONTRIBUTING.md",
-          "src/README.md"
+          "src/README.md",
+          "docs/spec/mythic-authority/v0/README.md",
+          "docs/spec/mythic-authority/v0/policy.json",
+          "fixtures/mythic-authority/v0/cases.json",
+          "docs/spec/mythic-execution/v0/README.md",
+          "fixtures/mythic-execution/v0/traces.json",
+          "crates/mythic-core/src/lib.rs",
+          ".github/workflows/desktop.yml",
+          "docs/research/providers/codex/README.md",
+          "fixtures/providers/codex/compatibility.json"
         ],
         "prerequisite_artifacts": [
           {
@@ -4037,17 +4097,35 @@
             "artifact_url": "https://github.com/panoptes-ai/mythic/tree/2c982d1fb24cd19c525e8161d18a0365dde8a85d"
           }
         ],
-        "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
-          "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
-        ],
+        "blockers": [],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
         "direct_successors": [
           "CDX-02",
           "CLD-02",
           "SEC-06"
-        ]
+        ],
+        "deliverables": [
+          "Own only `crates/mythic-credentials/`. Create a Rust 1.100.1 library with a local `[workspace]`, the root package and lint settings declared locally, a Cargo-generated lockfile, `/target/` in its own `.gitignore` and a README with AC evidence. Leave the application workspace and other crates unchanged.",
+          "Expose a provider-neutral broker for opaque references, lifecycle status and sanitized diagnostics in `src/lib.rs`. Keep fake stores, two test adapters and synthetic canaries in `tests/`. Document ownership, removal and recovery for each supported mode."
+        ],
+        "steps": [
+          "Claim SEC-04 from current main containing this packet (planning baseline ebf562f6d0fdac66d0ca03a2b0211f1b025cae69). Record HEAD and compare the pinned inputs below before editing. The SEC-01 trees include the acceptance annotations. Treat the examples as data only.",
+          "Bind each use to a trusted adapter identity, purpose, current authority and opaque reference. Recheck before use after any wait. Keep secret material inside its authorized backend. Reject unverified isolation and prevent plaintext fallback.",
+          "Separate removal of Mythic-owned material from disconnecting provider-owned login. Reduce diagnostics to safe fields before logging, persistence or export. Cover provider errors, environment output and crash reports."
+        ],
+        "examples": [
+          "The authorized test adapter can authenticate for the approved purpose. A second adapter, changed purpose or revoked reference cannot use it. The `secret-use` case yields `outside-grant` without contacting the store.",
+          "A locked store or expired login returns a recoverable status. Removal invalidates the reference, deletes owned material and leaves external sign-in untouched. An old in-flight result cannot restore removed access."
+        ],
+        "verification_commands": [
+          "From the repository root run `cargo run --manifest-path tools/execution-fixtures/Cargo.toml --locked --` and expect 13 passing traces. These exercise only the simulated contract.",
+          "Once the crate exists, run `cargo fmt --manifest-path crates/mythic-credentials/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-credentials/Cargo.toml --locked --all-features --all-targets -- -D warnings`, `cargo test --manifest-path crates/mythic-credentials/Cargo.toml --locked --all-features`. Expect exit 0 for each.",
+          "On macOS and Linux run the new `tests/lifecycle.rs` with disposable fake stores and synthetic credentials. Exercise success, cross-adapter denial, expiry, unavailability, revocation during a wait, removal and recovery. Scan every persisted, exported and diagnostic surface for seeded markers. Require zero matches.",
+          "Inspect the sanitized CDX-01 login observation and its limits. It establishes provider-owned login for that recorded profile only. Document separate evidence for actual supported backends. Missing platform evidence blocks acceptance. Never access a real account or store under this claim."
+        ],
+        "decision_limits": "Choose provider-owned authentication or an OS-backed design within SEC-01. Use synthetic tests. No token extraction, live provider access, real account changes, secret-bearing fixtures, provider adapter implementation or process confinement claims.",
+        "successor_handoff": "Give CDX-02, CLD-02 and SEC-06 the accepted broker boundary, ownership and lifecycle rules, redaction tests, supported backend evidence and remaining isolation limits."
       }
     },
     {

@@ -49,6 +49,39 @@
       "checks": [],
       "paths": ["docs/spec/mythic-authority/v0/", "fixtures/mythic-authority/v0/"]
     },
+    "SEC-02": {
+      "issue": 31,
+      "writes": ["code/enforcement"],
+      "reads": ["contract/authority", "contract/execution", "code/desktop-foundation"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "crates/mythic-enforcement/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "crates/mythic-enforcement/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-enforcement/Cargo.toml", "--locked", "--all-features"]
+      ],
+      "paths": ["crates/mythic-enforcement/"]
+    },
+    "SEC-03": {
+      "issue": 32,
+      "writes": ["code/audit"],
+      "reads": ["contract/authority", "contract/execution", "contract/portable-format", "code/portable-inspection"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "crates/mythic-audit/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "crates/mythic-audit/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-audit/Cargo.toml", "--locked", "--all-features"]
+      ],
+      "paths": ["crates/mythic-audit/"]
+    },
+    "SEC-04": {
+      "issue": 62,
+      "writes": ["code/credentials"],
+      "reads": ["contract/authority", "contract/execution", "code/desktop-foundation", "research/providers/codex"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "crates/mythic-credentials/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "crates/mythic-credentials/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-credentials/Cargo.toml", "--locked", "--all-features"]
+      ],
+      "paths": ["crates/mythic-credentials/"]
+    },
     "CDX-01": {
       "issue": 37,
       "writes": ["research/providers/codex"],
@@ -72,8 +105,6 @@
     "GIT-01": 27,
     "GIT-02": 28,
     "GIT-03": 29,
-    "SEC-02": 31,
-    "SEC-03": 32,
     "RUN-01": 33,
     "RUN-02": 34,
     "RUN-03": 35,
@@ -100,7 +131,6 @@
     "ACT-04": 59,
     "ACT-05": 60,
     "ACT-06": 61,
-    "SEC-04": 62,
     "SEC-05": 63,
     "SEC-06": 64,
     "MAP-07": 65,

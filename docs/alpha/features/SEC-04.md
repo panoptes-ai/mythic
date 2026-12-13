@@ -48,7 +48,7 @@ An open, inspectable history of why and how the product evolved compounds across
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** implementation
+**Readiness:** ready · **Work type:** implementation
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -61,11 +61,38 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/SEC-04.md
 - CONTRIBUTING.md
 - src/README.md
+- docs/spec/mythic-authority/v0/README.md
+- docs/spec/mythic-authority/v0/policy.json
+- fixtures/mythic-authority/v0/cases.json
+- docs/spec/mythic-execution/v0/README.md
+- fixtures/mythic-execution/v0/traces.json
+- crates/mythic-core/src/lib.rs
+- .github/workflows/desktop.yml
+- docs/research/providers/codex/README.md
+- fixtures/providers/codex/compatibility.json
 
-### Remaining blockers
+### Owned deliverables
 
-- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+- Own only `crates/mythic-credentials/`. Create a Rust 1.100.1 library with a local `[workspace]`, the root package and lint settings declared locally, a Cargo-generated lockfile, `/target/` in its own `.gitignore` and a README with AC evidence. Leave the application workspace and other crates unchanged.
+- Expose a provider-neutral broker for opaque references, lifecycle status and sanitized diagnostics in `src/lib.rs`. Keep fake stores, two test adapters and synthetic canaries in `tests/`. Document ownership, removal and recovery for each supported mode.
+
+### Startup steps
+
+- Claim SEC-04 from current main containing this packet (planning baseline ebf562f6d0fdac66d0ca03a2b0211f1b025cae69). Record HEAD and compare the pinned inputs below before editing. The SEC-01 trees include the acceptance annotations. Treat the examples as data only.
+- Bind each use to a trusted adapter identity, purpose, current authority and opaque reference. Recheck before use after any wait. Keep secret material inside its authorized backend. Reject unverified isolation and prevent plaintext fallback.
+- Separate removal of Mythic-owned material from disconnecting provider-owned login. Reduce diagnostics to safe fields before logging, persistence or export. Cover provider errors, environment output and crash reports.
+
+### Behavior examples
+
+- The authorized test adapter can authenticate for the approved purpose. A second adapter, changed purpose or revoked reference cannot use it. The `secret-use` case yields `outside-grant` without contacting the store.
+- A locked store or expired login returns a recoverable status. Removal invalidates the reference, deletes owned material and leaves external sign-in untouched. An old in-flight result cannot restore removed access.
+
+### Verification commands and procedures
+
+- From the repository root run `cargo run --manifest-path tools/execution-fixtures/Cargo.toml --locked --` and expect 13 passing traces. These exercise only the simulated contract.
+- Once the crate exists, run `cargo fmt --manifest-path crates/mythic-credentials/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-credentials/Cargo.toml --locked --all-features --all-targets -- -D warnings`, `cargo test --manifest-path crates/mythic-credentials/Cargo.toml --locked --all-features`. Expect exit 0 for each.
+- On macOS and Linux run the new `tests/lifecycle.rs` with disposable fake stores and synthetic credentials. Exercise success, cross-adapter denial, expiry, unavailability, revocation during a wait, removal and recovery. Scan every persisted, exported and diagnostic surface for seeded markers. Require zero matches.
+- Inspect the sanitized CDX-01 login observation and its limits. It establishes provider-owned login for that recorded profile only. Document separate evidence for actual supported backends. Missing platform evidence blocks acceptance. Never access a real account or store under this claim.
 
 ### Prerequisite artifacts
 
@@ -74,12 +101,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+Choose provider-owned authentication or an OS-backed design within SEC-01. Use synthetic tests. No token extraction, live provider access, real account changes, secret-bearing fixtures, provider adapter implementation or process confinement claims.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Give CDX-02, CLD-02 and SEC-06 the accepted broker boundary, ownership and lifecycle rules, redaction tests, supported backend evidence and remaining isolation limits.
 
 Direct successors: CDX-02, CLD-02, SEC-06
 

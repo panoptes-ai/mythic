@@ -147,6 +147,17 @@ fn require_coverage(tool: &str, lines: &Value) -> Result<()> {
 fn main() -> Result<()> {
     let llvm = llvm_tools()?;
     check("Cargo.toml")?;
+    // These independently claimed libraries land in separate changes.
+    for manifest in [
+        "crates/mythic-enforcement/Cargo.toml",
+        "crates/mythic-audit/Cargo.toml",
+        "crates/mythic-credentials/Cargo.toml",
+    ] {
+        if Path::new(manifest).try_exists()? {
+            check(manifest)?;
+            run(cargo("test", manifest).arg("--doc"))?;
+        }
+    }
     let tools = [
         "factory",
         "execution-fixtures",
