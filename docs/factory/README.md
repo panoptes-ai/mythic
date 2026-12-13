@@ -129,6 +129,19 @@ provider access. FMT-04 exercises a fixture-only transition into v0 with
 recoverable originals. The inspector remains read-only. No production schema
 transition is authorized. Reserve `handoffs` separately for successor updates.
 
+## Repository storage
+
+[GIT-01](../alpha/features/GIT-01.md) owns only `crates/mythic-store/`.
+Use an isolated Rust workspace and disposable local repositories for the
+clone and recovery tests. Leave this checkout’s Git configuration, index
+and tracked product data alone. The scope reserves the format, inspector
+and migration tool for reading, including the execution fixtures used by
+the inspector tests. Storage can proceed alongside human evaluation.
+
+The handoff covers v0 persistence. External edit detection and conflict
+resolution belong to GIT-02 and GIT-03. Reserve `handoffs` separately
+before recording accepted storage evidence in successors.
+
 ## Human evaluation and concept studies
 
 Only UX-05 has a Ready packet among these four scopes. The facilitator can
