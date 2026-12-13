@@ -926,9 +926,9 @@
           },
           {
             "feature": "FMT-04",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:82c1c65ad6538504ded373d7c444746dde07207f",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/82c1c65ad6538504ded373d7c444746dde07207f"
           }
         ],
         "blockers": [
@@ -2779,9 +2779,9 @@
           },
           {
             "feature": "FMT-04",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:82c1c65ad6538504ded373d7c444746dde07207f",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/82c1c65ad6538504ded373d7c444746dde07207f"
           }
         ],
         "blockers": [
@@ -3198,9 +3198,9 @@
           },
           {
             "feature": "FMT-04",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:82c1c65ad6538504ded373d7c444746dde07207f",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/82c1c65ad6538504ded373d7c444746dde07207f"
           }
         ],
         "blockers": [
