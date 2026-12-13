@@ -1886,9 +1886,9 @@
           },
           {
             "feature": "SEC-04",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:f89b3d5f8c892ac004dca72b295cfbdc95131f4c",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/f89b3d5f8c892ac004dca72b295cfbdc95131f4c"
           },
           {
             "feature": "SEC-05",
@@ -2101,9 +2101,9 @@
           },
           {
             "feature": "SEC-04",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:f89b3d5f8c892ac004dca72b295cfbdc95131f4c",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/f89b3d5f8c892ac004dca72b295cfbdc95131f4c"
           },
           {
             "feature": "SEC-05",
@@ -4278,9 +4278,9 @@
           },
           {
             "feature": "SEC-04",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:f89b3d5f8c892ac004dca72b295cfbdc95131f4c",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/f89b3d5f8c892ac004dca72b295cfbdc95131f4c"
           },
           {
             "feature": "FMT-02",

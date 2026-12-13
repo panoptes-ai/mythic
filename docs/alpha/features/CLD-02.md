@@ -71,7 +71,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - CLD-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - RUN-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - RUN-04: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- SEC-04: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- SEC-04 received [user acceptance](conductor://workspace?id=7ab50f9a-fdfa-49c4-8e8e-ca6db59bd15c&session=7675d682-b9f7-4d7e-862e-f72ac273971c) at `4afe40a7b8f9a89cc61ea5c02ffb57e42e1edacc`. Use the [provider-owned broker](https://api.github.com/repos/panoptes-ai/mythic/git/trees/f89b3d5f8c892ac004dca72b295cfbdc95131f4c) in `crates/mythic-credentials/src/lib.rs`. Bind one adapter and purpose, then call `preview`, `start` and `finish` under current authority. `disconnect` removes only the local binding. `tests/lifecycle.rs` covers redaction and revocation with fake stores on macOS and Linux arm64. No live backend is certified. Establish Claude-specific login and isolation evidence independently of Codex. Keep mixed-provider identities separate. CLD-01 remains pending.
 - SEC-05: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - SEC-06: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - RUN-05: pending accepted artifact, interface, and revision; issue closure is insufficient.
