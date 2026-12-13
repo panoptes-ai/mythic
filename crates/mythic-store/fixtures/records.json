@@ -1,0 +1,71 @@
+[
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+    "revision": 1,
+    "kind": "decision",
+    "text": "Show only orderable café items.",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-07T12:00:00Z",
+    "sources": []
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+    "revision": 1,
+    "kind": "change",
+    "text": "Filter by stock.",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-07T12:00:00Z",
+    "sources": [
+      {
+        "reference": "catalog.txt",
+        "content_id": "sha256:1e91df7f3fd55a9b70a96eb7bb5c6b3486c996a520e424669eb459232d53dd69"
+      }
+    ]
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "The filter implements the proposal.",
+    "classification": "inferred",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-07T12:00:00Z",
+    "sources": [],
+    "subject": { "id": "urn:uuid:00000000-0000-4000-8000-000000000002", "revision": 1 },
+    "predicate": "implements",
+    "object": { "id": "urn:uuid:00000000-0000-4000-8000-000000000001", "revision": 1 }
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000004",
+    "revision": 1,
+    "kind": "evidence",
+    "text": "External stock filter test output.",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-07T12:00:00Z",
+    "sources": [],
+    "availability": "available",
+    "verification": "observed",
+    "content_id": "sha256:ec5ce487789f0bf1b922299cf02b3e3633d037e37a94d17df2b3bbbe3ed5fcc6"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000005",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "The stock tests support this change.",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-07T12:00:00Z",
+    "sources": [],
+    "subject": { "id": "urn:uuid:00000000-0000-4000-8000-000000000004", "revision": 1 },
+    "predicate": "supports",
+    "object": { "id": "urn:uuid:00000000-0000-4000-8000-000000000002", "revision": 1 }
+  }
+]
