@@ -169,6 +169,44 @@ fn runtime_decisions_and_context_stay_ready_during_parallel_pickup() -> Result<(
 }
 
 #[test]
+fn scheduling_and_migration_can_be_claimed_together() -> Result<()> {
+    let (policy, features) = fixtures();
+    let rows = project_rows(&policy);
+    let mut state = State::default();
+    for (id, issue, directory, writers) in [
+        (
+            "RUN-06",
+            68,
+            "crates/mythic-scheduler/",
+            &["RUN-01", "SEC-01", "SEC-02", "SEC-03", "FMT-02"][..],
+        ),
+        (
+            "FMT-04",
+            69,
+            "tools/mythic-migrate/",
+            &["FMT-01", "FMT-02", "FMT-03"],
+        ),
+    ] {
+        let prepared = &policy.features[id];
+        assert_eq!(prepared.issue, issue);
+        assert_eq!(prepared.scope.paths, [directory]);
+        for writer in writers {
+            assert!(
+                prepared.scope.conflicts(&policy.features[*writer].scope),
+                "{id} must exclude {writer}"
+            );
+        }
+        let plan = mythic_factory::project::plan(&policy, &features, &state, &rows)?;
+        assert!(
+            plan.iter().any(|u| u.issue == issue && u.to == "Ready"),
+            "{id}"
+        );
+        claim(&mut state, id, id);
+    }
+    state.validate()
+}
+
+#[test]
 fn headless_workers_only_own_their_library() {
     let (policy, _) = fixtures();
     for (id, directory) in [
@@ -1077,8 +1115,8 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
             .map(|r| r["feature"].as_str().unwrap())
             .collect::<Vec<_>>(),
         [
-            "CDX-01", "CLD-01", "DSK-01", "FMT-01", "FMT-02", "FMT-03", "MAP-04", "RUN-01",
-            "SEC-01", "SEC-02", "SEC-03", "SEC-04", "SEC-06", "UX-01"
+            "CDX-01", "CLD-01", "DSK-01", "FMT-01", "FMT-02", "FMT-03", "FMT-04", "MAP-04",
+            "RUN-01", "RUN-06", "SEC-01", "SEC-02", "SEC-03", "SEC-04", "SEC-06", "UX-01"
         ]
     );
     // Give the fake Project the expected starting state for all mapped issues.

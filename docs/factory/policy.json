@@ -42,6 +42,18 @@
       "checks": [["cargo", "fmt", "--manifest-path", "tools/mythic-inspect/Cargo.toml", "--", "--check"], ["cargo", "clippy", "--manifest-path", "tools/mythic-inspect/Cargo.toml", "--locked", "--all-targets", "--", "-D", "warnings"], ["cargo", "test", "--manifest-path", "tools/mythic-inspect/Cargo.toml", "--locked"]],
       "paths": ["tools/mythic-inspect/"]
     },
+    "FMT-04": {
+      "issue": 69,
+      "writes": ["code/portable-migration"],
+      "reads": ["contract/portable-format", "code/portable-inspection", "contract/execution"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "tools/mythic-migrate/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "tools/mythic-migrate/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "tools/mythic-migrate/Cargo.toml", "--locked", "--all-features"],
+        ["cargo", "run", "--manifest-path", "tools/mythic-migrate/Cargo.toml", "--locked", "--", "transitions"]
+      ],
+      "paths": ["tools/mythic-migrate/"]
+    },
     "SEC-01": {
       "issue": 30,
       "writes": ["contract/authority"],
@@ -92,6 +104,17 @@
         ["cargo", "test", "--manifest-path", "crates/mythic-runtime/Cargo.toml", "--locked", "--all-features"]
       ],
       "paths": ["crates/mythic-runtime/"]
+    },
+    "RUN-06": {
+      "issue": 68,
+      "writes": ["code/task-scheduling"],
+      "reads": ["code/task-lifecycle", "contract/authority", "contract/execution", "code/enforcement", "code/audit"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "crates/mythic-scheduler/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "crates/mythic-scheduler/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-scheduler/Cargo.toml", "--locked", "--all-features"]
+      ],
+      "paths": ["crates/mythic-scheduler/"]
     },
     "MAP-04": {
       "issue": 56,
@@ -166,8 +189,6 @@
     "MAP-07": 65,
     "MAP-08": 66,
     "RUN-05": 67,
-    "RUN-06": 68,
-    "FMT-04": 69,
     "ACT-07": 70
   },
   "additional_scopes": {

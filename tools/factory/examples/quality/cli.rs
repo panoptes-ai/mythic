@@ -21,6 +21,7 @@ pub(super) fn verify(tool: &str, executable: &Path, profile: &Path) -> Result<()
     match tool {
         "factory" => super::run(command().arg("validate-roadmap")),
         "execution-fixtures" => super::run(&mut command()),
+        "mythic-migrate" => super::run(command().arg("transitions")),
         "format-fixtures" => {
             super::run(&mut command())?;
             reject_bad_fixtures(command)

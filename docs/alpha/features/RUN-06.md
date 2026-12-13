@@ -49,7 +49,7 @@ Provider independence preserves accumulated product understanding while executio
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** implementation
+**Readiness:** ready · **Work type:** implementation
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -62,11 +62,37 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/RUN-06.md
 - CONTRIBUTING.md
 - src/README.md
+- crates/mythic-runtime/README.md
+- crates/mythic-runtime/src/lib.rs
+- crates/mythic-runtime/tests/lifecycle.rs
+- docs/spec/mythic-authority/v0/README.md
+- docs/spec/mythic-authority/v0/policy.json
+- fixtures/mythic-authority/v0/cases.json
+- fixtures/mythic-execution/v0/traces.json
 
-### Remaining blockers
+### Owned deliverables
 
-- Both prerequisites are accepted. Scheduling still needs a reviewed factory scope and a complete Ready handoff.
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+- Own only `crates/mythic-scheduler/`. Use Rust 1.100.1 with a local `[workspace]`, root-equivalent package and lint settings, a Cargo-generated lockfile and `/target/` in the local `.gitignore`. Record AC evidence in the crate README.
+- Implement a headless Rust library in `src/lib.rs` around RUN-01’s in-process simulation. Put deterministic scheduling and bounded soak tests in `tests/scheduling.rs`.
+
+### Startup steps
+
+- Claim RUN-06 on current main containing this handoff. Record HEAD and verify the pinned prerequisites against planning baseline `8481a3a16d94efa9dca498a9941f1221bc9c72b6` before editing.
+- Accept effective budgets from the trusted host with source, revision, concurrency and bounded queue capacity. Serialize admission, capacity changes and release. Use FIFO among eligible tasks. Reject overflow explicitly and preserve existing work. A lower limit blocks new admissions until capacity returns. Raising it drains eligible work without waiting for a view update.
+- Bind each queued request to its owner, operation revision, task, policy revision and immutable envelopes. Deduplicate retries across jobs. Recheck current ownership and policy after waits, at `Runtime::dispatch` and before `Runtime::send` with `Command::Observe`. Fence stale requests. Neither a slot nor a quiet view confers authority.
+- Release a reservation once on confirmed termination or definite failure to start. Inspect `Status::phase` and delivery evidence. A cancellation request, disconnect or lost checkpoint cannot prove capacity is free. Preserve uncertainty and stop admission on audit failure. Respect RUN-01 replay and history limits.
+- Expose queue depth, oldest wait, admission order, effective limits and reasons using safe identifiers and a monotonic test clock. Keep provider and network latency unknown when unmeasured. Enforce local concurrency and queue bounds. Reject unsupported mandatory OS limits before dispatch.
+
+### Behavior examples
+
+- With two slots and one queue entry, A and B start, C waits and D gets overflow. Lower to one. Completing A leaves C waiting. Requesting cancellation of B still holds its slot. Confirmation admits C once, even on replay.
+- At a queue barrier replay `revoked` and `project-changed-while-queued`. Expect zero starts for that job. A mandatory unsupported memory cap also produces zero starts. Repeating with a held view must give the same admission order.
+
+### Verification commands and procedures
+
+- Run `cargo test --manifest-path crates/mythic-runtime/Cargo.toml --locked --test lifecycle` and `cargo test --manifest-path crates/mythic-enforcement/Cargo.toml --locked --test authority`. Expect the fake lifecycle and authority cases to pass.
+- After creating the package, run `cargo fmt --manifest-path crates/mythic-scheduler/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-scheduler/Cargo.toml --locked --all-features --all-targets -- -D warnings` and `cargo test --manifest-path crates/mythic-scheduler/Cargo.toml --locked --all-features`. Require exit 0 on macOS and Linux and record both environments.
+- Run `cargo test --manifest-path crates/mythic-scheduler/Cargo.toml --locked --test scheduling` once implemented. Race duplicate dispatch, cancellation, failed launch and budget changes at barriers. Soak repeated arrivals past queue capacity with fixed seeds. Report bounds, peak memory, waits and counts. Verify no starvation under continuing capacity release, duplicate starts, lost work or double release.
 
 ### Prerequisite artifacts
 
@@ -75,12 +101,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+Choose internal types, counters, safe queue bounds and test workload. Keep budget inputs separate from persisted settings. No provider, process, OS enforcement, UI, restart recovery or changes to RUN-01 and SEC-01. No product performance targets are accepted here.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Give RUN-04, CDX-02, CLD-02, CFG-02 and REL-01 the accepted admission, cancellation and capacity rules, budget provenance, metric definitions, soak results and unsupported controls.
 
 Direct successors: RUN-04, CDX-02, CLD-02, CFG-02, REL-01
 

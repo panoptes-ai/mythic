@@ -155,19 +155,23 @@ fn main() -> Result<()> {
         "crates/mythic-runtime/Cargo.toml",
         "crates/mythic-decisions/Cargo.toml",
         "crates/mythic-context/Cargo.toml",
+        "crates/mythic-scheduler/Cargo.toml",
     ] {
         if Path::new(manifest).try_exists()? {
             check(manifest)?;
             run(cargo("test", manifest).arg("--doc"))?;
         }
     }
-    let tools = [
+    let mut tools = vec![
         "factory",
         "execution-fixtures",
         "format-fixtures",
         "mythic-inspect",
     ];
-    for tool in tools {
+    if Path::new("tools/mythic-migrate/Cargo.toml").try_exists()? {
+        tools.push("mythic-migrate");
+    }
+    for tool in &tools {
         check(&format!("tools/{tool}/Cargo.toml"))?;
     }
     for tool in tools {

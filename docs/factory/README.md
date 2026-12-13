@@ -113,6 +113,22 @@ offline with synthetic data. None requires another worker's proposed API,
 live provider access or application UI changes. Use the checks in each
 handoff and reserve `handoffs` separately for successor updates.
 
+## Scheduling and migration
+
+These two scopes can run concurrently. Each worker owns one isolated Rust
+workspace, including its lockfile, tests and evidence. Both read the execution
+contract through their prerequisite tests.
+
+| Feature | Owned directory | Other read reservations |
+| --- | --- | --- |
+| [RUN-06](../alpha/features/RUN-06.md) | `crates/mythic-scheduler/` | Task lifecycle, authority, enforcement and audit |
+| [FMT-04](../alpha/features/FMT-04.md) | `tools/mythic-migrate/` | Portable format and inspector |
+
+RUN-06 schedules the existing graph simulation. It grants no process or
+provider access. FMT-04 exercises a fixture-only transition into v0 with
+recoverable originals. The inspector remains read-only. No production schema
+transition is authorized. Reserve `handoffs` separately for successor updates.
+
 ## Worker startup
 
 Create/select your own isolated worktree and branch at current `origin/main`.
