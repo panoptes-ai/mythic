@@ -235,7 +235,8 @@
           "docs/alpha/features/UX-02.md",
           "CONTRIBUTING.md",
           "src/README.md",
-          "docs/alpha/evaluation-methods.md"
+          "docs/alpha/evaluation-methods.md",
+          "docs/research/guided-review/README.md"
         ],
         "prerequisite_artifacts": [
           {
@@ -246,13 +247,13 @@
           },
           {
             "feature": "UX-05",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:6f02a796d047f03c4988005f2653bbb6496ea7dd",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/6f02a796d047f03c4988005f2653bbb6496ea7dd"
           }
         ],
         "blockers": [
-          "UX-05 must supply its accepted exploratory report and limitations. Use only docs/research/interaction-concepts/ for the comparison. Exclude the guided pilot from matched comparisons and defer baseline claims to UX-08.",
+          "Prepare the matched comparison under docs/research/interaction-concepts/ with exposure controls, reproducible inputs and a procedure for each concept. Exclude the guided pilot and defer baseline claims to UX-08.",
           "A reviewer must verify the comparison inputs, procedures and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
