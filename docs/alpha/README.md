@@ -8,7 +8,7 @@ A single developer can use Mythic to build Mythic while understanding what chang
 
 ## Planning authority and status
 
-This is the **Alpha** root artifact and program issue. All themes, epics, and feature tickets in this plan roll up here through native GitHub parent/sub-issue relationships. The roadmap is capability-based, not date-based. Feature definitions are proposed delivery specifications derived from confirmed product direction; listing them does not imply their implementation or UX is already accepted. UX-05 supplies the human baseline before UX-02 compares concepts. UX-06 tests them on a real change before UX-03 records a direction. UX-07 studies accumulated history independently after UX-05.
+This is the **Alpha** root artifact and program issue. All themes, epics, and feature tickets in this plan roll up here through native GitHub parent/sub-issue relationships. The roadmap is capability-based, not date-based. Feature definitions are proposed delivery specifications derived from confirmed product direction; listing them does not imply their implementation or UX is already accepted. The [evaluation methods](evaluation-methods.md) distinguish guided HTML exploration (UX-05) from the independent terminal baseline (UX-08). UX-02 explores concepts and UX-06 tests a real change. UX-03 needs those results and UX-08 before selecting a direction. UX-07 also requires UX-08.
 
 ## Confirmed alpha boundary
 
@@ -84,7 +84,7 @@ The [requirement-to-acceptance matrix](coverage.md) maps confirmed requirements 
 
 | Requirement | Primary delivery owners |
 | --- | --- |
-| Participate and understand, rather than skim summaries | UX-01–03, UX-05–07, DSK-02, ACT-01–03 |
+| Participate and understand, rather than skim summaries | UX-01–03, UX-05–08, DSK-02, ACT-01–03 |
 | Product change ↔ architecture ↔ decision | MAP-01–03, ACT-03, REL-03 |
 | Living versioned evidence and auditability | FMT-01–03, GIT-01–03, SEC-03, MAP-03 |
 | Precise control and fluid delegation | FMT-02, SEC-01–02, ACT-01–02 |

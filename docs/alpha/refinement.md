@@ -38,10 +38,11 @@ UX-01, DSK-01, and FMT-01 now have concrete Ready handoffs with output paths, cu
 
 ## Human evidence before choosing an interaction model
 
-Three discovery features bring the roadmap to 55. UX-05 separates the human
-baseline from UX-01's assisted feasibility run. UX-02 still compares concepts.
-UX-06 applies that comparison to one real change before UX-03 records a
-direction. UX-07 can run alongside UX-02 after UX-05. It tests the benefit
-and cost of history over repeated changes. UX-04 retains delayed transfer
-testing and REL-03 retains integrated self-development on the native product.
-Negative findings are valid research outcomes. A missing run is an open gate.
+The [evaluation methods amendment](evaluation-methods.md) brings the roadmap
+to 56 features. UX-05 documents guided HTML exploration for UX-02. Its
+prompts and automatic evidence display change the task. UX-08 carries the
+original independent baseline criteria and scoring forward unchanged.
+UX-03 requires the comparison, UX-06 walkthrough and UX-08 baseline.
+UX-07 uses UX-08 to study history. UX-04 retains delayed transfer testing
+and REL-03 retains native self-development. Negative results are valid.
+Missing evidence remains an open gate.

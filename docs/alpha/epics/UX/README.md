@@ -18,9 +18,10 @@ Human judgment and retained understanding remain connected to the actual product
 - [UX-02 — Compare contrasting evidence-backed interaction concepts](../../features/UX-02.md)
 - [UX-03 — Record the interaction decision and acceptance examples](../../features/UX-03.md)
 - [UX-04 — Evaluate retained understanding and independent judgment](../../features/UX-04.md)
-- [UX-05 — Establish an independent human comprehension baseline](../../features/UX-05.md)
+- [UX-05 — Document the guided HTML change review](../../features/UX-05.md)
 - [UX-06 — Demonstrate the Mythic experience on a real product change](../../features/UX-06.md)
 - [UX-07 — Measure compounding understanding across successive changes](../../features/UX-07.md)
+- [UX-08 — Establish the independent terminal and editor baseline](../../features/UX-08.md)
 
 ## Exit criteria
 
@@ -34,4 +35,4 @@ Only the child feature deliverables are in scope. This epic does not introduce p
 
 ## Linked dependencies
 
-No external epic prerequisites; internal feature ordering is explicit below.
+The [evaluation methods](../../evaluation-methods.md) separate exploration from independent comparison. UX-05 informs UX-02. UX-03 and UX-07 require UX-08.
