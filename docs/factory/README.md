@@ -144,22 +144,23 @@ before recording accepted storage evidence in successors.
 
 ## Human evaluation and concept studies
 
-Only UX-05 has a Ready packet among these four scopes. The facilitator can
-prepare the session independently. Completion requires a consenting human
-who has not seen the keys. Keep identifying information and raw responses
-outside the repository, issues and coordination ledger. Use the manual
-procedures in the handoffs. Automated checks cannot attest human judgment.
+UX-05 can document the [approved guided extract](../alpha/evaluation-methods.md)
+without private session access. UX-08 retains the scored terminal baseline.
+Its handoff remains blocked pending review, participant access and a separate
+scorer. Keep identifying information and raw responses outside the repository,
+issues and coordination ledger. Automated checks cannot attest human judgment.
 
 | Feature | Owned directory under `docs/research/` | Input |
 | --- | --- | --- |
-| [UX-05](../alpha/features/UX-05.md) | `human-baseline/` | UX-01 revision 2 protocol and fixtures |
-| [UX-02](../alpha/features/UX-02.md) | `interaction-concepts/` | Protocol and accepted human baseline |
+| [UX-05](../alpha/features/UX-05.md) | `guided-review/` | Protocol and approved completion, elapsed times and limitations |
+| [UX-02](../alpha/features/UX-02.md) | `interaction-concepts/` | Protocol and accepted guided report |
 | [UX-06](../alpha/features/UX-06.md) | `change-walkthrough/` | Concept comparison and pinned scheduler evidence |
-| [UX-07](../alpha/features/UX-07.md) | `history-study/` | Protocol and accepted human baseline |
+| [UX-07](../alpha/features/UX-07.md) | `history-study/` | Protocol and accepted UX-08 baseline |
+| [UX-08](../alpha/features/UX-08.md) | `human-baseline/` | UX-01 revision 2 protocol and fixtures |
 
-UX-02 and UX-07 can share the accepted baseline once each has a reviewed
-Ready packet. UX-06 informs UX-03. No study grants authority to contact a
-participant, call a provider or edit application UI. Reserve `handoffs`
+UX-02 and UX-08 have independent outputs. UX-03 requires the accepted
+UX-08 baseline alongside UX-02 and UX-06. No study grants authority to
+contact a participant, call a provider or edit application UI. Reserve `handoffs`
 separately when recording accepted evidence in successors.
 
 ## Worker startup

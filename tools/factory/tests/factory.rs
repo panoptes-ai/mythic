@@ -93,7 +93,7 @@ fn three_foundations_coexist() {
     s.validate().unwrap();
 }
 #[test]
-fn only_the_human_baseline_can_start_before_the_studies_have_evidence() -> Result<()> {
+fn guided_review_can_start_while_the_terminal_baseline_is_blocked() -> Result<()> {
     let (policy, features) = fixtures();
     let rows = project_rows(&policy);
     let updates = mythic_factory::project::plan(&policy, &features, &State::default(), &rows)?;
@@ -102,6 +102,7 @@ fn only_the_human_baseline_can_start_before_the_studies_have_evidence() -> Resul
         ("UX-02", 19, "Backlog"),
         ("UX-06", 113, "Backlog"),
         ("UX-07", 114, "Backlog"),
+        ("UX-08", 118, "Backlog"),
     ] {
         assert_eq!(policy.features[id].issue, issue);
         assert!(
@@ -113,6 +114,14 @@ fn only_the_human_baseline_can_start_before_the_studies_have_evidence() -> Resul
 }
 
 #[test]
+fn guided_evidence_cannot_replace_the_scored_baseline() {
+    let (_, features) = fixtures();
+    let successors = |id: &str| &features[id]["handoff"]["direct_successors"];
+    assert_eq!(successors("UX-05"), &json!(["UX-02"]));
+    assert_eq!(successors("UX-08"), &json!(["UX-03", "UX-07"]));
+}
+
+#[test]
 fn studies_share_accepted_inputs_but_exclude_their_writers() {
     let (policy, _) = fixtures();
     let scope = |id: &str| &policy.features[id].scope;
@@ -121,7 +130,8 @@ fn studies_share_accepted_inputs_but_exclude_their_writers() {
         ("UX-02", "UX-01"),
         ("UX-02", "UX-05"),
         ("UX-07", "UX-01"),
-        ("UX-07", "UX-05"),
+        ("UX-07", "UX-08"),
+        ("UX-08", "UX-01"),
         ("UX-06", "UX-01"),
         ("UX-06", "UX-02"),
         ("UX-06", "RUN-06"),
@@ -132,6 +142,8 @@ fn studies_share_accepted_inputs_but_exclude_their_writers() {
         );
     }
     assert!(!scope("UX-02").conflicts(scope("UX-07")));
+    assert!(!scope("UX-02").conflicts(scope("UX-08")));
+    assert!(!scope("UX-05").conflicts(scope("UX-08")));
 }
 
 #[test]
@@ -1189,8 +1201,8 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
     );
     // Give the fake Project the expected starting state for all mapped issues.
     let (_, features) = fixtures();
-    // Each Project write changes one item. The protocol writer blocks its baseline reader.
-    for (suffix, protocol, baseline) in [
+    // Each Project write changes one item. The protocol writer blocks its guided review reader.
+    for (suffix, protocol, guided_review) in [
         ("ready", "Ready", "Ready"),
         ("claiming", "In progress", "Ready"),
         ("busy", "In progress", "Backlog"),
@@ -1202,7 +1214,7 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
             let name = if number == 18 {
                 protocol
             } else if number == 112 {
-                baseline
+                guided_review
             } else if features[id]["handoff"]["state"] == "ready" {
                 "Ready"
             } else {

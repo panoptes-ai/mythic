@@ -17,12 +17,19 @@
     "UX-02": {
       "issue": 19,
       "writes": ["research/interaction-concepts"],
-      "reads": ["product/evaluation", "research/human-baseline"],
+      "reads": ["product/evaluation", "research/guided-review"],
       "checks": [],
       "paths": ["docs/research/interaction-concepts/"]
     },
     "UX-05": {
       "issue": 112,
+      "writes": ["research/guided-review"],
+      "reads": ["product/evaluation"],
+      "checks": [],
+      "paths": ["docs/research/guided-review/"]
+    },
+    "UX-08": {
+      "issue": 118,
       "writes": ["research/human-baseline"],
       "reads": ["product/evaluation"],
       "checks": [],

@@ -344,7 +344,7 @@
           ]
         },
         {
-          "feature": "UX-05",
+          "feature": "UX-08",
           "criteria": [
             "AC-01",
             "AC-02",
@@ -1029,6 +1029,17 @@
         },
         {
           "feature": "UX-06",
+          "criteria": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "feature": "UX-08",
           "criteria": [
             "AC-01",
             "AC-02",

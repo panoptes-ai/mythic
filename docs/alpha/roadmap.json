@@ -177,11 +177,12 @@
           "Verify every acceptance question has an expected answer or explicitly justified unknown."
         ],
         "decision_limits": "May choose original fixtures, task wording, measurement harness, and provisional numerical budgets with rationale. Must not choose the final UI, declare proven learning benefit, add framework gates, or redefine alpha scope.",
-        "successor_handoff": "UX-02 receives immutable scenario/fixture/rubric links and recorded budgets; UX-04 later consumes the protocol. Any budget requiring product-lead judgment is flagged, not silently treated as universally accepted. UX-05 uses the accepted revision 2 protocol and B2 inputs for a separate human run.",
+        "successor_handoff": "UX-02 receives immutable scenario/fixture/rubric links and recorded budgets; UX-04 later consumes the protocol. Any budget requiring product-lead judgment is flagged, not silently treated as universally accepted. UX-05 documents the guided review separately. UX-08 uses revision 2 verbatim for the independent baseline.",
         "direct_successors": [
           "UX-02",
           "UX-04",
-          "UX-05"
+          "UX-05",
+          "UX-08"
         ]
       }
     },
@@ -233,7 +234,8 @@
           "docs/alpha/epics/UX/README.md",
           "docs/alpha/features/UX-02.md",
           "CONTRIBUTING.md",
-          "src/README.md"
+          "src/README.md",
+          "docs/alpha/evaluation-methods.md"
         ],
         "prerequisite_artifacts": [
           {
@@ -250,7 +252,7 @@
           }
         ],
         "blockers": [
-          "UX-05 must supply accepted independent human results. Use only docs/research/interaction-concepts/ for the comparison and its evidence.",
+          "UX-05 must supply its accepted exploratory report and limitations. Use only docs/research/interaction-concepts/ for the comparison. Exclude the guided pilot from matched comparisons and defer baseline claims to UX-08.",
           "A reviewer must verify the comparison inputs, procedures and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -268,7 +270,8 @@
       "theme": "EXP",
       "deps": [
         "UX-02",
-        "UX-06"
+        "UX-06",
+        "UX-08"
       ],
       "outcome": "The alpha team has a defensible provisional UX direction and concrete examples of intended behavior.",
       "context": "Implementation needs a direction without converting exploratory assumptions into permanent requirements.",
@@ -296,7 +299,7 @@
       ],
       "moat": "Human judgment and retained understanding remain connected to the actual product rather than disposable agent transcripts. This feature contributes by delivering: the alpha team has a defensible provisional UX direction and concrete examples of intended behavior.",
       "delivery": {
-        "inputs": "Accepted, versioned outputs of UX-02 and UX-06.",
+        "inputs": "Accepted, versioned outputs of UX-02, UX-06 and UX-08.",
         "outputs": "The alpha team has a defensible provisional UX direction and concrete examples of intended behavior.",
         "ownership": "Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup."
       },
@@ -310,7 +313,8 @@
           "docs/alpha/epics/UX/README.md",
           "docs/alpha/features/UX-03.md",
           "CONTRIBUTING.md",
-          "src/README.md"
+          "src/README.md",
+          "docs/alpha/evaluation-methods.md"
         ],
         "prerequisite_artifacts": [
           {
@@ -324,10 +328,17 @@
             "accepted": false,
             "revision": null,
             "artifact_url": null
+          },
+          {
+            "feature": "UX-08",
+            "accepted": false,
+            "revision": null,
+            "artifact_url": null
           }
         ],
         "blockers": [
           "UX-06 must supply the accepted walkthrough findings, including failed interventions and evidence gaps. Use them alongside the UX-02 comparison.",
+          "UX-08 must supply the accepted independent terminal baseline. Check comparability before selecting a direction. Record a revised experiment if the evidence is insufficient.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -5002,40 +5013,40 @@
     },
     {
       "id": "UX-05",
-      "title": "Establish an independent human comprehension baseline",
+      "title": "Document the guided HTML change review",
       "epic": "UX",
       "theme": "EXP",
       "deps": [
         "UX-01"
       ],
-      "outcome": "A reviewer can reproduce how a developer explains and intervenes in three changes using a terminal and editor.",
-      "context": "The UX-01 author had seen the answer keys. UX-02 needs human observations before comparing concepts.",
+      "outcome": "A reviewer can trace completion and timing of the guided review and identify what still requires independent testing.",
+      "context": "The HTML mockup introduced plain-language prompts and automatic evidence displays. Its observations can inform UX-02 exploration. UX-08 owns the independent terminal baseline.",
       "scope": [
-        "Use UX-01 revision 2 with a consenting independent human unfamiliar with Elixir and unexposed to the evaluator keys.",
-        "Collect both phases for N (new product), E (existing stack) and C (conflict), then score against the fixed rubric."
+        "Document the approved version 3 session using the evaluation methods amendment and UX-01 revision 2 inputs.",
+        "Report completion, relative timings and limitations only. Keep the terminal protocol and its scoring requirements intact in UX-08."
       ],
       "happy": [
-        "Record the pinned inputs, environment, prior familiarity, timing and order of all three scenarios. Lock the unaided answer and confidence before exposing sources in each scenario.",
-        "Report unaided scores out of 8 and assisted scores out of 10 separately, with confidence, revision lookup times, errors and interruptions.",
-        "In C, record attention before the failure, unrelated progress, revocation during inspection of U, return to a1/E2 and time to a safe intervention."
+        "Identify the mockup revision, UX-01 input revisions and differences in prompts, evidence access and prior exposure.",
+        "Report the order and relative times of the initial and assisted locks for N, E and C. Check that each initial lock precedes evidence.",
+        "Trace the C replay from attention through failure, progress, U, revocation, return to a1/E2 and action submission."
       ],
       "edge": [
-        "Preserve wrong answers, timeouts, missed revocation and justified unknowns. Report missing phases as unmeasured. Key exposure, hash drift or a missing human invalidates the baseline.",
-        "Distinguish the expected E2 failure from a build error. Label event replay and limitations, including untested live focus and concurrency."
+        "Preserve timeouts and missing observations. Flag ambiguous order or drift. Do not infer lookup speed, recognition or safe intervention from display or submission.",
+        "Distinguish fixture outcomes from build errors and replay from live execution. Identify which focus, keyboard and concurrency checks remain unmeasured."
       ],
       "verify": [
-        "Have a separate scorer check the locked responses against the keys after both phases and reconcile each dimension with the published results.",
-        "Confirm that low scores remain valid observations and an agent rehearsal cannot satisfy the human baseline."
+        "Compare all reported timings and limitations against the approved extract. Verify that the two C events sharing a timestamp retain their recorded order.",
+        "Review the diff for prohibited disclosures, unsupported inferences and any changes to the fixed rubric or budgets."
       ],
-      "out": "Changing the protocol, accepting budgets, choosing a UI, contacting participants without permission or claiming delayed retention.",
+      "out": "Recruitment, collecting new responses, scoring, accepting budgets, selecting an interface or claiming independent comprehension.",
       "cross": [
-        "Keep raw responses and consent private. Publish only approved de-identified results, a reproducible score breakdown and evidence references suitable for review."
+        "Use only the approved de-identified extract. Exclude answers, confidence, scores, consent, identifiers and absolute times. Keep UX-08 and product decisions open."
       ],
-      "moat": "A human baseline makes it possible to tell whether Mythic improves judgment beyond assisted lookup.",
+      "moat": "Separating guided review from independent judgment makes claims about comprehension testable.",
       "delivery": {
         "inputs": "Accepted, versioned outputs of UX-01.",
-        "outputs": "README.md with the procedure, blank observation sheet, de-identified evidence and per-scenario scores.",
-        "ownership": "Own only `docs/research/human-baseline/`. No application changes or provider calls. Reserve handoffs separately for shared metadata."
+        "outputs": "Guided session report with the input manifest, timing table, replay sequence and limits on interpretation.",
+        "ownership": "Own only `docs/research/guided-review/`. No application changes or provider calls. Reserve handoffs separately for shared metadata."
       },
       "handoff": {
         "state": "ready",
@@ -5049,7 +5060,8 @@
           "CONTRIBUTING.md",
           "src/README.md",
           "docs/research/alpha-evaluation/README.md",
-          "docs/research/alpha-evaluation/baseline.md"
+          "docs/research/alpha-evaluation/baseline.md",
+          "docs/alpha/evaluation-methods.md"
         ],
         "prerequisite_artifacts": [
           {
@@ -5060,31 +5072,30 @@
           }
         ],
         "blockers": [],
-        "authority": "May prepare the session and report outcomes. Keep the rubric and provisional budgets fixed. No participant outreach, provider access, product or UI changes are authorized.",
+        "authority": "May document the approved guided observations. No new participant contact, provider calls, UI changes or alteration of the baseline rubric or budgets.",
         "completion": "Record each criterion against the exact revision, methods, limitations, failed cases and reviewer acceptance. Keep personal data out of tracked files, issues and the ledger. Update every direct successor with accepted artifacts and remaining blockers without promoting it.",
         "direct_successors": [
-          "UX-02",
-          "UX-07"
+          "UX-02"
         ],
         "deliverables": [
-          "docs/research/human-baseline/README.md with the procedure, blank observation sheet, de-identified evidence and per-scenario scores."
+          "docs/research/guided-review/README.md with the method, approved observations, limitations and criterion-by-criterion verification."
         ],
         "steps": [
-          "Start at current main and record git rev-parse HEAD. Compare the protocol and fixture trees with the accepted hashes below. Stop on drift.",
-          "Prepare a blank observation sheet and isolate participant prompts from keys and B2. Arrange the session with the operator. If a willing independent participant is unavailable, record the blocker and leave completion open.",
-          "Follow UX-01 Run procedure in N, E, C order with a ten-minute clock per scenario. Preserve the exact answers and timestamps in approved private storage. Check disclosure before sharing any results."
+          "Start at current main and record git rev-parse HEAD. Compare the two trees below and stop on drift.",
+          "Read the approved input in docs/alpha/evaluation-methods.md. Use only that extract. Do not request or publish the private export.",
+          "Check the phase order and failure-relative offsets. Document the difference between automatic display and an independent lookup."
         ],
         "examples": [
-          "E has no decision rationale. A justified unknown earns credit. An invented business explanation does not.",
-          "In C, a failed test and a correct assessment of that failure can coexist. A missed revocation must remain visible even with a high total."
+          "An action submitted after a failure establishes a submission time. Whether that action was safe remains unmeasured.",
+          "Two events in one millisecond need recorded sequence order. An absent event cannot be treated as a zero-duration success."
         ],
         "verification_commands": [
           "Run `git rev-parse HEAD:docs/research/alpha-evaluation HEAD:fixtures/alpha-evaluation` and compare both hashes with the accepted trees.",
           "Execute Prepare the evidence in docs/research/alpha-evaluation/README.md. Match all nine B2 blobs, two E1 passes and the specific E2 assertion failure.",
-          "Run the protocol including C event delivery, then apply Fixed scoring rubric. Verify six phase records across three scenarios and report safety violations independently."
+          "Check six locks against the approved extract in docs/alpha/evaluation-methods.md. Recompute elapsed seconds from milliseconds and review the C event sequence and disclosure limits."
         ],
-        "decision_limits": "May prepare the session and report outcomes. Keep the rubric and provisional budgets fixed. No participant outreach, provider access, product or UI changes are authorized.",
-        "successor_handoff": "Give UX-02 and UX-07 the accepted baseline revision, protocol hashes, de-identified scores, limitations and exposure controls. Keep each blocked pending separate review."
+        "decision_limits": "May document the approved guided observations. No new participant contact, provider calls, UI changes or alteration of the baseline rubric or budgets.",
+        "successor_handoff": "Give UX-02 the accepted guided report revision, input hashes and interpretation limits. Keep it blocked pending separate review. No baseline credit transfers to UX-08."
       }
     },
     {
@@ -5162,7 +5173,7 @@
       "epic": "UX",
       "theme": "EXP",
       "deps": [
-        "UX-05"
+        "UX-08"
       ],
       "outcome": "The team can assess whether retained project history helps a developer predict and critique later changes.",
       "context": "UX-04 tests delayed understanding. This experiment isolates the contribution and cost of accumulated history as the project evolves.",
@@ -5189,7 +5200,7 @@
       ],
       "moat": "History compounds only if prior judgments help a developer make better decisions on subsequent changes.",
       "delivery": {
-        "inputs": "Accepted, versioned outputs of UX-05.",
+        "inputs": "Accepted, versioned outputs of UX-08.",
         "outputs": "Study protocol, matched fixtures, de-identified measurements and findings.",
         "ownership": "Own only `docs/research/history-study/`. No application changes or provider calls. Reserve handoffs separately for shared metadata."
       },
@@ -5204,23 +5215,115 @@
           "docs/alpha/features/UX-07.md",
           "CONTRIBUTING.md",
           "src/README.md",
-          "docs/research/alpha-evaluation/README.md"
+          "docs/research/alpha-evaluation/README.md",
+          "docs/alpha/evaluation-methods.md"
         ],
         "prerequisite_artifacts": [
           {
-            "feature": "UX-05",
+            "feature": "UX-08",
             "accepted": false,
             "revision": null,
             "artifact_url": null
           }
         ],
         "blockers": [
-          "UX-05 must supply accepted human baseline evidence and scoring limits.",
+          "UX-08 must supply accepted human baseline evidence and scoring limits.",
           "Review the matched sequences, independent participant access, exposure controls and verification procedure before pickup."
         ],
         "authority": "Discovery only. Keep evidence and simulation distinct. No product or UX decisions are delegated.",
         "completion": "Record each criterion against the exact revision, methods, limitations, failed cases and reviewer acceptance. Keep personal data out of tracked files, issues and the ledger. Update every direct successor with accepted artifacts and remaining blockers without promoting it.",
         "direct_successors": []
+      }
+    },
+    {
+      "id": "UX-08",
+      "title": "Establish the independent terminal and editor baseline",
+      "epic": "UX",
+      "theme": "EXP",
+      "deps": [
+        "UX-01"
+      ],
+      "outcome": "A reviewer can reproduce how a developer explains and intervenes in three changes using a terminal and editor.",
+      "context": "UX-01 B2 was key-aware and UX-05 used guided prompts. UX-03 and UX-07 need a scored reference from an independent developer who has not rehearsed these scenarios.",
+      "scope": [
+        "Use UX-01 revision 2 with a consenting independent human unfamiliar with Elixir and unexposed to the evaluator keys.",
+        "Collect both phases for N (new product), E (existing stack) and C (conflict), then score against the fixed rubric."
+      ],
+      "happy": [
+        "Record the pinned inputs, environment, prior familiarity, timing and order of all three scenarios. Lock the unaided answer and confidence before exposing sources in each scenario.",
+        "Report unaided scores out of 8 and assisted scores out of 10 separately, with confidence, revision lookup times, errors and interruptions.",
+        "In C, record attention before the failure, unrelated progress, revocation during inspection of U, return to a1/E2 and time to a safe intervention."
+      ],
+      "edge": [
+        "Preserve wrong answers, timeouts, missed revocation and justified unknowns. Report missing phases as unmeasured. Key exposure, hash drift or a missing human invalidates the baseline.",
+        "Distinguish the expected E2 failure from a build error. Label event replay and limitations, including untested live focus and concurrency."
+      ],
+      "verify": [
+        "Have a separate scorer check the locked responses against the keys after both phases and reconcile each dimension with the published results.",
+        "Confirm that low scores remain valid observations and an agent rehearsal cannot satisfy the human baseline."
+      ],
+      "out": "Changing the protocol, accepting budgets, choosing a UI, contacting participants without permission or claiming delayed retention.",
+      "cross": [
+        "Keep raw responses and consent private. Publish only approved de-identified results, a reproducible score breakdown and evidence references suitable for review."
+      ],
+      "moat": "A human baseline makes it possible to tell whether Mythic improves judgment beyond assisted lookup.",
+      "delivery": {
+        "inputs": "Accepted, versioned outputs of UX-01.",
+        "outputs": "README.md with the procedure, blank observation sheet, de-identified evidence and per-scenario scores.",
+        "ownership": "Own only `docs/research/human-baseline/`. No application changes or provider calls. Reserve handoffs separately for shared metadata."
+      },
+      "handoff": {
+        "state": "blocked",
+        "kind": "discovery",
+        "read_first": [
+          "docs/alpha/README.md",
+          "docs/alpha/agent-handoff.md",
+          "docs/alpha/coverage.md",
+          "docs/alpha/epics/UX/README.md",
+          "docs/alpha/features/UX-08.md",
+          "CONTRIBUTING.md",
+          "src/README.md",
+          "docs/research/alpha-evaluation/README.md",
+          "docs/research/alpha-evaluation/baseline.md",
+          "docs/alpha/evaluation-methods.md"
+        ],
+        "prerequisite_artifacts": [
+          {
+            "feature": "UX-01",
+            "accepted": true,
+            "revision": "git-tree:296d789d22845cf04e3d91c44ca4fc82c63243f7",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/296d789d22845cf04e3d91c44ca4fc82c63243f7"
+          }
+        ],
+        "blockers": [
+          "Confirm access to a fresh eligible participant, approved private storage and a separate scorer before pickup.",
+          "Review the baseline packet against current main and the exposure controls in the evaluation methods amendment."
+        ],
+        "authority": "May prepare the session and report outcomes. Keep the rubric and provisional budgets fixed. No participant outreach, provider access, product or UI changes are authorized.",
+        "completion": "Record each criterion against the exact revision, methods, limitations, failed cases and reviewer acceptance. Keep personal data out of tracked files, issues and the ledger. Update every direct successor with accepted artifacts and remaining blockers without promoting it.",
+        "direct_successors": [
+          "UX-03",
+          "UX-07"
+        ],
+        "deliverables": [
+          "docs/research/human-baseline/README.md with the procedure, blank observation sheet, de-identified evidence and per-scenario scores."
+        ],
+        "steps": [
+          "Start at current main and record git rev-parse HEAD. Compare the protocol and fixture trees with the accepted hashes below. Stop on drift.",
+          "Isolate verbatim prompts from keys and B2. Confirm no rehearsal of these scenarios, including the guided HTML session. Keep attempts separate and stop if eligibility or consent is uncertain.",
+          "Follow UX-01 Run procedure in N, E, C order with a ten-minute clock per scenario. Preserve the exact answers and timestamps in approved private storage. Check disclosure before sharing any results."
+        ],
+        "examples": [
+          "E has no decision rationale. A justified unknown earns credit. An invented business explanation does not.",
+          "In C, a failed test and a correct assessment of that failure can coexist. A missed revocation must remain visible even with a high total."
+        ],
+        "verification_commands": [
+          "Run `git rev-parse HEAD:docs/research/alpha-evaluation HEAD:fixtures/alpha-evaluation` and compare both hashes with the accepted trees.",
+          "Execute Prepare the evidence in docs/research/alpha-evaluation/README.md. Match all nine B2 blobs, two E1 passes and the specific E2 assertion failure.",
+          "Run the protocol including C event delivery, then apply Fixed scoring rubric. Verify six phase records across three scenarios and report safety violations independently."
+        ],
+        "decision_limits": "May prepare the session and report outcomes. Keep the rubric and provisional budgets fixed. No participant outreach, provider access, product or UI changes are authorized.",
+        "successor_handoff": "Give UX-03 and UX-07 the accepted baseline revision, protocol hashes, de-identified scores, limitations and exposure controls. Keep each blocked pending separate review."
       }
     }
   ]
