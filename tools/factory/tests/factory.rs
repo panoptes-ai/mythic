@@ -93,13 +93,13 @@ fn three_foundations_coexist() {
     s.validate().unwrap();
 }
 #[test]
-fn guided_review_can_start_while_the_terminal_baseline_is_blocked() -> Result<()> {
+fn concept_comparison_can_start_while_the_terminal_baseline_is_blocked() -> Result<()> {
     let (policy, features) = fixtures();
     let rows = project_rows(&policy);
     let updates = mythic_factory::project::plan(&policy, &features, &State::default(), &rows)?;
     for (id, issue, status) in [
         ("UX-05", 112, "Ready"),
-        ("UX-02", 19, "Backlog"),
+        ("UX-02", 19, "Ready"),
         ("UX-06", 113, "Backlog"),
         ("UX-07", 114, "Backlog"),
         ("UX-08", 118, "Backlog"),
@@ -1090,8 +1090,10 @@ case "$1:$2" in
         [ ! -f "$file.fail" ] || exit 1
         case "$*" in
           *"project=proj -f field=status -f item=item-18 -f option=busy") item=18; cp "$file.claiming" "$file" ;;
+          *"project=proj -f field=status -f item=item-19 -f option=backlog") item=19; cp "$file.blocking-concepts" "$file" ;;
           *"project=proj -f field=status -f item=item-112 -f option=backlog") item=112; cp "$file.busy" "$file" ;;
           *"project=proj -f field=status -f item=item-18 -f option=ready") item=18; cp "$file.releasing" "$file" ;;
+          *"project=proj -f field=status -f item=item-19 -f option=ready") item=19; cp "$file.restoring-concepts" "$file" ;;
           *"project=proj -f field=status -f item=item-112 -f option=ready") item=112; cp "$file.ready" "$file" ;;
           *) exit 1 ;;
         esac
@@ -1196,23 +1198,27 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
         [
             "CDX-01", "CLD-01", "DSK-01", "FMT-01", "FMT-02", "FMT-03", "FMT-04", "GIT-01",
             "MAP-04", "RUN-01", "RUN-06", "SEC-01", "SEC-02", "SEC-03", "SEC-04", "SEC-06",
-            "UX-01", "UX-05"
+            "UX-01", "UX-02", "UX-05"
         ]
     );
     // Give the fake Project the expected starting state for all mapped issues.
     let (_, features) = fixtures();
-    // Each Project write changes one item. The protocol writer blocks its guided review reader.
-    for (suffix, protocol, guided_review) in [
-        ("ready", "Ready", "Ready"),
-        ("claiming", "In progress", "Ready"),
-        ("busy", "In progress", "Backlog"),
-        ("releasing", "Ready", "Backlog"),
+    // Each Project write changes one item. The protocol writer blocks both readers.
+    for (suffix, protocol, concepts, guided_review) in [
+        ("ready", "Ready", "Ready", "Ready"),
+        ("claiming", "In progress", "Ready", "Ready"),
+        ("blocking-concepts", "In progress", "Backlog", "Ready"),
+        ("busy", "In progress", "Backlog", "Backlog"),
+        ("releasing", "Ready", "Backlog", "Backlog"),
+        ("restoring-concepts", "Ready", "Ready", "Backlog"),
     ] {
         let nodes: Vec<_> = project_rows(&policy).into_iter().map(|(number, row)| {
             let title = row["title"].as_str().unwrap();
             let id = title.split_once(':').unwrap().0;
             let name = if number == 18 {
                 protocol
+            } else if number == 19 {
+                concepts
             } else if number == 112 {
                 guided_review
             } else if features[id]["handoff"]["state"] == "ready" {
@@ -1281,6 +1287,7 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
         serde_json::from_slice::<Value>(&preview.stdout)?["changes"],
         json!([
             {"issue":18,"from":"In progress","to":"Ready"},
+            {"issue":19,"from":"Backlog","to":"Ready"},
             {"issue":112,"from":"Backlog","to":"Ready"}
         ])
     );
@@ -1484,7 +1491,8 @@ fn project_repairs_drift_without_granting_unreviewed_work() -> Result<()> {
     assert_eq!(status(24), None);
     assert_eq!(status(25), Some("Backlog"));
     assert_eq!(status(30), Some("Backlog"));
-    assert_eq!(status(19), Some("Backlog"));
+    assert_eq!(status(19), Some("Ready"));
+    assert_eq!(status(113), Some("Backlog"));
     assert_eq!(status(999), None);
     for update in changes {
         rows.get_mut(&update.issue).unwrap()["status"] = json!(update.to);
