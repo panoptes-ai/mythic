@@ -339,14 +339,15 @@
           "docs/alpha/features/UX-03.md",
           "CONTRIBUTING.md",
           "src/README.md",
-          "docs/alpha/evaluation-methods.md"
+          "docs/alpha/evaluation-methods.md",
+          "docs/research/interaction-concepts/README.md"
         ],
         "prerequisite_artifacts": [
           {
             "feature": "UX-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:b8d6876335ac08626240c6e9016ea55bbcbd5a48",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/b8d6876335ac08626240c6e9016ea55bbcbd5a48"
           },
           {
             "feature": "UX-06",
@@ -5171,18 +5172,18 @@
           "docs/alpha/features/UX-06.md",
           "CONTRIBUTING.md",
           "src/README.md",
-          "docs/research/alpha-evaluation/README.md"
+          "docs/research/alpha-evaluation/README.md",
+          "docs/research/interaction-concepts/README.md"
         ],
         "prerequisite_artifacts": [
           {
             "feature": "UX-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:b8d6876335ac08626240c6e9016ea55bbcbd5a48",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/b8d6876335ac08626240c6e9016ea55bbcbd5a48"
           }
         ],
         "blockers": [
-          "UX-02 must supply an accepted comparison, concept revisions and limitations.",
           "Review the pinned example, operator procedure, evidence labels, artifact boundary and decision limits before pickup."
         ],
         "authority": "Discovery only. Keep evidence and simulation distinct. No product or UX decisions are delegated.",
