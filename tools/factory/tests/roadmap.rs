@@ -137,7 +137,9 @@ fn delivery_successors_and_blockers_are_required() -> Result<()> {
     denied(temp.path(), "direct successor mismatch");
     let temp = fixture()?;
     edit(temp.path(), "roadmap.json", |v| {
-        v["features"][1]["handoff"]["blockers"] = json!([])
+        let handoff = &mut v["features"][1]["handoff"];
+        handoff["state"] = json!("blocked");
+        handoff["blockers"] = json!([]);
     })?;
     denied(temp.path(), "blocked handoff needs blockers");
     Ok(())
