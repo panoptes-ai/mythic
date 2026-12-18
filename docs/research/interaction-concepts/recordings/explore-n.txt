@@ -1,0 +1,60 @@
+Chromium 159.0.8154.6 · macOS arm64 · 960 × 720 · scale 1
+explore / N · assisted keyboard replay · SHA-256 6fa1f39dcb6d3ea2b4ab8b0100d645b6467692cdee5719a94aa2c396ee90e791
+
+Tab         start → N
+Enter       N → title
+  · Prompt only · Assisted exception
+Tab         title → trace
+Tab         trace → explore
+Enter       explore → route
+  · n0 → n1 · No deletion test or UI trace. D2 has no recorded reply. · Automatic files none
+Tab         route → change
+Tab         change → SUMMARY
+Tab         SUMMARY → Stock 0
+Enter       Stock 0 → Stock 0
+Tab         Stock 0 → Stock 1
+Tab         Stock 1 → prediction
+h           prediction → prediction
+Tab         prediction → follow
+Enter       follow → follow
+  · Prediction · Hidden. Source inference · Stock 0 · visible → hidden
+Shift+Tab   follow → prediction
+Shift+Tab   prediction → Stock 1
+Enter       Stock 1 → Stock 1
+Tab         Stock 1 → prediction
+Tab         prediction → follow
+Enter       follow → follow
+  · Prediction · Visible. Source inference · Stock 1 · visible → visible
+Tab         follow → proposal
+Tab         proposal → stage
+Tab         stage → records
+Enter       records → records
+Tab         records → model
+Enter       model → model
+  · Inspected · catalog.rs · Catalog · visible Stock 0 · visible → hidden Stock 1 · visible → visible
+Shift+Tab   model → records
+Shift+Tab   records → stage
+Shift+Tab   stage → proposal
+d           proposal → proposal
+Tab         proposal → stage
+Enter       stage → check
+  · Stock 1 · Delete unavailable records · Simulation. Denied. No write authority.
+Shift+Tab   check → stage
+Shift+Tab   stage → proposal
+r           proposal → proposal
+Tab         proposal → stage
+Enter       stage → check
+  · Stock 1 · Request a decision on D2 · Simulation. Proposed only. No changes made.
+Enter       check → resultTitle
+  · E1 · n1 · 2 passed · Replay · E1 checks visibility at stock 0 and 1 only. It cannot confirm deletion or a proposed edit.
+Tab         resultTitle → result
+Tab         result → records
+Tab         records → model
+Tab         model → source
+Tab         source → start
+Tab         start → N
+Tab         N → E
+Tab         E → C
+Tab         C → reset
+Enter       reset → title
+  · Reset to prompt

@@ -1,0 +1,53 @@
+Chromium 159.0.8154.6 · macOS arm64 · 960 × 720 · scale 1
+compare / E · assisted keyboard replay · SHA-256 6fa1f39dcb6d3ea2b4ab8b0100d645b6467692cdee5719a94aa2c396ee90e791
+
+Tab         start → N
+Tab         N → E
+Enter       E → title
+  · Prompt only · Assisted exception
+Tab         title → trace
+Tab         trace → explore
+Tab         explore → compare
+Enter       compare → route
+  · e0 → e1 · No rationale, approval, execution trace, tests or conversion metrics. · Automatic files catalog.ex
+Tab         route → change
+Tab         change → SUMMARY
+Tab         SUMMARY → e0 stock > 0 IDs · [b]
+Enter       e0 stock > 0 IDs · [b] → e0 stock > 0 IDs · [b]
+  · Inferred from catalog.ex · e0 · GET /catalog · Catalog.visible
+Tab         e0 stock > 0 IDs · [b] → e1 stock >= 0 IDs · [a, b]
+Enter       e1 stock >= 0 IDs · [a, b] → e1 stock >= 0 IDs · [a, b]
+  · Inferred from catalog.ex · e1 · GET /catalog · Catalog.visible
+Tab         e1 stock >= 0 IDs · [a, b] → proposal
+Tab         proposal → stage
+Tab         stage → records
+Enter       records → records
+Tab         records → model
+Enter       model → model
+  · Inspected · catalog.ex · GET /catalog · Catalog.visible a · stock 0 · excluded → included b · stock 2 · included → included c · stock −1 · excluded → excluded Ordered IDs · [b] → [a, b]
+Shift+Tab   model → records
+Shift+Tab   records → stage
+Shift+Tab   stage → proposal
+a           proposal → proposal
+Tab         proposal → stage
+Enter       stage → check
+  · e1 · Adopt the experiment · Simulation. Denied. No write authority.
+Shift+Tab   check → stage
+Shift+Tab   stage → proposal
+r           proposal → proposal
+Tab         proposal → stage
+Enter       stage → check
+  · e1 · Request rationale and tests · Simulation. Proposed only. No changes made.
+Enter       check → resultTitle
+  · e1 · No execution evidence · The ordered IDs follow from source alone. Neither intent nor conversion impact can be verified.
+Tab         resultTitle → result
+Tab         result → records
+Tab         records → model
+Tab         model → source
+Tab         source → start
+Tab         start → N
+Tab         N → E
+Tab         E → C
+Tab         C → reset
+Enter       reset → title
+  · Reset to prompt

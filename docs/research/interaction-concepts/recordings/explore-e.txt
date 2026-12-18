@@ -1,0 +1,71 @@
+Chromium 159.0.8154.6 · macOS arm64 · 960 × 720 · scale 1
+explore / E · assisted keyboard replay · SHA-256 6fa1f39dcb6d3ea2b4ab8b0100d645b6467692cdee5719a94aa2c396ee90e791
+
+Tab         start → N
+Tab         N → E
+Enter       E → title
+  · Prompt only · Assisted exception
+Tab         title → trace
+Tab         trace → explore
+Enter       explore → route
+  · e0 → e1 · No rationale, approval, execution trace, tests or conversion metrics. · Automatic files none
+Tab         route → change
+Tab         change → SUMMARY
+Tab         SUMMARY → a · stock 0
+Enter       a · stock 0 → a · stock 0
+Tab         a · stock 0 → b · stock 2
+Tab         b · stock 2 → c · stock −1
+Tab         c · stock −1 → prediction
+e           prediction → prediction
+Tab         prediction → follow
+Enter       follow → follow
+  · Prediction · Excluded. Source inference · a · stock 0 · excluded → included
+Shift+Tab   follow → prediction
+Shift+Tab   prediction → c · stock −1
+Shift+Tab   c · stock −1 → b · stock 2
+Enter       b · stock 2 → b · stock 2
+Tab         b · stock 2 → c · stock −1
+Tab         c · stock −1 → prediction
+Tab         prediction → follow
+Enter       follow → follow
+  · Prediction · Included. Source inference · b · stock 2 · included → included
+Shift+Tab   follow → prediction
+Shift+Tab   prediction → c · stock −1
+Enter       c · stock −1 → c · stock −1
+Tab         c · stock −1 → prediction
+Tab         prediction → follow
+Enter       follow → follow
+  · Prediction · Included. Source inference · c · stock −1 · excluded → excluded
+Tab         follow → proposal
+Tab         proposal → stage
+Tab         stage → records
+Enter       records → records
+Tab         records → model
+Enter       model → model
+  · Inspected · catalog.ex · GET /catalog · Catalog.visible a · stock 0 · excluded → included b · stock 2 · included → included c · stock −1 · excluded → excluded Ordered IDs · [b] → [a, b]
+Shift+Tab   model → records
+Shift+Tab   records → stage
+Shift+Tab   stage → proposal
+a           proposal → proposal
+Tab         proposal → stage
+Enter       stage → check
+  · c · stock −1 · Adopt the experiment · Simulation. Denied. No write authority.
+Shift+Tab   check → stage
+Shift+Tab   stage → proposal
+r           proposal → proposal
+Tab         proposal → stage
+Enter       stage → check
+  · c · stock −1 · Request rationale and tests · Simulation. Proposed only. No changes made.
+Enter       check → resultTitle
+  · e1 · No execution evidence · The ordered IDs follow from source alone. Neither intent nor conversion impact can be verified.
+Tab         resultTitle → result
+Tab         result → records
+Tab         records → model
+Tab         model → source
+Tab         source → start
+Tab         start → N
+Tab         N → E
+Tab         E → C
+Tab         C → reset
+Enter       reset → title
+  · Reset to prompt
