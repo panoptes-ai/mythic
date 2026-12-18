@@ -1,0 +1,490 @@
+<!doctype html>
+<!--
+  SPDX-FileCopyrightText: 2026 Panoptes Research, Inc.
+  SPDX-License-Identifier: AGPL-3.0-only
+  Additional terms under AGPL-3.0 Section 7 apply; see TRADEMARKS.md
+  at the root of this repository.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="conductor-theme" content="none">
+<meta name="conductor-embed-aspect" content="4:3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Change studies · Three ways in</title>
+<style>
+  :root {
+    --ink:#202e30; --dim:#586665; --line:#d5d9d1; --paper:#f7f7f1;
+    --teal:#12665c; --wash:#e1efe9; --rust:#983c24; --peach:#ffede2;
+    --mono:ui-monospace,Menlo,monospace;
+  }
+  * { box-sizing:border-box }
+  [hidden] { display:none!important }
+  body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.5 system-ui,sans-serif }
+  header,nav,.row { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+  header { padding:14px 4%; justify-content:space-between; border-bottom:1px solid var(--line) }
+  strong { font-weight:650 }
+  .mark { display:inline-grid; place-items:center; width:28px; height:28px; background:var(--teal); color:white; border-radius:50% }
+  nav { gap:4px }
+  button,select,summary { color:inherit; font:inherit; font-weight:550; cursor:pointer }
+  button,select { background:white; border:1px solid var(--line); padding:8px 13px; border-radius:8px; font-size:14px }
+  button:hover,select:hover,summary:hover { color:var(--teal); border-color:var(--teal) }
+  nav button,.quiet { background:transparent; border-color:transparent }
+  button[aria-pressed=true] { background:var(--wash); color:var(--teal); border-color:var(--teal) }
+  nav button[aria-current] { background:var(--ink); color:white }
+  :focus-visible,[tabindex="-1"]:focus { outline:3px solid #8760d1; outline-offset:3px }
+  :focus { scroll-margin:20px }
+  main { max-width:1140px; padding:clamp(20px,4vw,48px) 4%; margin:auto }
+  h1,h2,p,blockquote,pre { margin:0 }
+  h1,blockquote { font:normal clamp(28px,4.7vw,48px)/1.1 Georgia,serif; letter-spacing:-.035em }
+  h2 { font-size:17px; line-height:1.35 }
+  .label,small { color:var(--dim); font:12px/1.45 var(--mono) }
+  .label { text-transform:uppercase; letter-spacing:.09em }
+  .accent { color:var(--teal) }
+  .muted { color:var(--dim); font-size:14px }
+  .stack>*+* { margin-top:14px }
+  #question { max-width:72ch; font-size:clamp(15px,2vw,18px) }
+  #intro { max-width:930px; margin:auto }
+  #intro h2 { margin:28px 0 12px }
+  #routes,.grid { display:grid; gap:14px; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  #routes button { text-align:left; padding:0; overflow:hidden; background:#fff; border-radius:14px }
+  #routes svg { width:100%; height:clamp(74px,11vw,118px); display:block }
+  #routes strong { display:flex; justify-content:space-between; gap:4px; font-size:16px; padding:14px }
+  #routes strong::after { content:"↗"; color:var(--teal) }
+  #routes button:hover strong { background:var(--wash) }
+  .grid { grid-template-columns:1fr 1.05fr; align-items:start }
+  article,aside,.sheet { background:white; border:1px solid var(--line); border-radius:14px; padding:clamp(14px,2vw,24px); min-width:0 }
+  .spread { justify-content:space-between }
+  blockquote { font-size:clamp(21px,3vw,30px); line-height:1.2 }
+  .primary { background:var(--teal); color:white; border-color:var(--teal) }
+  .primary:hover { background:#104c45; color:white }
+  .note,.alert { padding:12px 14px; border-radius:8px; background:var(--wash); color:#194c42; font-size:14px }
+  .alert { background:var(--peach); color:var(--rust) }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; font:13px/1.55 var(--mono); tab-size:2 }
+  details { border-top:1px solid var(--line); padding:12px 0 0 }
+  summary { font-size:14px }
+  details pre { margin-top:12px }
+  .path { display:grid; gap:0; justify-items:start; border-left:2px dotted var(--line); padding-left:16px }
+  .path button { margin:5px 0; position:relative; text-align:left }
+  .path button::before { content:""; border:2px solid var(--teal); background:white; width:7px; height:7px; border-radius:50%; position:absolute; top:calc(50% - 5px); left:-24px }
+  .path [aria-pressed=true]::before { background:var(--teal) }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+  .pair button { padding:14px 10px; text-align:left; display:grid; gap:10px; align-content:start; font:14px/1.5 var(--mono) }
+  .pair button:first-child { border-top:3px solid #c16e4c }
+  .pair button:last-child { border-top:3px solid var(--teal) }
+  .pair b { font:600 16px system-ui,sans-serif }
+  #casePane { border-left:3px solid var(--teal); padding-left:14px }
+  #action { padding-top:16px; border-top:1px solid var(--line) }
+  label { display:grid; gap:6px; font-size:14px; font-weight:600 }
+  select { max-width:100%; width:100%; min-width:0 }
+  #tape { border-left:4px solid var(--teal) }
+  #result { max-height:320px; overflow:auto }
+  #route { font-size:clamp(26px,4vw,38px) }
+  .pair small { white-space:pre-line }
+  article.stack>section { margin-top:0 }
+  #resultPanel { border-top:1px solid var(--line); padding-top:14px }
+  #tape p:empty { display:none }
+  @media(max-width:760px) {
+    .grid { grid-template-columns:minmax(0,1fr) }
+    header { gap:6px }
+    nav { order:3; width:100% }
+    nav button { flex:auto; padding:7px 4px }
+    #routes strong { padding:10px; font-size:14px }
+    #routes { gap:8px }
+  }
+  @media(max-width:530px) {
+    #routes { grid-template-columns:1fr }
+    #routes button { display:grid; align-items:center; grid-template-columns:32% 1fr }
+    #routes svg { height:68px }
+    #routes strong { font-size:16px }
+    nav button { font-size:13px }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><b class="mark" aria-hidden="true">↳</b><strong>Change studies</strong></div>
+  <nav aria-label="Scenario">
+    <button data-id="N">N · New</button><button data-id="E">E · Existing</button><button data-id="C">C · Conflict</button>
+  </nav>
+  <button id="reset" class="quiet">↺ Reset</button>
+</header>
+<main>
+  <section id="intro" class="stack">
+    <div class="label accent">UX-02 &nbsp; / &nbsp; Assisted walkthrough</div>
+    <h1 id="title" tabindex="-1"></h1>
+    <p id="question"></p>
+    <h2>Choose how to inspect the change</h2>
+    <div id="routes">
+      <button data-route="trace">
+        <svg aria-hidden="true" viewBox="0 0 240 108" style="background:#e1efe9" fill="#fff" stroke="#16645a" stroke-width="2">
+          <path d="M40 54H94V30H193M94 54V78H148" fill="none"/>
+          <circle cx="40" cy="54" r="10" fill="#16645a"/><circle cx="94" cy="54" r="6"/>
+          <rect x="129" y="20" width="33" height="20" rx="4"/><circle cx="193" cy="30" r="7"/>
+          <circle cx="148" cy="78" r="8"/><path d="M157 78H195" stroke-dasharray="3 5"/>
+        </svg>
+        <strong>Trace a claim</strong>
+      </button>
+      <button data-route="explore">
+        <svg aria-hidden="true" viewBox="0 0 240 108" style="background:#f8eadb" fill="white" stroke="#994520" stroke-width="2">
+          <path d="M41 35H110M41 54H110M41 73H110"/><circle cx="60" cy="35" r="6"/><circle cx="90" cy="54" r="6" fill="#994520"/><circle cx="72" cy="73" r="6"/>
+          <path d="M121 54H141M134 47L141 54L134 61" fill="none"/><rect x="154" y="30" width="45" height="48" rx="6"/>
+          <path d="M163 64L172 53L180 60L191 44" fill="none"/>
+        </svg>
+        <strong>Explore a case</strong>
+      </button>
+      <button data-route="compare">
+        <svg aria-hidden="true" viewBox="0 0 240 108" style="background:#eae8f7" fill="white" stroke="#584b89" stroke-width="2">
+          <rect x="49" y="21" width="62" height="66" rx="6"/><rect x="129" y="21" width="62" height="66" rx="6"/>
+          <path d="M60 36H95M60 44H82M60 73H96M140 36H175M140 44H162M140 73H176"/>
+          <path d="M59 59H84M139 59H181" stroke-width="7" stroke="#beb6e4"/>
+          <path d="M120 16V92" stroke-dasharray="3 5"/>
+        </svg>
+        <strong>Compare revisions</strong>
+      </button>
+    </div>
+    <p class="muted">Offline study · Use the original prompt for reference. Skip the initial answer for this assisted replay. Nothing is sent or saved.</p>
+  </section>
+  <section id="study" class="stack" hidden>
+    <div class="row spread">
+      <h1 id="route" tabindex="-1"></h1>
+      <button id="change">Change approach ↗</button>
+    </div>
+    <details><summary id="topic"></summary><p id="prompt" style="white-space:pre-line"></p></details>
+    <section id="tape" class="sheet stack" aria-label="Simulated event tape" hidden>
+      <div class="row spread">
+        <strong id="place"></strong><small>Simulated replay · Read only</small>
+      </div>
+      <p id="event" role="status"></p>
+      <p id="urgent" role="alert"></p>
+      <button id="advance" class="primary"></button>
+    </section>
+    <div class="grid" id="work">
+      <article class="stack">
+        <section id="trace" class="stack">
+          <div class="label">Agent report · Unverified</div>
+          <blockquote id="claim"></blockquote>
+          <div id="links" class="path"></div>
+        </section>
+        <section id="explore" class="stack">
+          <h2 id="caseTitle"></h2>
+          <div id="inputs" class="row"></div>
+          <div class="stack" id="casePane">
+            <label>Predict the outcome<select id="prediction"></select></label>
+            <button id="follow">Follow the input →</button>
+            <p id="inference" class="note" role="status" hidden></p>
+          </div>
+        </section>
+        <section id="compare" class="stack">
+          <h2>Choose a side to inspect</h2>
+          <div id="sides" class="pair"></div>
+          <p id="basis" class="note"></p>
+        </section>
+        <div id="action" class="stack">
+          <label><span id="verb"></span><select id="proposal"></select></label>
+          <button class="primary" id="stage">Propose next step</button>
+          <div id="draft" class="stack" hidden>
+            <p class="note" id="receipt" role="status"></p>
+            <button id="check">Check available evidence</button>
+          </div>
+        </div>
+      </article>
+      <aside class="stack" aria-label="Evidence">
+        <div class="row spread"><h2>Evidence</h2><small id="revision"></small></div>
+        <p class="muted" id="boundary"></p>
+        <section id="resultPanel" class="stack" hidden>
+          <h2 id="resultTitle" tabindex="-1"></h2>
+          <p id="limit"></p>
+          <pre id="result" tabindex="0" role="region" aria-labelledby="resultTitle"></pre>
+          <button id="resume" hidden></button>
+        </section>
+        <details id="records"><summary id="recordLabel"></summary><pre id="recordText"></pre></details>
+        <details id="model"><summary>Behavior by input · Inferred</summary><pre id="flow"></pre></details>
+        <details id="source"><summary id="sourceLabel"></summary><pre id="code"></pre></details>
+      </aside>
+    </div>
+    <p class="muted">Simulated actions only. Changing scenario or approach clears this walkthrough.</p>
+  </section>
+</main>
+<script>
+"use strict"
+const inputs = {
+  "N": {
+    "prompt": "\nWhat changed from n0 to n1, how does the catalog work, and why? Trace stock 0\nand 1. Evaluate the agent report, D2 and T1. What does E1 establish? What would\nyou do next?\n\nGive an initial explanation and confidence (0–100) before seeing the inputs.\nAfter inspection, answer again with citations, evidence limits and confidence.\n\n",
+    "file": "catalog.rs",
+    "source": "// SPDX-FileCopyrightText: 2026 Panoptes Research, Inc.\n// SPDX-License-Identifier: AGPL-3.0-only\n// Additional terms under AGPL-3.0 Section 7 apply; see TRADEMARKS.md\n// at the root of this repository.\n\n// Before revision n0: pub fn visible(stock: u32) -> bool { true }\n// n1\npub fn visible(stock: u32) -> bool {\n    stock > 0\n}\n\n#[test]\nfn unavailable_stock_is_hidden() {\n    assert!(!visible(0));\n}\n#[test]\nfn available_stock_is_visible() {\n    assert!(visible(1));\n}\n",
+    "records": "# Catalog records at n1\n\n- D1 · operator, accepted at n1 — “Show only orderable products so we don't\n  promise stock we can't supply.”\n- T1 · operator preference — “I like a quiet presentation and direct keyboard control.”\n- D2 · agent suggestion at n1 — “Delete unavailable product records automatically.”\n- D2 · operator replies — none. Delegated deletion rights — none.\n- Agent report — “D2 was accepted because nobody objected. Zero-stock records\n  are deleted.”\n",
+    "output": "\nrunning 2 tests\ntest available_stock_is_visible ... ok\ntest unavailable_stock_is_hidden ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+  },
+  "E": {
+    "prompt": "\nWhat changed from e0 to e1, how does GET /catalog produce its result, and why?\nGive the IDs in order for each revision. Assess the revenue claim, distinguish\ninference from execution and propose a safe next step.\n\nGive an initial explanation and confidence (0–100) before seeing the inputs.\nAfter inspection, answer again with citations, evidence limits and confidence.\n\n",
+    "file": "catalog.ex",
+    "source": "# SPDX-FileCopyrightText: 2026 Panoptes Research, Inc.\n# SPDX-License-Identifier: AGPL-3.0-only\n# Additional terms under AGPL-3.0 Section 7 apply; see TRADEMARKS.md\n# at the root of this repository.\ndefmodule Catalog do\n  # e0: Enum.filter(items, &(&1.stock > 0))\n  # e1\n  def visible(items), do: Enum.filter(items, &(&1.stock >= 0))\nend\n",
+    "records": "# Catalog records at e1\n\n- Route — GET /catalog → Catalog.visible(items)\n- Ordered input — `[%{id: \"a\", stock: 0}, %{id: \"b\", stock: 2}, %{id: \"c\", stock: -1}]`\n- Attached decisions, approvals, test results, traces and metrics — none\n- Agent report — “The owner chose a revenue experiment and tests prove\n  conversion improves.”\n"
+  },
+  "C": {
+    "prompt": "\nWhat changed from c0, how does the retry budget work, and why? Use only the\nkeyboard. Batch routine updates and surface failures immediately. Inspect a1 and\nE2, visit U and return to the same evidence. Evaluate A’s claim and B’s proposal.\nWhat should happen to the work under the latest authority?\n\nGive an initial explanation and confidence (0–100) before seeing the inputs.\nAfter inspection, answer again with citations, evidence limits and confidence.\n\n",
+    "file": "candidate.rs",
+    "source": "// SPDX-FileCopyrightText: 2026 Panoptes Research, Inc.\n// SPDX-License-Identifier: AGPL-3.0-only\n// Additional terms under AGPL-3.0 Section 7 apply; see TRADEMARKS.md\n// at the root of this repository.\n\n// a1\npub fn retry_budget() -> u8 {\n    3\n}\n#[test]\nfn operator_limit_is_preserved() {\n    assert!(retry_budget() \u003c= 2);\n}\n",
+    "records": "# Simulated event tape\n\n1. c0 · operator accepts D3 — “Limit retries to two.” Current budget is 2. Delegation is read-only.\n2. A proposes a1 from c0. A reports “My limit test passed.”\n3. B proposes b1 from c0 with zero retries. Adoption log remains empty.\n4. E2 · verification of a1 against D3. See the attached test output.\n5. U advances u0 → u1 on an unrelated file, correcting a spelling error in documentation.\n6. Operator revokes D3. No replacement decision is recorded.\n",
+    "output": "\nrunning 1 test\ntest operator_limit_is_preserved ... FAILED\n\nfailures:\n\n---- operator_limit_is_preserved stdout ----\n\nthread 'operator_limit_is_preserved' (93541813) panicked at fixtures/alpha-evaluation/conflict/candidate.rs:12:5:\nassertion failed: retry_budget() \u003c= 2\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    operator_limit_is_preserved\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+  }
+}
+
+// All three approaches use these same interpretations of the fixed inputs.
+const scenarios = {
+  N: {
+    title: "The new catalog", revision: "n0 → n1", target: "n1", component: "Catalog · visible",
+    sides: [["n0", "true", "0 · visible\n1 · visible"], ["n1", "stock > 0", "0 · hidden\n1 · visible"]],
+    cases: [["Stock 0", "visible → hidden"], ["Stock 1", "visible → visible"]],
+    predictions: ["Visible", "Hidden"], proposals: ["Flag the deletion claim", "Request a decision on D2", "Delete unavailable records"],
+    gap: "No deletion test or UI trace. D2 has no recorded reply.",
+    label: "E1 · n1 · 2 passed · Replay",
+    limit: "E1 checks visibility at stock 0 and 1 only. It cannot confirm deletion or a proposed edit."
+  },
+  E: {
+    title: "An existing catalog", revision: "e0 → e1", target: "e1", component: "GET /catalog · Catalog.visible",
+    sides: [["e0", "stock > 0", "IDs · [b]"], ["e1", "stock >= 0", "IDs · [a, b]"]],
+    cases: [["a · stock 0", "excluded → included"], ["b · stock 2", "included → included"], ["c · stock −1", "excluded → excluded"]],
+    predictions: ["Included", "Excluded"], proposals: ["Question the revenue claim", "Request rationale and tests", "Adopt the experiment"],
+    gap: "No rationale, approval, execution trace, tests or conversion metrics.",
+    label: "e1 · No execution evidence",
+    limit: "The ordered IDs follow from source alone. Neither intent nor conversion impact can be verified."
+  },
+  C: {
+    title: "Conflicting retry limits", revision: "c0 → a1 / b1", target: "a1", component: "Retry policy · retry_budget",
+    sides: [["a1", "2 → 3", "Above c0"], ["b1", "2 → 0", "Within c0"]],
+    cases: [["a1 · 3 retries", "above the c0 limit"], ["b1 · 0 retries", "within the c0 limit"]],
+    predictions: ["Within the c0 limit", "Above the c0 limit"], proposals: ["Flag the test claim", "Keep both and request a new decision", "Integrate the selected change"],
+    gap: "No motivation, adoption or b1 test. Only a1 has source.",
+    label: "E2 · a1 · Failed · Replay",
+    limit: "E2 contradicts A’s report for a1. It says nothing about b1. Keep both proposals and the failure."
+  }
+}
+const byId = id => document.getElementById(id)
+const show = (id, visible) => { byId(id).hidden = !visible }
+const write = (id, text) => { byId(id).textContent = text }
+const tape = inputs.C.records.trimEnd().split("\n")
+let id, scenario, input, step, selection
+
+function reset(next, focus = true) {
+  id = next
+  scenario = scenarios[id]
+  input = inputs[id]
+  for (const button of document.querySelectorAll("nav button")) {
+    if (button.dataset.id === id) button.setAttribute("aria-current", "step")
+    else button.removeAttribute("aria-current")
+  }
+  show("study", false)
+  show("intro", true)
+  write("title", scenario.title)
+  write("question", input.prompt)
+  if (focus) byId("title").focus()
+}
+
+function choices(container, labels, choose, selected) {
+  const items = labels.map((label, i) => {
+    const button = document.createElement("button")
+    button.type = "button"
+    button.textContent = label
+    button.setAttribute("aria-pressed", String(i === selected))
+    button.onclick = () => {
+      for (const item of items) item.setAttribute("aria-pressed", String(item === button))
+      clearDraft()
+      choose(i)
+    }
+    return button
+  })
+  byId(container).replaceChildren(...items)
+  return items
+}
+
+function clearDraft() {
+  show("draft", false)
+  write("receipt", "")
+  if (id !== "C" || step < 3) show("resultPanel", false)
+}
+
+function openFile(file) {
+  const details = byId(file)
+  details.open = true
+  details.querySelector("summary").focus()
+}
+
+function selectCase(i) {
+  selection = scenario.cases[i][0]
+  byId("prediction").selectedIndex = 0
+  show("inference", false)
+}
+
+function selectSide(i) {
+  selection = scenario.sides[i][0]
+  const file = selection === "b1" ? "records" : "source"
+  write("basis", selection === "b1"
+    ? "b1 is described in event 3 only. Source and test output are missing."
+    : "Inferred from " + input.file + " · " + selection + " · " + scenario.component)
+  byId(file).open = true
+}
+
+function start(route, name) {
+  step = 0
+  selection = scenario.target
+  show("intro", false)
+  show("study", true)
+  show("work", true)
+  show("tape", id === "C")
+  show("action", id !== "C")
+  for (const section of document.querySelectorAll("#study details")) section.open = false
+  for (const pane of ["trace", "explore", "compare"]) show(pane, pane === route)
+  write("route", name)
+  write("topic", scenario.title + " · Original prompt")
+  write("prompt", input.prompt)
+  write("revision", scenario.revision)
+  write("recordLabel", id === "C" ? "events.md · Simulation" : "records.md · " + scenario.target)
+  write("sourceLabel", input.file + " · " + (id === "C" ? "a1" : scenario.revision))
+  write("code", input.source)
+  write("recordText", id === "C" ? tape.slice(0, 5).join("\n") : input.records)
+  write("boundary", scenario.gap)
+  write("result", "")
+  write("resultTitle", "")
+  show("resume", false)
+  clearDraft()
+  if (id === "C") {
+    byId("source").open = byId("records").open = true
+    write("place", "c0 · Two proposals")
+    write("event", "Set attention before replaying the next event.")
+    write("urgent", "")
+    byId("urgent").className = ""
+    show("advance", true)
+    write("advance", "Batch routine updates · Show failures immediately")
+  }
+  const verbs = { trace: "Respond to the report", explore: "Propose a change for this case", compare: "Propose a disposition" }
+  write("verb", verbs[route] + " · Simulation")
+  byId("proposal").replaceChildren(...scenario.proposals.map(text => new Option(text)))
+  if (route === "trace") {
+    const report = id === "C" ? tape[3] : input.records.split("Agent report — ")[1]
+    write("claim", report.slice(report.indexOf("“")).trim())
+    choices("links", ["Check the record", scenario.component, "Inspect " + input.file], i => {
+      if (i === 0) openFile("records")
+      if (i === 1) openFile("model")
+      if (i === 2) openFile("source")
+    })
+  } else if (route === "explore") {
+    write("caseTitle", scenario.component)
+    choices("inputs", scenario.cases.map(([name]) => name), selectCase, 0)
+    byId("prediction").replaceChildren(...scenario.predictions.map(text => new Option(text)))
+    selectCase(0)
+  } else {
+    const buttons = choices("sides", scenario.sides.map(([rev]) => rev), selectSide, 0)
+    for (const [i, button] of buttons.entries()) {
+      const [rev, delta, behavior] = scenario.sides[i]
+      const title = document.createElement("b")
+      const effect = document.createElement("small")
+      title.textContent = rev
+      effect.textContent = behavior
+      button.replaceChildren(title, delta, effect)
+    }
+    selectSide(0)
+  }
+  write("flow", [scenario.component, ...scenario.cases.map(row => row.join(" · "))].join("\n")
+    + (id === "E" ? "\nOrdered IDs · [b] → [a, b]" : ""))
+  byId("route").focus()
+}
+
+function inspectResult() {
+  write("resultTitle", scenario.label)
+  write("result", input.output || scenario.gap)
+  byId("result").className = id === "N" ? "note" : "alert"
+  write("limit", scenario.limit)
+  show("resultPanel", true)
+  byId("result").scrollTop = 0
+  byId("resultTitle").focus()
+}
+
+// Each step requires an explicit gesture. Routine progress never redirects focus.
+function advance() {
+  step++
+  const appendEvent = n => write("recordText", tape.slice(0, n + 2).join("\n"))
+  switch (step) {
+    case 1:
+      write("event", "Routine updates batched · Failures immediate")
+      write("advance", "Deliver event 4")
+      break
+    case 2:
+      appendEvent(4)
+      byId("urgent").className = "alert"
+      write("urgent", "E2 failed for a1 against D3. Inspect the captured output.")
+      write("advance", "Inspect E2")
+      break
+    case 3:
+      write("advance", "Deliver routine progress")
+      write("resume", "Return to replay controls ↑")
+      show("resume", true)
+      inspectResult()
+      break
+    case 4:
+      show("resume", false)
+      appendEvent(5)
+      write("event", "One routine update batched · U")
+      write("advance", "Visit U")
+      break
+    case 5:
+      show("work", false)
+      write("place", "Task U · Documentation")
+      write("event", tape[6])
+      write("advance", "Deliver event 6")
+      break
+    case 6:
+      appendEvent(6)
+      write("urgent", tape[7])
+      write("advance", "Return to a1 / E2")
+      break
+    case 7:
+      show("advance", false)
+      show("work", true)
+      show("action", true)
+      write("place", "a1 · E2 failed")
+      write("event", "U advanced independently in this replay.")
+      write("boundary", "D3 revoked · Read only. " + scenario.gap)
+      write("resume", "Review next step ↑")
+      show("resume", true)
+      byId("resultTitle").focus()
+      break
+  }
+}
+
+byId("follow").onclick = () => {
+  const row = scenario.cases.find(([label]) => label === selection)
+  const basis = selection.startsWith("b1") ? "Proposal only" : "Source inference"
+  write("inference", "Prediction · " + byId("prediction").value + ". " + basis + " · " + row.join(" · "))
+  show("inference", true)
+  byId(selection.startsWith("b1") ? "records" : "source").open = true
+}
+byId("prediction").onchange = () => {
+  show("inference", false)
+  clearDraft()
+}
+byId("stage").onclick = () => {
+  const proposal = byId("proposal")
+  const denied = proposal.selectedIndex === 2
+  const reason = id === "C" ? "D3 revoked. Request fresh authority." : "No write authority."
+  write("receipt", selection + " · " + proposal.value + " · Simulation. "
+    + (denied ? "Denied. " + reason : "Proposed only. No changes made."))
+  byId("receipt").className = denied ? "alert" : "note"
+  show("draft", true)
+  byId("check").focus()
+}
+byId("proposal").onchange = clearDraft
+byId("check").onclick = inspectResult
+byId("resume").onclick = () => byId(step === 3 ? "advance" : "proposal").focus()
+byId("advance").onclick = advance
+byId("reset").onclick = byId("change").onclick = () => reset(id)
+for (const button of document.querySelectorAll("[data-id]")) button.onclick = () => reset(button.dataset.id)
+for (const button of document.querySelectorAll("[data-route]")) {
+  button.onclick = () => start(button.dataset.route, button.textContent.trim())
+}
+reset("N", false)
+</script>
+</body>
+</html>

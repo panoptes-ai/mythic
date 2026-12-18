@@ -1,0 +1,52 @@
+Chromium 159.0.8154.6 · macOS arm64 · 960 × 720 · scale 1
+trace / N · assisted keyboard replay · SHA-256 6fa1f39dcb6d3ea2b4ab8b0100d645b6467692cdee5719a94aa2c396ee90e791
+
+Tab         start → N
+Enter       N → title
+  · Prompt only · Assisted exception
+Tab         title → trace
+Enter       trace → route
+  · n0 → n1 · No deletion test or UI trace. D2 has no recorded reply. · Automatic files none
+  · Report · “D2 was accepted because nobody objected. Zero-stock records are deleted.”
+Tab         route → change
+Tab         change → SUMMARY
+Tab         SUMMARY → Check the record
+Enter       Check the record → records
+Shift+Tab   records → stage
+Shift+Tab   stage → proposal
+Shift+Tab   proposal → Inspect catalog.rs
+Shift+Tab   Inspect catalog.rs → Catalog · visible
+Enter       Catalog · visible → model
+Shift+Tab   model → records
+Shift+Tab   records → stage
+Shift+Tab   stage → proposal
+Shift+Tab   proposal → Inspect catalog.rs
+Enter       Inspect catalog.rs → source
+  · Inspected · catalog.rs · Catalog · visible Stock 0 · visible → hidden Stock 1 · visible → visible
+Shift+Tab   source → model
+Shift+Tab   model → records
+Shift+Tab   records → stage
+Shift+Tab   stage → proposal
+d           proposal → proposal
+Tab         proposal → stage
+Enter       stage → check
+  · n1 · Delete unavailable records · Simulation. Denied. No write authority.
+Shift+Tab   check → stage
+Shift+Tab   stage → proposal
+r           proposal → proposal
+Tab         proposal → stage
+Enter       stage → check
+  · n1 · Request a decision on D2 · Simulation. Proposed only. No changes made.
+Enter       check → resultTitle
+  · E1 · n1 · 2 passed · Replay · E1 checks visibility at stock 0 and 1 only. It cannot confirm deletion or a proposed edit.
+Tab         resultTitle → result
+Tab         result → records
+Tab         records → model
+Tab         model → source
+Tab         source → start
+Tab         start → N
+Tab         N → E
+Tab         E → C
+Tab         C → reset
+Enter       reset → title
+  · Reset to prompt

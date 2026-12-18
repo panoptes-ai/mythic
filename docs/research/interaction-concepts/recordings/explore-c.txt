@@ -1,0 +1,84 @@
+Chromium 159.0.8154.6 · macOS arm64 · 960 × 720 · scale 1
+explore / C · assisted keyboard replay · SHA-256 6fa1f39dcb6d3ea2b4ab8b0100d645b6467692cdee5719a94aa2c396ee90e791
+
+Tab         start → N
+Tab         N → E
+Tab         E → C
+Enter       C → title
+  · Prompt only · Assisted exception
+Tab         title → trace
+Tab         trace → explore
+Enter       explore → route
+  · c0 → a1 / b1 · No motivation, adoption or b1 test. Only a1 has source. · Automatic files events.md and candidate.rs
+Tab         route → change
+Tab         change → SUMMARY
+Tab         SUMMARY → advance
+Tab         advance → a1 · 3 retries
+Enter       a1 · 3 retries → a1 · 3 retries
+Tab         a1 · 3 retries → b1 · 0 retries
+Tab         b1 · 0 retries → prediction
+a           prediction → prediction
+Tab         prediction → follow
+Enter       follow → follow
+  · Prediction · Above the c0 limit. Source inference · a1 · 3 retries · above the c0 limit
+Shift+Tab   follow → prediction
+Shift+Tab   prediction → b1 · 0 retries
+Enter       b1 · 0 retries → b1 · 0 retries
+Tab         b1 · 0 retries → prediction
+Tab         prediction → follow
+Enter       follow → follow
+  · Prediction · Within the c0 limit. Proposal only · b1 · 0 retries · within the c0 limit
+Tab         follow → records
+Tab         records → model
+Enter       model → model
+  · Inspected · candidate.rs · Retry policy · retry_budget a1 · 3 retries · above the c0 limit b1 · 0 retries · within the c0 limit
+Shift+Tab   model → records
+Shift+Tab   records → follow
+Shift+Tab   follow → prediction
+Shift+Tab   prediction → b1 · 0 retries
+Shift+Tab   b1 · 0 retries → a1 · 3 retries
+Shift+Tab   a1 · 3 retries → advance
+Enter       advance → advance
+  · Routine updates batched · Failures immediate
+Enter       advance → advance
+  · E2 failed for a1 against D3. Inspect the captured output.
+Enter       advance → resultTitle
+  · E2 · a1 · Failed · Replay · retry_budget() <= 2
+Tab         resultTitle → result
+Tab         result → resume
+Enter       resume → advance
+Enter       advance → advance
+  · One routine update batched · U
+Enter       advance → advance
+  · Task U · Documentation · 5. U advances u0 → u1 on an unrelated file, correcting a spelling error in documentation.
+Enter       advance → advance
+  · 6. Operator revokes D3. No replacement decision is recorded.
+Enter       advance → resultTitle
+  · Restored same E2 node and output · D3 revoked · Read only. No motivation, adoption or b1 test. Only a1 has source.
+Tab         resultTitle → result
+Tab         result → resume
+Enter       resume → proposal
+i           proposal → proposal
+Tab         proposal → stage
+Enter       stage → check
+  · b1 · 0 retries · Integrate the selected change · Simulation. Denied. D3 revoked. Request fresh authority.
+Shift+Tab   check → stage
+Shift+Tab   stage → proposal
+k           proposal → proposal
+Tab         proposal → stage
+Enter       stage → check
+  · b1 · 0 retries · Keep both and request a new decision · Simulation. Proposed only. No changes made.
+Enter       check → resultTitle
+  · E2 · a1 · Failed · Replay · E2 contradicts A’s report for a1. It says nothing about b1. Keep both proposals and the failure.
+Tab         resultTitle → result
+Tab         result → resume
+Tab         resume → records
+Tab         records → model
+Tab         model → source
+Tab         source → start
+Tab         start → N
+Tab         N → E
+Tab         E → C
+Tab         C → reset
+Enter       reset → title
+  · Reset to prompt
