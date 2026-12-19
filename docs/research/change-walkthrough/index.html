@@ -1,0 +1,754 @@
+<!doctype html>
+<!--
+  SPDX-FileCopyrightText: 2026 Panoptes Research, Inc.
+  SPDX-License-Identifier: AGPL-3.0-only
+  Additional terms under AGPL-3.0 Section 7 apply; see TRADEMARKS.md
+  at the root of this repository.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="conductor-theme" content="none">
+<meta name="conductor-embed-aspect" content="4:3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The last slot · Mythic scheduler study</title>
+<style>
+  :root {
+    --ink:#172e32; --sub:#506367; --line:#d2dcd8; --paper:#f7f8f4;
+    --pine:#075e53; --mint:#e0f1e9; --rust:#913a19; --warm:#fff0df;
+    --mono:ui-monospace,Menlo,monospace;
+  }
+  * { box-sizing:border-box }
+  [hidden] { display:none !important }
+  body {
+    margin:0; background:var(--paper); color:var(--ink);
+    font:15px/1.5 system-ui,sans-serif; overflow-wrap:anywhere;
+  }
+  main { width:min(880px,92%); margin:auto; padding:20px 0 28px }
+  header,nav,.row,.actions,.brand { display:flex; align-items:center; gap:12px }
+  header,.row,.actions { justify-content:space-between; flex-wrap:wrap }
+  .brand { gap:8px; letter-spacing:-.02em; font-weight:650 }
+  header { padding-bottom:16px; border-bottom:1px solid var(--line) }
+  .brand span { font-weight:400; color:var(--sub) }
+  button,textarea,select { font:inherit; color:inherit }
+  button,summary,.choice { cursor:pointer }
+  button {
+    padding:9px 14px; background:transparent; border:1px solid #b0c1ba;
+    font-size:14px; font-weight:580; border-radius:7px;
+  }
+  button:hover:not(:disabled),summary:hover,.choice:hover { background:#e9efeb }
+  .primary { background:var(--pine); color:white; border-color:var(--pine) }
+  .primary:hover:not(:disabled) { background:#043f39 }
+  .quiet { border:0; color:var(--sub); padding:6px 8px }
+  :focus-visible { outline:3px solid #1963bb; outline-offset:3px }
+  h1:focus-visible { outline:0; box-shadow:-4px 0 #1963bb; padding-left:12px }
+  nav { gap:0; margin:18px 0 26px; flex-wrap:wrap }
+  nav button {
+    padding:6px 12px; border:none; font-weight:530; color:var(--sub);
+    display:flex; align-items:center; gap:7px;
+  }
+  nav small,.tag,code,pre { font-family:var(--mono) }
+  nav button[aria-current] { background:var(--mint); color:var(--pine); font-weight:680 }
+  nav button:disabled { cursor:default; color:#6a7675 }
+  h1 { font:normal clamp(33px,5.2vw,50px)/1.1 Georgia,serif; letter-spacing:-.04em; margin:0 }
+  h2 { font-size:18px; margin:0; letter-spacing:-.02em }
+  p { margin:8px 0 0 }
+  .lede { font-size:16px; color:var(--sub); margin:10px 0 22px; max-width:70ch }
+  .tag { font-size:12px; color:var(--sub) }
+  .note,footer { font-size:13px; color:var(--sub) }
+  .sheet,.choice,dialog {
+    border:1px solid var(--line); background:white; border-radius:12px; color:var(--ink);
+  }
+  .sheet { margin:16px 0; overflow:hidden }
+  .pad,.sheet>.row,.callout { padding:16px 20px }
+  .sheet>.row { border-bottom:1px solid var(--line) }
+  .callout { background:var(--mint); color:#134c44; border-radius:9px; margin:14px 0 }
+  .warn { background:var(--warm); color:var(--rust) }
+  .sheet>.callout { border-radius:0; margin:0 }
+  table { width:100%; table-layout:fixed; border-spacing:0 12px; padding:4px 20px 9px }
+  th { text-align:left; font-size:14px; font-weight:600 }
+  th:first-child { width:14% }
+  thead th { font-size:13px; font-weight:500; color:var(--sub) }
+  td,thead th:not(:first-child) { text-align:center; padding:5px }
+  td { background:#f1f4f1; border-inline-end:1px solid white; font-size:14px; font-weight:540 }
+  td:first-of-type { border-radius:6px 0 0 6px }
+  td:last-child { border-radius:0 6px 6px 0; border:0 }
+  .busy { color:white; background:#176b61; border-color:#65a396 }
+  .hold { color:#6f380a; background:repeating-linear-gradient(125deg,#ffe2b9 0 5px,#ffedce 5px 10px) }
+  .queue td { background:#e9eefb; color:#304f89 }
+  .actions { margin-top:22px }
+  footer { margin-top:24px; border-top:1px solid var(--line); padding-top:14px }
+  details { background:white; border:1px solid var(--line); margin-top:10px; border-radius:8px }
+  summary { padding:12px 16px; font-weight:590 }
+  details p { margin:0 16px 14px }
+  pre {
+    font-size:13px; line-height:1.6; margin:0; background:#183238; color:#effbf4;
+    white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; tab-size:2;
+  }
+  details pre { border-radius:0 0 7px 7px }
+  fieldset { border:0; padding:0; margin:0; min-width:0 }
+  legend,label { font-weight:620; padding:0 }
+  .options { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0 16px }
+  .choice { padding:14px; display:flex; align-items:baseline; gap:10px }
+  .choice:has(:checked) { background:var(--mint); border-color:var(--pine) }
+  .choice small { display:block; margin-top:5px; font-weight:430; font-size:14px }
+  input { accent-color:var(--pine); margin:0; flex-shrink:0 }
+  textarea {
+    display:block; width:100%; resize:vertical; border-radius:7px; border:1px solid #96aca5;
+    margin:6px 0 14px; padding:9px 12px; font-weight:400; background:white;
+  }
+  #context { margin:-12px 0 18px }
+  .answer { white-space:pre-wrap; margin:4px 0 10px }
+  dialog { max-width:min(92%,400px); padding:22px }
+  dialog::backdrop { background:#0e292f66 }
+  select {
+    display:block; margin-top:6px; border:1px solid #96aca5; border-radius:7px;
+    width:100%; background:white; padding:9px; font-weight:400;
+  }
+  .scrub { padding:0 20px 14px; display:flex; align-items:center; gap:14px }
+  .scrub input { min-width:0; flex:1; cursor:pointer }
+  #progress { margin-top:14px; color:var(--pine) }
+  thead [aria-current] { color:var(--pine); font-weight:700; box-shadow:inset 0 -2px var(--pine) }
+  @media (max-height:780px) {
+    main { padding-top:12px }
+    nav { margin:10px 0 16px }
+    .lede { margin-bottom:14px }
+    .actions { margin-top:15px }
+    .sheet>.row { padding-block:12px }
+  }
+  #recap { font-size:14px; background:var(--paper) }
+  @media (max-width:620px) {
+    main { padding-top:12px }
+    header { gap:4px; padding-bottom:10px }
+    .brand span,nav small { display:none }
+    nav { margin:14px 0 20px; justify-content:space-between }
+    nav button { padding:7px 3px; font-size:13px }
+    .scrub { padding:0 12px 12px }
+    .options { grid-template-columns:1fr }
+    .pad,.sheet>.row,.callout { padding:12px }
+    table { padding:0 6px; border-spacing:0 7px }
+    th:first-child { width:15% }
+    td,th,thead th { font-size:12px }
+    td,thead th:not(:first-child) { padding:5px 2px }
+    .actions { gap:8px }
+    .actions button { padding:9px 10px }
+  }
+</style>
+</head>
+<body spellcheck="false">
+<main>
+  <header>
+    <div class="brand">
+      <svg width="25" height="25" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <path d="M3 21V5L13 16 23 5V21M8 21V16L13 22 18 16V21" stroke="#075e53" stroke-width="2.6" stroke-linejoin="round"/>
+      </svg>
+      Mythic <span>/ Scheduler study</span>
+    </div>
+    <div class="row">
+      <span class="tag">Replay · 77aaf97</span>
+      <button id="reset" class="quiet">↺ Reset</button>
+    </div>
+  </header>
+  <nav aria-label="Investigation">
+    <button data-page="observe" aria-current="step"><small>01</small> Observe</button>
+    <button data-page="trace"><small>02</small> Trace</button>
+    <button data-page="propose"><small>03</small> Propose</button>
+    <button data-page="check" id="evidence" disabled><small>04</small> Evidence</button>
+    <button data-page="finish" id="last" disabled><small>05</small> Finish</button>
+  </nav>
+  <p class="tag" id="context" hidden></p>
+  <noscript>Enable JavaScript locally to step through the study.</noscript>
+  <section id="observe" aria-labelledby="question">
+    <h1 tabindex="-1" id="question">Why is task 3 still waiting?</h1>
+    <p class="lede">The limit fell from two slots to one. Task 1 finished. Task 2 lost its connection after a cancellation request. Who holds the last slot?</p>
+    <div class="sheet">
+      <div class="row">
+        <h2>Queue replay</h2>
+        <span class="tag" id="slots">1 of 1 slots reserved</span>
+      </div>
+      <table aria-label="Task states reconstructed from test inputs and source, in event order">
+        <thead>
+          <tr><th scope="col">Task</th><th scope="col">Start</th><th scope="col">Limit cut</th><th scope="col">Task 1 done</th><th scope="col">Link lost</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">01</th><td class="busy" colspan="2">Running</td><td colspan="2">Finished</td></tr>
+          <tr><th scope="row">02</th><td class="busy" colspan="3">Running</td><td class="hold">Slot held</td></tr>
+          <tr class="queue"><th scope="row">03</th><td colspan="4">Queued</td></tr>
+        </tbody>
+      </table>
+      <div class="scrub">
+        <label for="event">Replay event</label>
+        <input id="event" type="range" min="1" max="4" value="4" step="1">
+        <output for="event" class="tag" id="position">4 / 4</output>
+      </div>
+      <div class="callout warn" id="moment" role="status"></div>
+    </div>
+    <p class="note">Use ← and → on the slider to inspect each event. The Rust test used a fake adapter. The lanes reconstruct the sequence from source.</p>
+    <div class="actions">
+      <span class="tag">scheduling.rs · 180–198</span>
+      <button class="primary" data-page="trace">Trace the rejection →</button>
+    </div>
+  </section>
+  <section id="trace" hidden aria-labelledby="source">
+    <h1 tabindex="-1" id="source">Follow the reservation</h1>
+    <p class="lede">Inspect the six panels. Find the component that held the slot and look for the reason the limit changed. Each excerpt comes from <code>77aaf97</code>.</p>
+    <details>
+      <summary>Test · What did the worker report?</summary>
+      <p>The new queue limit of zero blocks fresh waiters. It leaves the existing waiter in place. Task 4 gets an overflow error.</p>
+      <p class="tag">mythic-scheduler/tests/scheduling.rs · 180–198</p>
+      <pre>    let mut worker = store.start(budget(1, 2, 1)).unwrap();
+    for n in 1..=3 {
+        submit(&amp;mut worker, &amp;host, n).unwrap();
+    }
+    assert_eq!(submit(&amp;mut worker, &amp;host, 4), Err(Error::Overflow));
+    worker.update(&amp;host, budget(2, 1, 0)).unwrap();
+    send(&amp;mut worker, &amp;host, 1, 1, Command::Observe).unwrap();
+    send(&amp;mut worker, &amp;host, 1, 2, Command::Evidence(reference(3))).unwrap();
+    send(&amp;mut worker, &amp;host, 2, 3, Command::Cancel).unwrap();
+    send(&amp;mut worker, &amp;host, 2, 4, Command::Disconnect).unwrap();
+    assert_eq!(
+        send(&amp;mut worker, &amp;host, 2, 5, Command::ConfirmCancellation),
+        Err(Error::Runtime(rt::Error::Rejected(
+            rt::Rejection::Disconnected
+        )))
+    );
+    assert_eq!(worker.metrics(&amp;host).reserved, 1);
+    assert_eq!(worker.job(task(3)).unwrap().state, State::Queued);
+    assert_eq!(submit(&amp;mut worker, &amp;host, 4), Err(Error::Overflow));</pre>
+    </details>
+    <details>
+      <summary>Runtime · Why did advance reject confirmation?</summary>
+      <p>Source inference · Cancel sets a flag. Once disconnected, the guard intercepts confirmation before it can change the phase.</p>
+      <p class="tag">mythic-runtime/src/lib.rs · 343–351</p>
+      <pre>    match command {
+        Dispatch | Recheck =&gt; (),
+        Cancel =&gt; *cancelling = true,
+        Disconnect =&gt; *connected = false,
+        Recover if *connected =&gt; return Err(AlreadyConnected),
+        Recover =&gt; *connected = true,
+        _ if !*connected =&gt; return Err(Disconnected),
+        ConfirmCancellation if !*cancelling =&gt; return Err(CancellationNotRequested),
+        ConfirmCancellation =&gt; status.phase = Phase::Cancelled,</pre>
+    </details>
+    <details>
+      <summary>Scheduler · When can send release the slot?</summary>
+      <p>Source inference · The rejection returns through <code>?</code> before the terminal check. Task 2 keeps its reservation.</p>
+      <p class="tag">mythic-scheduler/src/lib.rs · 439–453</p>
+      <pre>        let result = self.runtime.send(task, stamp, command, &amp;current);
+        if let Err(error) = &amp;result {
+            self.stopped = audit_lost(error);
+        }
+        let status = result.map_err(Error::Runtime)?;
+        if job.reserved
+            &amp;&amp; matches!(
+                status.phase,
+                Phase::Completed | Phase::Failed | Phase::Cancelled
+            )
+        {
+            job.reserved = false;
+            self.drain(host)?;
+        }
+        Ok(status)</pre>
+    </details>
+    <details>
+      <summary>Scheduler · Can drain admit task 3?</summary>
+      <p>Source inference · One slot minus one reservation leaves zero free. Even if called now, the loop would stop before taking a waiter.</p>
+      <p class="tag">mythic-scheduler/src/lib.rs · 342–349</p>
+      <pre>    fn drain(&amp;mut self, host: &amp;impl Host) -&gt; Result&lt;(), Error&gt; {
+        let mut free = self.budget.concurrency.saturating_sub(self.reserved());
+        // Stable insertion order is also the FIFO. Failed launches consume
+        // no capacity, so a bad head cannot strand a valid follower.
+        for entry in &amp;mut self.entries {
+            if free == 0 {
+                break;
+            }</pre>
+    </details>
+    <details>
+      <summary>Documented rule · What counts as release?</summary>
+      <p class="tag">mythic-scheduler/README.md · 54–60</p>
+      <pre>- Only `Completed`, `Failed` or `Cancelled` releases a started job. A denied
+  start consumes no slot. Disconnect, revocation after start, interrupted
+  observation and cancellation requests preserve occupancy. Audit or checkpoint
+  failure stops admission and retains uncertain reservations. A drain error
+  can follow an already committed budget update or terminal command. Inspect
+  the retained prefix, job states and metrics before recovery. Never restart
+  outstanding work in a fresh history.</pre>
+    </details>
+    <details>
+      <summary>Find rationale · Why lower the limit?</summary>
+      <p><strong>Unknown.</strong> The fixture changes the budget at line 185. Neither the test nor the release rule records an operator’s reason. Ask for the original decision before attributing intent.</p>
+    </details>
+    <div class="actions">
+      <button data-page="observe">← Queue replay</button>
+      <button class="primary" id="compareRules" data-page="propose">Compare rules →</button>
+      <button class="primary" id="return" data-page="check" hidden>Return to evidence →</button>
+    </div>
+  </section>
+  <section id="propose" hidden aria-labelledby="compare">
+    <h1 tabindex="-1" id="compare">When should the slot open?</h1>
+    <p class="lede">Simulation only. Choose a rule for task 2 and consider what it means for task 3. Both alternatives stay in the study.</p>
+    <fieldset>
+      <legend>Preferred release rule</legend>
+      <div class="options">
+        <label class="choice">
+          <input type="radio" name="rule" value="Hold until confirmation">
+          <span>Hold until confirmation
+            <small>Task 3 waits while task 2 is disconnected. The wait could be indefinite.</small>
+          </span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="rule" value="Release on request">
+          <span>Release on request
+            <small>Task 3 could start sooner. Task 2 might still be running, exceeding the limit.</small>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p id="preview" class="callout" role="status" hidden></p>
+    <label>Why prefer this tradeoff?
+      <textarea autocomplete="off" id="reason" aria-describedby="private" rows="2" maxlength="500"></textarea>
+    </label>
+    <label>Propose a policy for admitting waiting work
+      <textarea autocomplete="off" id="policy" rows="2" maxlength="500"></textarea>
+    </label>
+    <div id="forecast">
+      <label>Predict the behavior of <code>77aaf97</code> under its original rule
+        <span class="note" style="display:block;font-weight:400">After task 2 reconnects, the worker receives confirmation and an identical retry. What happens to task 3? How many starts and reservations do you expect?</span>
+        <textarea autocomplete="off" id="prediction" rows="2" maxlength="500"></textarea>
+      </label>
+      <p class="note">Saving locks your prediction for this session and reveals the test. No code changes.</p>
+    </div>
+    <p id="revision" class="callout" hidden></p>
+    <p id="limit" class="callout warn" hidden>All eight drafts are saved. Review the evidence or reset to begin another study.</p>
+    <div class="actions">
+      <button data-page="trace">← Source trace</button>
+      <button id="save" class="primary">Save prediction &amp; reveal →</button>
+    </div>
+  </section>
+  <section id="check" hidden aria-labelledby="result">
+    <h1 tabindex="-1" id="result">What changed after recovery?</h1>
+    <p class="lede">Replay of <code>77aaf97</code> · The Rust test ran against a fake adapter. No draft ran.</p>
+    <div class="callout" id="verdict" role="status"></div>
+    <h2>Prediction for 77aaf97 · locked</h2>
+    <p class="answer" id="original"></p>
+    <div id="report"></div>
+    <label>Where did your prediction differ? What still needs a test?
+      <textarea autocomplete="off" id="difference" rows="2" maxlength="500" aria-describedby="private"></textarea>
+    </label>
+    <div class="sheet pad">
+      <h2 id="selected"></h2>
+      <p id="alternative"></p>
+      <p class="callout" id="effect"></p>
+      <strong>Tradeoff</strong>
+      <p class="answer" id="explanation"></p>
+      <strong>Proposed policy</strong>
+      <p class="answer" id="proposal"></p>
+      <div class="actions">
+        <button id="edit">Revise proposal</button>
+        <button class="primary" id="verify">Check against replay</button>
+      </div>
+      <p id="refusal" role="status"></p>
+    </div>
+    <details id="history" hidden>
+      <summary>Earlier simulated proposals</summary>
+      <div class="pad" id="prior"></div>
+    </details>
+    <p id="progress" role="status"></p>
+    <div class="actions">
+      <button data-page="observe">← Queue replay</button>
+      <button id="revisit" data-page="trace">Revisit source</button>
+      <button id="next" class="primary">Open assertions ↑</button>
+    </div>
+  </section>
+  <section id="finish" hidden aria-labelledby="reflection">
+    <h1 tabindex="-1" id="reflection">Review your walkthrough</h1>
+    <p class="lede" id="closing">Check what stayed in view when you came back. Your answers stay here. You can return to Evidence at any time.</p>
+    <div id="feedback">
+      <div class="options">
+        <label>Prior exposure to this result
+          <select id="exposure" autocomplete="off">
+            <option>Unreported</option><option>First look</option><option>Seen before</option><option>Unsure</option>
+          </select>
+        </label>
+        <label>Help during the exercise
+          <select id="help" autocomplete="off">
+            <option>Unreported</option><option>Page prompts only</option><option>Additional help</option>
+          </select>
+        </label>
+        <label>Focus and navigation
+          <select id="keys" autocomplete="off">
+            <option>Unreported</option><option>Keyboard throughout</option><option>Needed a pointer</option><option>Used a pointer by choice</option><option>Lost focus or got stuck</option>
+          </select>
+        </label>
+        <label>On returning to Evidence
+          <select id="continuity" autocomplete="off">
+            <option>Unreported</option><option>Found draft and prediction</option><option>Lost track of the draft</option><option>Lost track of the prediction</option><option>Unsure</option>
+          </select>
+        </label>
+      </div>
+      <label>Where did you get stuck or lose context? How did you recover? (optional)
+        <textarea autocomplete="off" id="friction" rows="2" maxlength="500"></textarea>
+      </label>
+      <div class="actions">
+        <button data-page="check">← Evidence</button>
+        <button id="complete" class="primary">Complete walkthrough →</button>
+      </div>
+    </div>
+    <div id="done" hidden>
+      <p class="callout">Nothing was sent. Your explanations and notes are excluded from the summary.</p>
+      <label>Session summary
+        <textarea id="recap" readonly rows="9" autocomplete="off"></textarea>
+      </label>
+      <p class="note">Sharing is optional. To share, select the summary, copy it with ⌘C or Ctrl+C and paste it in chat. Review it before sending. Publishing notes requires separate approval.</p>
+      <div class="actions">
+        <button id="adjust">Edit feedback</button>
+        <button id="copy" class="primary">Select summary</button>
+      </div>
+    </div>
+  </section>
+  <footer id="private">Offline study · Use fictional details only. Responses stay in memory until you reset or close this page.</footer>
+</main>
+<dialog aria-labelledby="prompt">
+  <h2 id="prompt">Clear this session?</h2>
+  <p>This removes every draft, your prediction and your notes.</p>
+  <div class="actions">
+    <button id="keep" autofocus>Keep working</button>
+    <button id="clear" class="primary">Clear &amp; restart</button>
+  </div>
+</dialog>
+<template id="recovery">
+  <div class="sheet">
+    <div class="row">
+      <h2>Task 3 started once</h2>
+      <span class="tag">3 starts total · 1 reserved</span>
+    </div>
+    <div class="pad">
+      The test checks that both connected confirmations return <code>Cancelled</code> and task 3 has start order 3. It checks the totals after the retry.
+      <p class="note">Source inference · Recovery reconnects task 2. The first confirmation releases its slot. The retry reuses the same command ID. The test does not sample the queue between those calls.</p>
+      <details>
+        <summary>Matching assertions · scheduling.rs 199–208</summary>
+        <pre>    send(&amp;mut worker, &amp;host, 2, 6, Command::Recover).unwrap();
+    for _ in 0..2 {
+        assert_eq!(
+            send(&amp;mut worker, &amp;host, 2, 7, Command::ConfirmCancellation),
+            Ok(Phase::Cancelled)
+        );
+    }
+    assert_eq!(worker.job(task(3)).unwrap().start_order, Some(3));
+    assert_eq!(worker.runtime().adapter().starts, 3);
+    assert_eq!(worker.metrics(&amp;host).reserved, 1);</pre>
+      </details>
+      <details>
+        <summary>Retry path · mythic-runtime/src/lib.rs 276–278</summary>
+        <pre>        if self.journal.check(id, stamp.command_id, command)? {
+            return Ok(task.status);
+        }</pre>
+      </details>
+      <details>
+        <summary>Execution record · Rust test output</summary>
+        <p>Only the test status and counts came from stdout. Task states come from the assertions and source.</p>
+        <pre>test lowering_limits_preserves_work_until_connected_cancellation_is_confirmed ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.63s</pre>
+        <p class="tag">Commit 77aaf977690cdc3e7b0abbc6eaf7d5cd1b996e0e</p>
+        <p class="tag">Full stdout SHA-256 · 9a574f6ee31d61c8996a56a0b74672ad5b9028e94165f4f6cea140f1ed71a491</p>
+      </details>
+    </div>
+  </div>
+</template>
+<script>
+  const byId = id => document.getElementById(id)
+  const steps = document.querySelectorAll('nav button')
+  const rules = document.querySelectorAll('input[name="rule"]')
+  const reason = byId('reason')
+  const policy = byId('policy')
+  const prediction = byId('prediction')
+  const maxDrafts = 8
+  const fields = document.querySelectorAll('#propose input, #propose textarea')
+  let number = 0
+  let previous = null
+
+  const events = [
+    ['Start', 2, 2, 'Tasks 1 and 2 start. Task 3 waits. The test checks that task 4 overflows.'],
+    ['Limit cut', 2, 1, 'The limit drops to one. Existing work keeps both reservations until a slot is released.'],
+    ['Task 1 done', 1, 1, 'Task 1 finishes. Task 2 still occupies the only slot, so task 3 waits.'],
+    ['Link lost', 1, 1, 'Confirmation rejected · The runtime reports Disconnected. The test checks one reservation and task 3 queued.']
+  ]
+  function inspect() {
+    const slider = byId('event')
+    const [label, reserved, limit, description] = events[slider.valueAsNumber - 1]
+    for (const heading of document.querySelectorAll('thead th')) {
+      if (heading.cellIndex === slider.valueAsNumber) heading.setAttribute('aria-current', 'step')
+      else heading.removeAttribute('aria-current')
+    }
+    byId('slots').textContent = reserved + ' of ' + limit + ' slots reserved'
+    byId('position').textContent = slider.value + ' / 4'
+    slider.setAttribute('aria-valuetext', label)
+    byId('moment').classList.toggle('warn', slider.value === '4')
+    byId('moment').textContent = label + ' · ' + description
+  }
+  byId('event').oninput = inspect
+  inspect()
+
+  function simulate(choice) {
+    return choice === rules[0].value
+      ? 'Simulation · Task 2 keeps the only slot through disconnection. Task 3 waits even if task 2 already stopped.'
+      : 'Simulation · A cancellation request frees the slot. Task 3 could start before disconnection, even if task 2 is still running.'
+  }
+  for (const rule of rules) {
+    rule.onchange = () => {
+      byId('preview').hidden = false
+      byId('preview').textContent = simulate(rule.value)
+    }
+  }
+
+  // A field can change after validation fails, including a different radio in the group.
+  byId('propose').oninput = () => {
+    for (const field of fields) {
+      field.setCustomValidity('')
+    }
+  }
+
+  const rationale = document.querySelector('#trace details:last-of-type')
+  const inspected = new Set()
+  let checked = false
+  let returned = false
+  let seenAssertions = false
+
+  function guide() {
+    const canFinish = returned && seenAssertions && byId('difference').value.trim() !== ''
+    byId('last').disabled = !canFinish
+    byId('revisit').hidden = checked && !returned
+    byId('compareRules').hidden = checked
+    byId('return').hidden = !checked
+    const next = byId('next')
+    function offer(prompt, label, action) {
+      if (byId('progress').textContent !== prompt) byId('progress').textContent = prompt
+      next.textContent = label
+      next.onclick = action
+    }
+    if (!seenAssertions) {
+      offer('Compare the test with your prediction.', 'Open assertions ↑', () => {
+        const panel = document.querySelector('#report details')
+        panel.open = true
+        panel.querySelector('summary').focus()
+      })
+    } else if (!byId('difference').value.trim()) {
+      offer('Record any discrepancy and what still needs a test.', 'Add reflection ↑', () => byId('difference').focus())
+    } else if (number === 1) {
+      offer('Change the release rule or policy and save a second draft.', 'Revise draft →', () => show('propose'))
+    } else if (!checked) {
+      offer('Try checking this draft against the original replay.', 'Check draft ↑', () => {
+        byId('verify').focus()
+        byId('verify').click()
+      })
+    } else if (!returned) {
+      offer('Look for the missing rationale, then return to Evidence.', 'Revisit source →', () => show('trace'))
+    } else {
+      offer('Check that the draft and prediction are still here.', 'Finish study →', () => show('finish'))
+    }
+  }
+
+  for (const panel of document.querySelectorAll('#trace details')) {
+    panel.ontoggle = () => {
+      if (panel.open) inspected.add(panel)
+    }
+  }
+  byId('difference').oninput = guide
+
+  function show(page) {
+    if (page === 'check' && checked && !byId('trace').hidden) {
+      returned = true
+      guide()
+    }
+    for (const section of document.querySelectorAll('main > section')) {
+      section.hidden = section.id !== page
+    }
+    for (const step of steps) {
+      if (step.dataset.page === page) step.setAttribute('aria-current', 'step')
+      else step.removeAttribute('aria-current')
+    }
+    byId(page).querySelector('h1').focus({preventScroll:true})
+    window.scrollTo(0, 0)
+  }
+
+  for (const button of document.querySelectorAll('[data-page]')) {
+    button.onclick = () => show(button.dataset.page)
+  }
+
+  function review(draft) {
+    number++
+    previous = draft
+    checked = false
+    returned = false
+    editFeedback()
+    guide()
+    byId('context').hidden = false
+    byId('context').textContent = 'Saved draft ' + number + ' · ' + draft.choice + ' · Simulation only'
+    if (number === maxDrafts) {
+      byId('limit').hidden = false
+      byId('save').disabled = true
+      byId('edit').disabled = true
+      for (const field of fields) field.disabled = true
+    }
+    byId('selected').textContent = 'Draft ' + number + ' · ' + draft.choice
+    byId('alternative').textContent = 'Rejected for this draft · ' + draft.rejected
+    byId('effect').textContent = simulate(draft.choice)
+    byId('explanation').textContent = draft.reason
+    byId('proposal').textContent = draft.policy
+    const verdict = byId('verdict')
+    verdict.classList.toggle('warn', number > 1)
+    verdict.textContent = number === 1
+      ? 'Draft 1 is unverified. Compare your prediction with the original rule below.'
+      : 'Stale for draft ' + number + ' · The result belongs to 77aaf97. This revision remains unverified.'
+    byId('refusal').textContent = ''
+    byId('refusal').className = ''
+    byId('verify').textContent = 'Check draft ' + number + ' against replay'
+    byId('revision').hidden = number === maxDrafts
+    byId('revision').textContent = 'Editing draft ' + number + ' · Save changes to compare a new revision. Evidence always shows the last saved draft and the original prediction.'
+    byId('save').textContent = 'Save revision & compare →'
+    byId('evidence').disabled = false
+    byId('forecast').hidden = true
+    show('check')
+  }
+
+  function requireText(input, message) {
+    input.setCustomValidity(input.value.trim() ? '' : message)
+    return input.reportValidity()
+  }
+
+  byId('save').onclick = () => {
+    const choice = document.querySelector('input[name="rule"]:checked')
+    if (!choice) {
+      rules[0].setCustomValidity('Choose a rule to compare.')
+      rules[0].reportValidity()
+      return
+    }
+    if (!requireText(reason, 'Explain your preference.')
+      || !requireText(policy, 'Describe when waiting work should start.')) return
+    const draft = {
+      choice:choice.value,
+      rejected:document.querySelector('input[name="rule"]:not(:checked)').value,
+      reason:reason.value.trim(),
+      policy:policy.value.trim()
+    }
+    if (!previous) {
+      if (!requireText(prediction, 'Make a prediction before revealing the test.')) return
+      byId('original').textContent = prediction.value.trim()
+      byId('report').append(byId('recovery').content.cloneNode(true))
+      const assertions = document.querySelector('#report details')
+      assertions.ontoggle = () => {
+        if (assertions.open && assertions.isConnected) {
+          seenAssertions = true
+          guide()
+        }
+      }
+    } else {
+      if (draft.choice === previous.choice && draft.reason === previous.reason && draft.policy === previous.policy) {
+        policy.setCustomValidity('Change the rule, explanation or policy before saving another revision.')
+        policy.reportValidity()
+        return
+      }
+      const entry = document.createElement('p')
+      entry.className = 'answer'
+      entry.textContent = ['Draft ' + number + ' · ' + previous.choice,
+        'Rejected · ' + previous.rejected, previous.reason, previous.policy].join('\n')
+      byId('prior').prepend(entry)
+      byId('history').hidden = false
+    }
+    review(draft)
+  }
+
+  byId('edit').onclick = () => show('propose')
+  byId('verify').onclick = () => {
+    const message = byId('refusal')
+    message.className = 'callout warn'
+    message.textContent = (number > 1 ? 'Stale evidence. ' : '') +
+      'Cannot verify draft ' + number + ' with 77aaf97. Test this exact policy through disconnection, recovery and retry. Real termination still needs separate evidence.'
+    checked = number > 1
+    guide()
+    byId('next').scrollIntoView({block:'nearest'})
+  }
+
+  function editFeedback() {
+    byId('closing').hidden = false
+    byId('reflection').textContent = 'Review your walkthrough'
+    byId('done').hidden = true
+    byId('feedback').hidden = false
+    byId('recap').value = ''
+  }
+
+  byId('complete').onclick = () => {
+    // Describe observed interactions and explicit categories only. Free text stays private.
+    byId('recap').value = [
+      'UX-06 · v2 · scheduler 77aaf97',
+      'Opened ' + inspected.size + '/6 source panels. Rationale panel opened: ' + (inspected.has(rationale) ? 'yes' : 'no') + '.',
+      'Prediction saved before assertions. Drafts saved: ' + number + '.',
+      'Replay refused for revised draft. Returned from source to evidence.',
+      'Prior exposure: ' + byId('exposure').value,
+      'Help: ' + byId('help').value,
+      'Navigation: ' + byId('keys').value,
+      'Continuity: ' + byId('continuity').value
+    ].join('\n')
+    byId('feedback').hidden = true
+    byId('done').hidden = false
+    byId('closing').hidden = true
+    byId('reflection').textContent = 'Walkthrough complete'
+    show('finish')
+  }
+  byId('adjust').onclick = () => {
+    editFeedback()
+    byId('exposure').focus()
+  }
+  byId('copy').onclick = () => {
+    byId('recap').focus()
+    byId('recap').select()
+  }
+
+  const dialog = document.querySelector('dialog')
+  byId('reset').onclick = () => dialog.showModal()
+  byId('keep').onclick = () => dialog.close()
+  byId('clear').onclick = reset
+  window.addEventListener('pagehide', reset)
+  function reset() {
+    dialog.close()
+    number = 0
+    previous = null
+    checked = false
+    returned = false
+    seenAssertions = false
+    inspected.clear()
+    editFeedback()
+    byId('preview').hidden = true
+    byId('preview').textContent = ''
+    byId('event').value = '4'
+    inspect()
+    for (const select of document.querySelectorAll('select')) select.selectedIndex = 0
+    byId('limit').hidden = true
+    byId('save').disabled = false
+    byId('edit').disabled = false
+    byId('context').hidden = true
+    for (const rule of rules) rule.checked = false
+    for (const field of document.querySelectorAll('textarea')) field.value = ''
+    for (const field of document.querySelectorAll('textarea,input')) {
+      field.disabled = false
+      field.setCustomValidity('')
+    }
+    for (const panel of document.querySelectorAll('details')) panel.open = false
+    for (const id of ['context','prior','report','original','selected','alternative','effect','explanation','proposal','refusal','revision','verdict']) {
+      byId(id).replaceChildren()
+    }
+    byId('refusal').className = ''
+    byId('history').hidden = true
+    byId('revision').hidden = true
+    byId('forecast').hidden = false
+    byId('evidence').disabled = true
+    byId('save').textContent = 'Save prediction & reveal →'
+    byId('verify').textContent = 'Check against replay'
+    guide()
+    show('observe')
+  }
+</script>
+</body>
+</html>

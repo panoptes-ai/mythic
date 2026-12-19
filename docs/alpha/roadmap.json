@@ -340,7 +340,8 @@
           "CONTRIBUTING.md",
           "src/README.md",
           "docs/alpha/evaluation-methods.md",
-          "docs/research/interaction-concepts/README.md"
+          "docs/research/interaction-concepts/README.md",
+          "docs/research/change-walkthrough/README.md"
         ],
         "prerequisite_artifacts": [
           {
@@ -363,7 +364,7 @@
           }
         ],
         "blockers": [
-          "UX-06 must supply the accepted walkthrough findings, including failed interventions and evidence gaps. Use them alongside the UX-02 comparison.",
+          "Review the UX-06 walkthroughs and approved operator summary for exploratory use. Keep automated checks separate from operator evidence when comparing with UX-02.",
           "UX-08 must supply the accepted independent terminal baseline. Check comparability before selecting a direction. Record a revised experiment if the evidence is insufficient.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
