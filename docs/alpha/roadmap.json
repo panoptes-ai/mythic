@@ -2360,13 +2360,13 @@
           },
           {
             "feature": "GIT-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:f2812725a787ee77c06da9a3f36fa0c75725c5f2",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/f2812725a787ee77c06da9a3f36fa0c75725c5f2"
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "MAP-01 needs a separate readiness review and a factory scope for inventory and analysis. GIT-02 observes only approved paths in supported local checkouts.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
