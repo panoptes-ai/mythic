@@ -1063,11 +1063,11 @@
       "moat": "An open, inspectable history of why and how the product evolved compounds across providers and tools. This feature contributes by delivering: work performed outside Mythic updates the inspected state without inventing intent.",
       "delivery": {
         "inputs": "Accepted, versioned outputs of GIT-01.",
-        "outputs": "Work performed outside Mythic updates the inspected state without inventing intent.",
-        "ownership": "Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup."
+        "outputs": "A read-only Rust observer with immutable source snapshots, targeted invalidations and explicit freshness and rename uncertainty.",
+        "ownership": "Own only `crates/mythic-watch/`. Read GIT-01 through its public API. Reserve `handoffs` separately for successor updates."
       },
       "handoff": {
-        "state": "blocked",
+        "state": "ready",
         "kind": "implementation",
         "read_first": [
           "docs/alpha/README.md",
@@ -1076,7 +1076,12 @@
           "docs/alpha/epics/GIT/README.md",
           "docs/alpha/features/GIT-02.md",
           "CONTRIBUTING.md",
-          "src/README.md"
+          "src/README.md",
+          "docs/spec/mythic-format/v0/README.md",
+          "crates/mythic-store/README.md",
+          "crates/mythic-store/src/lib.rs",
+          "crates/mythic-store/fixtures/records.json",
+          "crates/mythic-store/tests/persistence.rs"
         ],
         "prerequisite_artifacts": [
           {
@@ -1086,15 +1091,34 @@
             "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/bda9a8df9cd4fce21618d5df6b5d8f97a4e4cb0a"
           }
         ],
-        "blockers": [
-          "Review source snapshot identity, watcher overflow and rescan behavior, rename ambiguity and the factory scope.",
-          "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
-        ],
-        "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
+        "blockers": [],
+        "authority": "Choose the local watcher and internal snapshot representation. Document how missed events are detected and which renames can be verified. No repository writes by the observer, inferred intent, semantic analysis, storage or schema changes, UI, network or provider calls.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
         "direct_successors": [
           "MAP-01"
-        ]
+        ],
+        "deliverables": [
+          "Create `crates/mythic-watch/Cargo.toml` with a local `[workspace]`, Rust 1.100.1, root-equivalent lints and a path dependency on `mythic-store`. Include a Cargo-generated lockfile and a local `/target/` ignore rule.",
+          "Implement worktree and Git observation in `src/lib.rs`. Put synthetic repositories and fault cases in `tests/observation.rs` and `fixtures/`. Document the snapshot inputs, watcher guarantees, supported filesystems, limits and evidence in `README.md`."
+        ],
+        "steps": [
+          "Claim GIT-02 on current main containing this handoff. Record HEAD and check for drift from planning revision `59d6b1f2b860cd44b87df430fbf9f092e376f867`. Run the input checks below before implementation.",
+          "Observe only approved local roots and paths on a blocking worker. Bound file sizes, entries, queues and rescans. Reject traversal, links and unsafe file types. Handle replacement during reads and unsupported layouts explicitly. Never execute repository hooks, filters or helpers, or follow record references.",
+          "Keep the observed Git ref and commit, index state, worktree paths and exact byte digests distinct from the store ID. Bind each analysis to the immutable observation and its generation. Report affected paths and revisions. Preserve historical results under their original inputs when newer observations arrive.",
+          "Treat events as hints. Invalidate freshness on loss, overflow, races or incomplete reads. Rescan from trusted inputs and recheck changes during the scan before reporting convergence. Bound retries and keep uncertainty visible until reconciliation succeeds."
+        ],
+        "examples": [
+          "Edit `catalog.txt` from `stock > 0` to `stock >= 0` without committing. The source digest changes while HEAD and the storage snapshot stay fixed. Return a delayed result for the old bytes and check it cannot satisfy the new request.",
+          "Move a file with corroborating identity and unchanged bytes. Preserve the verified link and both paths. With two identical candidates and no reliable continuity signal, report ambiguity. A Git similarity score alone cannot establish identity.",
+          "Drop an event during a rescan, then rewrite a local ref. Remain uncertain until a complete stable scan. Keep the original decision UUID and revision even if its source becomes unavailable."
+        ],
+        "verification_commands": [
+          "Run `git rev-parse HEAD:crates/mythic-store HEAD:docs/spec/mythic-format/v0/schema/record.json HEAD:tools/mythic-inspect/examples/partial.json`. Match the accepted store tree below, schema `e55816fe85c8ff0fb8ef4279c77dae732c7ba18a` and test input `e047c7a9abf72cfa755e81b19a7ec8b1e80c3464`. Stop on drift. Run `cargo test --manifest-path crates/mythic-store/Cargo.toml --locked --test persistence` and expect 19 passes.",
+          "After creating the crate, run `cargo fmt --manifest-path crates/mythic-watch/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-watch/Cargo.toml --locked --all-features --all-targets -- -D warnings` and `cargo test --manifest-path crates/mythic-watch/Cargo.toml --locked --all-features`. Require exit 0 on macOS and Linux and record both environments.",
+          "Run `cargo test --manifest-path crates/mythic-watch/Cargo.toml --locked --test observation` in the implementation. Use disposable repositories, fixed local Git commands, isolated configuration, disabled hooks and bounded subprocesses. Exercise real local edits, staged and unstaged differences, rename, rebase, squash and forced local ref movement. Inject overflow, a racing write, link substitution and out-of-order results with deterministic barriers. Compare against an independent scan. Check index bytes, refs and unrelated dirty files before and after each observer operation."
+        ],
+        "decision_limits": "Choose the local watcher and internal snapshot representation. Document how missed events are detected and which renames can be verified. No repository writes by the observer, inferred intent, semantic analysis, storage or schema changes, UI, network or provider calls.",
+        "successor_handoff": "Give MAP-01 the accepted snapshot and invalidation API, rename and uncertainty cases, recovery guarantees, fixtures and platform gaps. Keep MAP-01 blocked for separate review."
       }
     },
     {
@@ -1132,11 +1156,11 @@
       "moat": "An open, inspectable history of why and how the product evolved compounds across providers and tools. This feature contributes by delivering: parallel branches can reconcile product records without silently losing competing decisions.",
       "delivery": {
         "inputs": "Accepted, versioned outputs of GIT-01.",
-        "outputs": "Parallel branches can reconcile product records without silently losing competing decisions.",
-        "ownership": "Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup."
+        "outputs": "A headless Rust library for three-way record reconciliation, explicit resolution and recoverable conflict history.",
+        "ownership": "Own only `crates/mythic-merge/`. Read GIT-01 through its public API. Reserve `handoffs` separately for successor updates."
       },
       "handoff": {
-        "state": "blocked",
+        "state": "ready",
         "kind": "implementation",
         "read_first": [
           "docs/alpha/README.md",
@@ -1145,7 +1169,12 @@
           "docs/alpha/epics/GIT/README.md",
           "docs/alpha/features/GIT-03.md",
           "CONTRIBUTING.md",
-          "src/README.md"
+          "src/README.md",
+          "docs/spec/mythic-format/v0/README.md",
+          "crates/mythic-store/README.md",
+          "crates/mythic-store/src/lib.rs",
+          "crates/mythic-store/fixtures/records.json",
+          "crates/mythic-store/tests/persistence.rs"
         ],
         "prerequisite_artifacts": [
           {
@@ -1155,17 +1184,36 @@
             "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/bda9a8df9cd4fce21618d5df6b5d8f97a4e4cb0a"
           }
         ],
-        "blockers": [
-          "Review logical merge rules, preservation of alternatives, delete/update recovery and the factory scope.",
-          "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
-        ],
-        "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
+        "blockers": [],
+        "authority": "Choose the internal API and demonstrate recovery using the accepted v0 layout and retained Git history. No new portable format, automatic conflict choice, authority from stored claims, source merge, changes to user repositories, UI, network or provider calls.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
         "direct_successors": [
           "RUN-02",
           "ACT-02",
           "ACT-05"
-        ]
+        ],
+        "deliverables": [
+          "Create `crates/mythic-merge/Cargo.toml` with a local `[workspace]`, Rust 1.100.1, root-equivalent lints and a path dependency on `mythic-store`. Include a Cargo-generated lockfile and a local `/target/` ignore rule.",
+          "Implement planning and resolution in `src/lib.rs`. Put synthetic histories and clean clone cases in `tests/reconciliation.rs` and `fixtures/`. Document conflict rules, provenance, recovery, limits and evidence in `README.md`."
+        ],
+        "steps": [
+          "Claim GIT-03 on current main containing this handoff. Record HEAD and check for drift from planning revision `59d6b1f2b860cd44b87df430fbf9f092e376f867`. Run the input checks below before implementation.",
+          "Compare validated base and two branch snapshots by UUID, kind and immutable revision. Use v0 value equality. Preserve all independent additions, supersession links and exact relationship endpoints. Batch numbers, timestamps, commit order and larger revision numbers never break ties.",
+          "Retain both inputs and the common base. Surface divergent payloads, kind changes, competing successors and missing history explicitly. Distinguish an absent record from authorized deletion. Never redirect a link to a different payload under a colliding identity.",
+          "Require a fresh trusted choice bound to the conflicting identities, exact alternative contents and reviewed inputs. Record the actor, basis and result with recoverable alternatives. Recheck authority and inputs before publication. Use only valid v0 additions through `Store::publish`. Keep incompatible histories separate and block publication if provenance or alternatives cannot be preserved."
+        ],
+        "examples": [
+          "Two branches both add batch 002 with different new IDs. Merge the logical additions once. Replaying the same record with equivalent integer spelling adds no history.",
+          "Both sides change the same decision at revision 2 with different text. Keep both versions inspectable, including links that depend on each. Reject an old choice after either input changes. A repeated choice over unchanged inputs must not duplicate history.",
+          "One side loses a base constraint and the other appends a revision referencing it. Preserve the constraint and the update, flag the loss and require review. A clean metadata merge establishes no source or product compatibility."
+        ],
+        "verification_commands": [
+          "Run `git rev-parse HEAD:crates/mythic-store HEAD:docs/spec/mythic-format/v0/schema/record.json HEAD:tools/mythic-inspect/examples/partial.json`. Match the accepted store tree below, schema `e55816fe85c8ff0fb8ef4279c77dae732c7ba18a` and test input `e047c7a9abf72cfa755e81b19a7ec8b1e80c3464`. Stop on drift. Run `cargo test --manifest-path crates/mythic-store/Cargo.toml --locked --test persistence` and expect 19 passes.",
+          "After creating the crate, run `cargo fmt --manifest-path crates/mythic-merge/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-merge/Cargo.toml --locked --all-features --all-targets -- -D warnings` and `cargo test --manifest-path crates/mythic-merge/Cargo.toml --locked --all-features`. Require exit 0 on macOS and Linux and record both environments.",
+          "Run `cargo test --manifest-path crates/mythic-merge/Cargo.toml --locked --test reconciliation` in the implementation. Use disposable repositories, fixed local Git commands, isolated configuration, disabled hooks and bounded subprocesses. Build local branches for the examples. Test stale and denied choices, rebase, repeated reconciliation, capacity exhaustion and interrupted publication. Clone the resolved fixture without local caches or hardlinks. Recover the choice, both alternatives and original endpoints. Compare history before and after replay and verify failed attempts preserve inputs."
+        ],
+        "decision_limits": "Choose the internal API and demonstrate recovery using the accepted v0 layout and retained Git history. No new portable format, automatic conflict choice, authority from stored claims, source merge, changes to user repositories, UI, network or provider calls.",
+        "successor_handoff": "Give RUN-02 the accepted merge and refusal rules, ACT-02 the inspectable alternatives and provenance, and ACT-05 the retained history and replay behavior. Include fixture revisions, commands and remaining blockers for each. Keep all three blocked for separate review."
       }
     },
     {
@@ -5162,7 +5210,7 @@
         "ownership": "Own only `docs/research/change-walkthrough/`. No application changes or provider calls. Reserve handoffs separately for shared metadata."
       },
       "handoff": {
-        "state": "blocked",
+        "state": "ready",
         "kind": "discovery",
         "read_first": [
           "docs/alpha/README.md",
@@ -5173,7 +5221,9 @@
           "CONTRIBUTING.md",
           "src/README.md",
           "docs/research/alpha-evaluation/README.md",
-          "docs/research/interaction-concepts/README.md"
+          "docs/research/interaction-concepts/README.md",
+          "docs/research/interaction-concepts/recordings/compare-c.txt",
+          "At the pinned scheduler revision, read `crates/mythic-scheduler/README.md`, `tests/scheduling.rs` and `src/lib.rs` in that crate, plus `crates/mythic-runtime/src/lib.rs`."
         ],
         "prerequisite_artifacts": [
           {
@@ -5183,14 +5233,35 @@
             "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/b8d6876335ac08626240c6e9016ea55bbcbd5a48"
           }
         ],
-        "blockers": [
-          "Review the pinned example, operator procedure, evidence labels, artifact boundary and decision limits before pickup."
-        ],
-        "authority": "Discovery only. Keep evidence and simulation distinct. No product or UX decisions are delegated.",
-        "completion": "Record each criterion against the exact revision, methods, limitations, failed cases and reviewer acceptance. Keep personal data out of tracked files, issues and the ledger. Update every direct successor with accepted artifacts and remaining blockers without promoting it.",
+        "blockers": [],
+        "authority": "Explore disposable HTML only. Render source and responses as text. Keep responses in memory and publish only approved de-identified notes. No participant outreach, network access from the artifact, provider calls, application edits, policy changes or UX selection.",
+        "completion": "Map AC-01 through AC-06 to the tested revision, evidence, limitations, failures and reviewer acceptance. Keep private responses and identifying data out of tracked files, issues and the ledger.",
         "direct_successors": [
           "UX-03"
-        ]
+        ],
+        "deliverables": [
+          "`docs/research/change-walkthrough/index.html` with a keyboard-operable offline investigation, two alternatives, a prediction before reveal and a reset that clears the session.",
+          "`docs/research/change-walkthrough/README.md` with the input and test manifest, artifact hash, operator script, reproduction steps and approved de-identified findings."
+        ],
+        "steps": [
+          "Claim UX-06 on current main containing the reviewed handoff. Record HEAD and check for drift from planning revision `59d6b1f2b860cd44b87df430fbf9f092e376f867`. Read the host artifact instructions before prototyping.",
+          "Check the inputs below. Revisit the UX-02 comparison recording for C. Keep the inspected result and the selected proposal independently identifiable when the operator moves between them.",
+          "Capture the test name, command, exit, output hash, source blobs and relevant assertions. Label the Rust run as execution against a fake adapter, the displayed result as replay and all proposed changes as simulations. Test output reports pass or fail. Derive intermediate states only from the matching assertions and identify source inferences separately."
+        ],
+        "examples": [
+          "Start with task 3 queued and one slot reserved. The limit fell from two to one, task 1 finished and task 2 lost its connection after a cancellation request. Trace the rejected confirmation to runtime `advance`, then to scheduler `send` and `drain`. The README documents the release rule. The operator’s reason for lowering the limit is unknown.",
+          "Compare holding the slot until confirmed cancellation with releasing it on request. Ask the operator to explain the tradeoff and propose a rule for admitting waiting work. Retain both the choice and the rejected alternative. Early release could admit work while task 2 is still running.",
+          "Ask what happens to task 3 after recovery, confirmation and an identical retry under the pinned rule. Save the prediction before revealing the corresponding assertions. The test checks start order 3, three total starts and one reservation. Ask where the prediction differed and what remains unverified for the proposed rule."
+        ],
+        "verification_commands": [
+          "Run `git rev-parse HEAD:docs/research/interaction-concepts` and match the accepted UX-02 tree below. In a separate clean checkout of `77aaf977690cdc3e7b0abbc6eaf7d5cd1b996e0e`, run `git rev-parse HEAD HEAD^ HEAD:crates/mythic-scheduler`. Match that commit, parent `f60d3310be42c1f38acaec95284e432c531320c3` and tree `d124f6fc94bc5729d1bbd3f28588625553cc6203`. Stop on drift.",
+          "In that checkout run `cargo test --manifest-path crates/mythic-scheduler/Cargo.toml --locked --test scheduling`. Require exit 0 and all 18 passes, including `lowering_limits_preserves_work_until_connected_cancellation_is_confirmed`. Check both sides of recovery against that test. A build error or different result invalidates the replay.",
+          "Open the artifact offline with a consenting operator. Follow the examples by keyboard from observation to source and back from proposal to behavior. Withhold the recovery assertions and outcome until prediction. Record prior exposure and assistance. A rehearsal cannot replace the operator run.",
+          "Revise the proposal after inspection. Try to verify it with the earlier result. Require a visible stale result, the original test revision and no verification of the new draft. Return to the same evidence without losing the new selection or the original prediction. Check that requesting the missing rationale still yields unknown.",
+          "Record environment, focus before and after navigation and updates, accessible names, traps, confusion, failed attempts and recovery. Check reset. Mark skipped checks unmeasured. Replay cannot establish live termination, native accessibility or independent understanding."
+        ],
+        "decision_limits": "Explore disposable HTML only. Render source and responses as text. Keep responses in memory and publish only approved de-identified notes. No participant outreach, network access from the artifact, provider calls, application edits, policy changes or UX selection.",
+        "successor_handoff": "Give UX-03 the accepted walkthrough revision, manifest, operator findings, failed interventions and evidence gaps. Keep it blocked pending the independent UX-08 baseline, comparability check and separate readiness review."
       }
     },
     {

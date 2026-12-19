@@ -100,6 +100,28 @@
       ],
       "paths": ["crates/mythic-store/"]
     },
+    "GIT-02": {
+      "issue": 28,
+      "writes": ["code/source-observation"],
+      "reads": ["code/repository-storage", "contract/portable-format", "code/portable-inspection"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "crates/mythic-watch/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "crates/mythic-watch/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-watch/Cargo.toml", "--locked", "--all-features"]
+      ],
+      "paths": ["crates/mythic-watch/"]
+    },
+    "GIT-03": {
+      "issue": 29,
+      "writes": ["code/metadata-reconciliation"],
+      "reads": ["code/repository-storage", "contract/portable-format", "code/portable-inspection"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "crates/mythic-merge/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "crates/mythic-merge/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-merge/Cargo.toml", "--locked", "--all-features"]
+      ],
+      "paths": ["crates/mythic-merge/"]
+    },
     "SEC-01": {
       "issue": 30,
       "writes": ["contract/authority"],
@@ -203,8 +225,6 @@
     "UX-03": 20,
     "DSK-02": 22,
     "DSK-03": 23,
-    "GIT-02": 28,
-    "GIT-03": 29,
     "RUN-02": 34,
     "RUN-03": 35,
     "RUN-04": 36,
