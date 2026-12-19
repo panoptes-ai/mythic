@@ -62,13 +62,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- MAP-01 needs a separate readiness review and a factory scope for inventory and analysis. GIT-02 observes only approved paths in supported local checkouts.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
 ### Prerequisite artifacts
 
 - FMT-03 v0 [inspector tree](https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac01f396b49bdfafcef9322b73d6587ddfc6addd) at `58d49635ac308aafb9dc6efcd4abd8de5f824adc` received [user acceptance](conductor://workspace?id=bf26eecc-35fb-44f8-8606-0bdec04e8067&session=fb542b50-e0ce-42cf-9f18-04389ae9f05d) on 2026-12-12. Use `mythic-inspect inspect --json -` for a record array or `request` and `offer` for one envelope each. See the [CLI codes](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/b9515cb0567bc75860cbaf8ee7ca13c63b090ed4) and [JSON and text goldens](https://api.github.com/repos/panoptes-ai/mythic/git/trees/24f08b1bcd58cf2b2838b3beca6f8305a552a2eb). Exit 0 includes partial exports, 1 rejects input and 2 signals a usage or operational failure. Keep `unknown_reference` separate from `unavailable_evidence` when importing partial project maps.
-- GIT-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- GIT-02 [observer tree](https://api.github.com/repos/panoptes-ai/mythic/git/trees/f2812725a787ee77c06da9a3f36fa0c75725c5f2) received [user acceptance](conductor://workspace?id=779cbec4-e07a-4f13-93ee-47aad30cdd6b&session=fd7d2bd0-0dce-4a47-b911-3a4893de4f2d) on 2026-12-19. Use [Observer::open and rescan](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/2def54870f1a57432755987a4366e651e221b578) on a blocking worker. Approve paths separately. Analyze captured bytes and compare snapshot handles at use time. Keep results under their original generation. On loss or overflow call `Invalidator::invalidate` and show unknown freshness until a stable rescan. Only matching pinned identity and bytes verify a move. Retain ambiguous candidates. See [limits and platform evidence](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/226c3888d9e3c2f4ecf094db6d687592d46650f2) for polling, detached HEAD and loose local branches. Linked worktrees and packed-only branches remain unsupported. Run `cargo test --manifest-path crates/mythic-watch/Cargo.toml --locked --test observation` for the [20 tests](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/6fd8b11d78bba8304b4dfe3020c8c9813e4f90f2) with the [stock fixture](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/f6de6a8b5a5afd0b1e13069015641f354c48adae).
 
 ### Decision authority
 
