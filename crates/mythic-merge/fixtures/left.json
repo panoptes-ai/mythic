@@ -1,0 +1,27 @@
+[
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+    "revision": 2,
+    "kind": "decision",
+    "text": "Offer in-stock items only.",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-17T10:30:00Z",
+    "sources": []
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "The stock filter implements the inventory proposal.",
+    "classification": "inferred",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-17T10:31:00Z",
+    "sources": [],
+    "subject": { "id": "urn:uuid:00000000-0000-4000-8000-000000000012", "revision": 1 },
+    "predicate": "implements",
+    "object": { "id": "urn:uuid:00000000-0000-4000-8000-000000000001", "revision": 2 }
+  }
+]
