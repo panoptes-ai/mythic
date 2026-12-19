@@ -142,6 +142,14 @@ The handoff covers v0 persistence. External edit detection and conflict
 resolution belong to GIT-02 and GIT-03. Reserve `handoffs` separately
 before recording accepted storage evidence in successors.
 
+[GIT-02](../alpha/features/GIT-02.md) observes external changes read-only in
+`crates/mythic-watch/`. [GIT-03](../alpha/features/GIT-03.md) reconciles
+validated records in `crates/mythic-merge/`. Each owns an isolated Rust
+workspace. Both reserve the store, v0 schema and inspector for reading.
+The store’s persistence suite includes the inspector’s partial export.
+Both workers can run alongside UX-06. Use disposable repositories for Git
+operations and reserve `handoffs` separately for successor updates.
+
 ## Human evaluation and concept studies
 
 UX-05 can document the [approved guided extract](../alpha/evaluation-methods.md)

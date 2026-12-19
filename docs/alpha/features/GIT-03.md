@@ -41,13 +41,13 @@ An open, inspectable history of why and how the product evolved compounds across
 
 **Inputs:** Accepted, versioned outputs of GIT-01.
 
-**Outputs:** Parallel branches can reconcile product records without silently losing competing decisions.
+**Outputs:** A headless Rust library for three-way record reconciliation, explicit resolution and recoverable conflict history.
 
-**Ownership:** Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup.
+**Ownership:** Own only `crates/mythic-merge/`. Read GIT-01 through its public API. Reserve `handoffs` separately for successor updates.
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** implementation
+**Readiness:** ready · **Work type:** implementation
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -60,11 +60,39 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/GIT-03.md
 - CONTRIBUTING.md
 - src/README.md
+- docs/spec/mythic-format/v0/README.md
+- crates/mythic-store/README.md
+- crates/mythic-store/src/lib.rs
+- crates/mythic-store/fixtures/records.json
+- crates/mythic-store/tests/persistence.rs
 
-### Remaining blockers
+### Readiness review
 
-- Review logical merge rules, preservation of alternatives, delete/update recovery and the factory scope.
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+The [maintainer](conductor://workspace?id=daef25a9-117d-43f1-a41b-5881cbf7ee3b&session=1c64c9c9-1e4e-4901-93bd-f1e83d008f9e) approved reconciliation by identity and revision with explicit resolution and retained alternatives. The source and v0 storage rules remain unchanged.
+
+### Owned deliverables
+
+- Create `crates/mythic-merge/Cargo.toml` with a local `[workspace]`, Rust 1.100.1, root-equivalent lints and a path dependency on `mythic-store`. Include a Cargo-generated lockfile and a local `/target/` ignore rule.
+- Implement planning and resolution in `src/lib.rs`. Put synthetic histories and clean clone cases in `tests/reconciliation.rs` and `fixtures/`. Document conflict rules, provenance, recovery, limits and evidence in `README.md`.
+
+### Startup steps
+
+- Claim GIT-03 on current main containing this handoff. Record HEAD and check for drift from planning revision `59d6b1f2b860cd44b87df430fbf9f092e376f867`. Run the input checks below before implementation.
+- Compare validated base and two branch snapshots by UUID, kind and immutable revision. Use v0 value equality. Preserve all independent additions, supersession links and exact relationship endpoints. Batch numbers, timestamps, commit order and larger revision numbers never break ties.
+- Retain both inputs and the common base. Surface divergent payloads, kind changes, competing successors and missing history explicitly. Distinguish an absent record from authorized deletion. Never redirect a link to a different payload under a colliding identity.
+- Require a fresh trusted choice bound to the conflicting identities, exact alternative contents and reviewed inputs. Record the actor, basis and result with recoverable alternatives. Recheck authority and inputs before publication. Use only valid v0 additions through `Store::publish`. Keep incompatible histories separate and block publication if provenance or alternatives cannot be preserved.
+
+### Behavior examples
+
+- Two branches both add batch 002 with different new IDs. Merge the logical additions once. Replaying the same record with equivalent integer spelling adds no history.
+- Both sides change the same decision at revision 2 with different text. Keep both versions inspectable, including links that depend on each. Reject an old choice after either input changes. A repeated choice over unchanged inputs must not duplicate history.
+- One side loses a base constraint and the other appends a revision referencing it. Preserve the constraint and the update, flag the loss and require review. A clean metadata merge establishes no source or product compatibility.
+
+### Verification commands and procedures
+
+- Run `git rev-parse HEAD:crates/mythic-store HEAD:docs/spec/mythic-format/v0/schema/record.json HEAD:tools/mythic-inspect/examples/partial.json`. Match the accepted store tree below, schema `e55816fe85c8ff0fb8ef4279c77dae732c7ba18a` and test input `e047c7a9abf72cfa755e81b19a7ec8b1e80c3464`. Stop on drift. Run `cargo test --manifest-path crates/mythic-store/Cargo.toml --locked --test persistence` and expect 19 passes.
+- After creating the crate, run `cargo fmt --manifest-path crates/mythic-merge/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-merge/Cargo.toml --locked --all-features --all-targets -- -D warnings` and `cargo test --manifest-path crates/mythic-merge/Cargo.toml --locked --all-features`. Require exit 0 on macOS and Linux and record both environments.
+- Run `cargo test --manifest-path crates/mythic-merge/Cargo.toml --locked --test reconciliation` in the implementation. Use disposable repositories, fixed local Git commands, isolated configuration, disabled hooks and bounded subprocesses. Build local branches for the examples. Test stale and denied choices, rebase, repeated reconciliation, capacity exhaustion and interrupted publication. Clone the resolved fixture without local caches or hardlinks. Recover the choice, both alternatives and original endpoints. Compare history before and after replay and verify failed attempts preserve inputs.
 
 ### Prerequisite artifacts
 
@@ -72,12 +100,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+Choose the internal API and demonstrate recovery using the accepted v0 layout and retained Git history. No new portable format, automatic conflict choice, authority from stored claims, source merge, changes to user repositories, UI, network or provider calls.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Give RUN-02 the accepted merge and refusal rules, ACT-02 the inspectable alternatives and provenance, and ACT-05 the retained history and replay behavior. Include fixture revisions, commands and remaining blockers for each. Keep all three blocked for separate review.
 
 Direct successors: RUN-02, ACT-02, ACT-05
 

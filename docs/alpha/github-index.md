@@ -31,8 +31,8 @@
 | FMT-02 | feature | [#25 — FMT-02: Define the provider-neutral execution contract](https://github.com/panoptes-ai/mythic/issues/25) | FMT | blocked |
 | FMT-03 | feature | [#26 — FMT-03: Validate and inspect portable records outside the app](https://github.com/panoptes-ai/mythic/issues/26) | FMT | ready |
 | GIT-01 | feature | [#27 — GIT-01: Persist portable records in the repository with stable Git references](https://github.com/panoptes-ai/mythic/issues/27) | GIT | ready |
-| GIT-02 | feature | [#28 — GIT-02: Detect external edits and maintain revision-specific evidence](https://github.com/panoptes-ai/mythic/issues/28) | GIT | blocked |
-| GIT-03 | feature | [#29 — GIT-03: Merge concurrent metadata and preserve recoverable conflicts](https://github.com/panoptes-ai/mythic/issues/29) | GIT | blocked |
+| GIT-02 | feature | [#28 — GIT-02: Detect external edits and maintain revision-specific evidence](https://github.com/panoptes-ai/mythic/issues/28) | GIT | ready |
+| GIT-03 | feature | [#29 — GIT-03: Merge concurrent metadata and preserve recoverable conflicts](https://github.com/panoptes-ai/mythic/issues/29) | GIT | ready |
 | SEC-01 | feature | [#30 — SEC-01: Define authority policy and its local enforcement boundary](https://github.com/panoptes-ai/mythic/issues/30) | SEC | ready |
 | SEC-02 | feature | [#31 — SEC-02: Enforce local process and filesystem execution boundaries](https://github.com/panoptes-ai/mythic/issues/31) | SEC | ready |
 | SEC-03 | feature | [#32 — SEC-03: Record auditable operations and verify integrity boundaries](https://github.com/panoptes-ai/mythic/issues/32) | SEC | ready |
@@ -74,6 +74,6 @@
 | FMT-04 | feature | [#69 — FMT-04: Migrate portable record versions safely](https://github.com/panoptes-ai/mythic/issues/69) | FMT | ready |
 | ACT-07 | feature | [#70 — ACT-07: Annotate experienced alternatives with state and revision context](https://github.com/panoptes-ai/mythic/issues/70) | ACT | blocked |
 | UX-05 | feature | [#112 — UX-05: Document the guided HTML change review](https://github.com/panoptes-ai/mythic/issues/112) | UX | ready |
-| UX-06 | feature | [#113 — UX-06: Demonstrate the Mythic experience on a real product change](https://github.com/panoptes-ai/mythic/issues/113) | UX | blocked |
+| UX-06 | feature | [#113 — UX-06: Demonstrate the Mythic experience on a real product change](https://github.com/panoptes-ai/mythic/issues/113) | UX | ready |
 | UX-07 | feature | [#114 — UX-07: Measure compounding understanding across successive changes](https://github.com/panoptes-ai/mythic/issues/114) | UX | blocked |
 | UX-08 | feature | [#118 — UX-08: Establish the independent terminal and editor baseline](https://github.com/panoptes-ai/mythic/issues/118) | UX | blocked |
