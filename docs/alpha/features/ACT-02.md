@@ -64,13 +64,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- ACT-01, ACT-06 and ACT-07 remain pending. Review partial selection, subjective judgment and the interaction design separately.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
 ### Prerequisite artifacts
 
 - ACT-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- GIT-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- GIT-03 received [user acceptance](conductor://workspace?id=78affd79-a792-4074-b0e7-21005761dd92&session=2342997d-9232-4ad1-86bf-abf5fad4c863) at `86a58280f60a00a40906f7a67d8b80247fb340e6` for the [reconciliation library](https://api.github.com/repos/panoptes-ai/mythic/git/trees/be0bdf5de3c82360ea2048b0374aa51a2c749b68). See the [Rust API](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/5c27277efe77472ec06159c3e45df2083abd443d) and [recovery rules](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/dda23a0db8383a2e63106c5cf2a8e738857b65cb). Use `Plan::conflicts` and `Plan::alternatives` to inspect the original values and `Proposal::additions` to review the chosen records. `Choice` covers the entire disputed set. Keep each alternative and its dependent links in the retained histories. The recorded actor and rationale confer no authority or global preference. Run `cargo test --manifest-path crates/mythic-merge/Cargo.toml --locked --test reconciliation` for the [18 cases](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/3db65eaf382756b11f184c94d4d7f9b4573f81ef) with the [branch fixtures](https://api.github.com/repos/panoptes-ai/mythic/git/trees/419e53daa7bd9d7caf5243ba7a00a518f3bbfdad).
 - ACT-06: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - ACT-07: pending accepted artifact, interface, and revision; issue closure is insufficient.
 

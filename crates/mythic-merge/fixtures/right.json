@@ -1,0 +1,27 @@
+[
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+    "revision": 2,
+    "kind": "decision",
+    "text": "Offer preorders with a confirmed delivery date.",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-17T11:00:00Z",
+    "sources": []
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "The date picker implements the preorder proposal.",
+    "classification": "inferred",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-17T11:01:00Z",
+    "sources": [],
+    "subject": { "id": "urn:uuid:00000000-0000-4000-8000-000000000013", "revision": 1 },
+    "predicate": "implements",
+    "object": { "id": "urn:uuid:00000000-0000-4000-8000-000000000001", "revision": 2 }
+  }
+]
