@@ -340,7 +340,8 @@
           "CONTRIBUTING.md",
           "src/README.md",
           "docs/alpha/evaluation-methods.md",
-          "docs/research/interaction-concepts/README.md"
+          "docs/research/interaction-concepts/README.md",
+          "docs/research/change-walkthrough/README.md"
         ],
         "prerequisite_artifacts": [
           {
@@ -351,9 +352,9 @@
           },
           {
             "feature": "UX-06",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:a478120142804a7b361c0405918d6d0f2cafb198",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/a478120142804a7b361c0405918d6d0f2cafb198"
           },
           {
             "feature": "UX-08",
@@ -363,7 +364,6 @@
           }
         ],
         "blockers": [
-          "UX-06 must supply the accepted walkthrough findings, failed interventions and evidence gaps. Compare with UX-02 without scoring missing predictions or inferring understanding from completion.",
           "UX-08 must supply the accepted independent terminal baseline. Check comparability before selecting a direction. Record a revised experiment if the evidence is insufficient.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
