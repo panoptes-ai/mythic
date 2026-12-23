@@ -308,10 +308,28 @@ fn repository_readers_can_join_the_walkthrough_but_exclude_input_writers() -> Re
 }
 
 #[test]
+fn workspace_and_inventory_can_be_claimed_together() -> Result<()> {
+    let (policy, features) = fixtures();
+    let rows = project_rows(&policy);
+    let mut state = State::default();
+    for (id, issue) in [("RUN-02", 34), ("MAP-01", 41)] {
+        let updates = mythic_factory::project::plan(&policy, &features, &state, &rows)?;
+        assert!(
+            updates.iter().any(|u| u.issue == issue && u.to == "Ready"),
+            "{id}"
+        );
+        claim(&mut state, id, id);
+    }
+    state.validate()
+}
+
+#[test]
 fn headless_workers_only_own_their_library() {
     let (policy, _) = fixtures();
     for (id, directory) in [
         ("RUN-01", "crates/mythic-runtime/"),
+        ("RUN-02", "crates/mythic-workspace/"),
+        ("MAP-01", "crates/mythic-inventory/"),
         ("MAP-04", "crates/mythic-decisions/"),
         ("SEC-06", "crates/mythic-context/"),
         ("GIT-01", "crates/mythic-store/"),
@@ -323,10 +341,23 @@ fn headless_workers_only_own_their_library() {
 }
 
 #[test]
+fn inventory_excludes_writers_of_observation_and_inspection_inputs() {
+    let (policy, _) = fixtures();
+    let scope = &policy.features["MAP-01"].scope;
+    for writer in ["GIT-02", "GIT-01", "FMT-03", "FMT-01", "FMT-02"] {
+        assert!(scope.conflicts(&policy.features[writer].scope), "{writer}");
+    }
+}
+
+#[test]
 fn headless_workers_exclude_writers_of_contracts_and_test_inputs() {
     let (policy, _) = fixtures();
     for (id, writers) in [
         ("RUN-01", &["SEC-02", "SEC-03"][..]),
+        (
+            "RUN-02",
+            &["RUN-01", "GIT-03", "GIT-01", "SEC-02", "SEC-03", "FMT-01"],
+        ),
         ("MAP-04", &["FMT-01", "FMT-03", "SEC-03"]),
         ("SEC-06", &["SEC-04"]),
     ] {
@@ -1226,8 +1257,8 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
             .collect::<Vec<_>>(),
         [
             "CDX-01", "CLD-01", "DSK-01", "FMT-01", "FMT-02", "FMT-03", "FMT-04", "GIT-01",
-            "GIT-02", "GIT-03", "MAP-04", "RUN-01", "RUN-06", "SEC-01", "SEC-02", "SEC-03",
-            "SEC-04", "SEC-06", "UX-01", "UX-02", "UX-05", "UX-06"
+            "GIT-02", "GIT-03", "MAP-01", "MAP-04", "RUN-01", "RUN-02", "RUN-06", "SEC-01",
+            "SEC-02", "SEC-03", "SEC-04", "SEC-06", "UX-01", "UX-02", "UX-05", "UX-06"
         ]
     );
     // Give the fake Project the expected starting state for all mapped issues.

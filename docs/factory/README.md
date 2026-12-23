@@ -150,6 +150,23 @@ The store’s persistence suite includes the inspector’s partial export.
 Both workers can run alongside UX-06. Use disposable repositories for Git
 operations and reserve `handoffs` separately for successor updates.
 
+## Task workspaces and project inventory
+
+[RUN-02](../alpha/features/RUN-02.md) and [MAP-01](../alpha/features/MAP-01.md)
+can run concurrently in separate worktrees. Each owns an isolated Rust
+library with its own manifest, lockfile, fixtures and evidence. Both read
+the store and the v0 format and execution contracts.
+
+| Feature | Owned directory | Additional read reservations |
+| --- | --- | --- |
+| RUN-02 | `crates/mythic-workspace/` | Task lifecycle, authority, enforcement, audit and metadata reconciliation |
+| MAP-01 | `crates/mythic-inventory/` | Source observation and portable inspection |
+
+Use disposable local repositories. RUN-02 tests integration against a
+host-controlled target. MAP-01 inspects approved inputs read-only. Neither
+worker needs the other’s proposed API or permission to run project code.
+Reserve `handoffs` separately, one worker at a time, for successor updates.
+
 ## Human evaluation and concept studies
 
 UX-05 can document the [approved guided extract](../alpha/evaluation-methods.md)

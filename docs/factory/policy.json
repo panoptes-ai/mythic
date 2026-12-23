@@ -173,6 +173,17 @@
       ],
       "paths": ["crates/mythic-runtime/"]
     },
+    "RUN-02": {
+      "issue": 34,
+      "writes": ["code/task-workspaces"],
+      "reads": ["code/task-lifecycle", "code/metadata-reconciliation", "code/repository-storage", "code/enforcement", "code/audit", "contract/execution", "contract/authority", "contract/portable-format"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "crates/mythic-workspace/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "crates/mythic-workspace/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-workspace/Cargo.toml", "--locked", "--all-features"]
+      ],
+      "paths": ["crates/mythic-workspace/"]
+    },
     "RUN-06": {
       "issue": 68,
       "writes": ["code/task-scheduling"],
@@ -183,6 +194,17 @@
         ["cargo", "test", "--manifest-path", "crates/mythic-scheduler/Cargo.toml", "--locked", "--all-features"]
       ],
       "paths": ["crates/mythic-scheduler/"]
+    },
+    "MAP-01": {
+      "issue": 41,
+      "writes": ["code/project-inventory"],
+      "reads": ["code/source-observation", "code/repository-storage", "code/portable-inspection", "contract/portable-format", "contract/execution"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "crates/mythic-inventory/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "crates/mythic-inventory/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-inventory/Cargo.toml", "--locked", "--all-features"]
+      ],
+      "paths": ["crates/mythic-inventory/"]
     },
     "MAP-04": {
       "issue": 56,
@@ -225,12 +247,10 @@
     "UX-03": 20,
     "DSK-02": 22,
     "DSK-03": 23,
-    "RUN-02": 34,
     "RUN-03": 35,
     "RUN-04": 36,
     "CDX-02": 38,
     "CLD-02": 40,
-    "MAP-01": 41,
     "MAP-02": 42,
     "MAP-03": 43,
     "ACT-01": 44,

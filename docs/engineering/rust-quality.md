@@ -44,7 +44,8 @@ library doctests.
 The [security libraries](../factory/README.md#security-implementations),
 [runtime, decision and context libraries](../factory/README.md#parallel-headless-libraries),
 [scheduler and migration tool](../factory/README.md#scheduling-and-migration),
-and [repository storage, observation and merge libraries](../factory/README.md#repository-storage)
+[repository storage, observation and merge libraries](../factory/README.md#repository-storage),
+and [task workspace and inventory libraries](../factory/README.md#task-workspaces-and-project-inventory)
 use independent workspaces. Each manifest triggers its checks as soon as it exists.
 Register new isolated manifests and library doctests in the runner when adding them.
 
