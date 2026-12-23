@@ -184,6 +184,28 @@
       ],
       "paths": ["crates/mythic-workspace/"]
     },
+    "RUN-03": {
+      "issue": 35,
+      "writes": ["code/task-cancellation"],
+      "reads": ["code/task-workspaces", "code/task-lifecycle", "code/metadata-reconciliation", "code/repository-storage", "code/enforcement", "code/audit", "contract/execution", "contract/authority", "contract/portable-format"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "crates/mythic-cancellation/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "crates/mythic-cancellation/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-cancellation/Cargo.toml", "--locked", "--all-features"]
+      ],
+      "paths": ["crates/mythic-cancellation/"]
+    },
+    "RUN-05": {
+      "issue": 67,
+      "writes": ["code/task-recovery"],
+      "reads": ["code/task-workspaces", "code/task-lifecycle", "code/metadata-reconciliation", "code/repository-storage", "code/enforcement", "code/audit", "contract/execution", "contract/authority", "contract/portable-format"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "crates/mythic-recovery/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "crates/mythic-recovery/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-recovery/Cargo.toml", "--locked", "--all-features"]
+      ],
+      "paths": ["crates/mythic-recovery/"]
+    },
     "RUN-06": {
       "issue": 68,
       "writes": ["code/task-scheduling"],
@@ -217,6 +239,17 @@
       ],
       "paths": ["crates/mythic-decisions/"]
     },
+    "MAP-05": {
+      "issue": 57,
+      "writes": ["contract/semantic-relationships"],
+      "reads": ["code/project-inventory", "code/source-observation", "code/repository-storage", "code/portable-inspection", "contract/portable-format", "contract/execution"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "crates/mythic-relationships/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "crates/mythic-relationships/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-relationships/Cargo.toml", "--locked", "--all-features"]
+      ],
+      "paths": ["crates/mythic-relationships/"]
+    },
     "SEC-06": {
       "issue": 64,
       "writes": ["code/provider-context"],
@@ -247,7 +280,6 @@
     "UX-03": 20,
     "DSK-02": 22,
     "DSK-03": 23,
-    "RUN-03": 35,
     "RUN-04": 36,
     "CDX-02": 38,
     "CLD-02": 40,
@@ -264,7 +296,6 @@
     "REL-03": 52,
     "REL-04": 53,
     "UX-04": 55,
-    "MAP-05": 57,
     "MAP-06": 58,
     "ACT-04": 59,
     "ACT-05": 60,
@@ -272,7 +303,6 @@
     "SEC-05": 63,
     "MAP-07": 65,
     "MAP-08": 66,
-    "RUN-05": 67,
     "ACT-07": 70
   },
   "additional_scopes": {

@@ -1774,7 +1774,7 @@
         "ownership": "Own cancellation and actual process termination. RUN-05 owns restart; RUN-06 owns scheduling limits."
       },
       "handoff": {
-        "state": "blocked",
+        "state": "ready",
         "kind": "implementation",
         "read_first": [
           "docs/alpha/README.md",
@@ -1783,7 +1783,13 @@
           "docs/alpha/epics/RUN/README.md",
           "docs/alpha/features/RUN-03.md",
           "CONTRIBUTING.md",
-          "src/README.md"
+          "src/README.md",
+          "crates/mythic-workspace/README.md",
+          "crates/mythic-workspace/src/lib.rs",
+          "crates/mythic-workspace/tests/isolation.rs",
+          "crates/mythic-runtime/README.md",
+          "crates/mythic-enforcement/README.md",
+          "docs/spec/mythic-execution/v0/README.md"
         ],
         "prerequisite_artifacts": [
           {
@@ -1793,11 +1799,8 @@
             "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/0cc2e9a61a40546f69245337814e61fb37163f40"
           }
         ],
-        "blockers": [
-          "Review native process identity, confirmed termination, escalation, revocation and partial cleanup. RUN-02 supplies no process control. A separate factory scope is required.",
-          "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
-        ],
-        "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
+        "blockers": [],
+        "authority": "Choose internal types, native ownership mechanisms and bounded escalation timing. Document the supported process topology and gaps. No general command launcher, repository execution, provider access, policy changes, restart, scheduling, rollback or UI. Leave predecessors unchanged.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
         "direct_successors": [
           "CDX-02",
@@ -1807,7 +1810,31 @@
           "ACT-05",
           "ACT-06",
           "SEC-05"
-        ]
+        ],
+        "decision_limits": "Choose internal types, native ownership mechanisms and bounded escalation timing. Document the supported process topology and gaps. No general command launcher, repository execution, provider access, policy changes, restart, scheduling, rollback or UI. Leave predecessors unchanged.",
+        "deliverables": [
+          "Create `crates/mythic-cancellation/Cargo.toml` with a local `[workspace]`, Rust 1.100.1 and root-equivalent lints. Include a Cargo-generated lockfile and a local `/target/` ignore rule.",
+          "Implement live cancellation, escalation and termination evidence in `src/lib.rs` and internal modules. Keep synthetic inputs in `fixtures/`, integration cases in `tests/termination.rs` and limits, recovery and AC evidence in `README.md` within that crate."
+        ],
+        "steps": [
+          "Claim RUN-03 on current main containing this handoff. Record HEAD and check for drift from planning revision `b35e14dfebc7ccb09a68eaf29688b8a50481437d`. Run the prerequisite checks before implementation.",
+          "Use the authenticated host's RUN-02 `Job` with its complete `binding` and exact `operation` revision. Distinguish each launch of the same job. A PID, path, branch or stored claim alone cannot identify a live process. Keep process evidence internal to this crate. Neither runtime ticket requires the other's proposed API.",
+          "On a blocking worker, supervise only trusted test helpers in private disposable directories. Pin ownership from launch through exit. Bound descendants, runtime, output and inherited resources. Use fixed executables and arguments with a clean environment. Arrange independent teardown even on fixture failure.",
+          "Record request, acknowledgment, escalation, observed exit and cleanup separately. Make repeated cancellation idempotent. Recheck current host authority and exclusive ownership after waits and before each effect. Do not act on a numeric identifier that could have been reassigned.",
+          "Confirm the whole owned tree has stopped and reap owned children. Keep unverified descendants, lost custody or unsupported platform guarantees explicit. Preserve earlier effects. Report stopping or unknown when the harness disconnects without proof.",
+          "Only after confirmed quiescence and explicit disposition may the host call `Project::cleanup`. Check both `Effect::Remove` approvals independently. Preserve changed work and report `remaining()` on partial failure."
+        ],
+        "examples": [
+          "Cancel one of two active trees twice. Only the selected tree stops. A late duplicate changes neither the surviving task nor cleanup history.",
+          "A parent acknowledges and exits but a child ignores the request. Escalate within the authorized bound and require independent confirmation of child exit. A timeout alone leaves termination unknown.",
+          "Substitute process identity or revoke approval at a barrier before escalation. Issue no signal against the replacement. Preserve a user edit made before removal."
+        ],
+        "verification_commands": [
+          "Run `git rev-parse HEAD:crates/mythic-workspace`. Match the accepted tree below and stop on drift. Run `cargo test --manifest-path crates/mythic-workspace/Cargo.toml --locked --all-features`. Expect two unit and 24 integration cases to pass with local Git.",
+          "After creating the crate, run `cargo fmt --manifest-path crates/mythic-cancellation/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-cancellation/Cargo.toml --locked --all-features --all-targets -- -D warnings`, `cargo build --manifest-path crates/mythic-cancellation/Cargo.toml --locked --all-features` and `cargo test --manifest-path crates/mythic-cancellation/Cargo.toml --locked --all-features`. Require exit 0 on macOS and Linux. Record both environments.",
+          "Run `cargo test --manifest-path crates/mythic-cancellation/Cargo.toml --locked --test termination` in the implementation. Use a bounded test-only Rust helper under `src/bin/` or `tests/` with explicit readiness barriers. Independently observe live and stopped descendants and an unrelated survivor. Exercise disconnect, duplicate requests, parent-first exit, escalation, revoked authority, cleanup interruption and deterministic PID reuse without targeting unrelated OS processes. Record real platform evidence separately from simulations."
+        ],
+        "successor_handoff": "Give CDX-02 and CLD-02 the cancellation and disconnect evidence, ACT-03 and ACT-06 the cleanup rules, CFG-02 the escalation limits, ACT-05 the boundary between stopping and compensation, and SEC-05 the authority rechecks and revocation cases. Include accepted revisions, commands and remaining blockers for each. Reserve `handoffs` before editing shared metadata. Keep successors blocked for separate review."
       }
     },
     {
@@ -3846,7 +3873,7 @@
         "ownership": "Own the semantic domain contract only. MAP-07 owns derivation; MAP-08 owns UI correction/navigation; MAP-06 owns observation correlation."
       },
       "handoff": {
-        "state": "blocked",
+        "state": "ready",
         "kind": "implementation",
         "read_first": [
           "docs/alpha/README.md",
@@ -3855,7 +3882,16 @@
           "docs/alpha/epics/MAP/README.md",
           "docs/alpha/features/MAP-05.md",
           "CONTRIBUTING.md",
-          "src/README.md"
+          "src/README.md",
+          "crates/mythic-inventory/README.md",
+          "crates/mythic-inventory/src/lib.rs",
+          "crates/mythic-inventory/src/analysis.rs",
+          "crates/mythic-inventory/tests/inventory.rs",
+          "docs/spec/mythic-format/v0/README.md",
+          "docs/spec/mythic-format/v0/schema/record.json",
+          "tools/mythic-inspect/README.md",
+          "tools/mythic-inspect/examples/partial.json",
+          "tools/mythic-inspect/tests/golden/partial.json"
         ],
         "prerequisite_artifacts": [
           {
@@ -3871,18 +3907,38 @@
             "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ac01f396b49bdfafcef9322b73d6587ddfc6addd"
           }
         ],
-        "blockers": [
-          "Review relationship vocabulary, evidence requirements, portable identity and conflict fixtures. Inventory supplies no semantic contract. A separate factory scope is required.",
-          "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
-        ],
-        "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
+        "blockers": [],
+        "authority": "Choose internal Rust types, domain vocabulary, validation diagnostics and fixture encoding. Record consequential domain decisions for acceptance. No new store, v0 extensions, source analyzer, runtime observation, provider access, UI or changes to predecessors.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
         "direct_successors": [
           "MAP-02",
           "MAP-06",
           "MAP-07",
           "MAP-08"
-        ]
+        ],
+        "decision_limits": "Choose internal Rust types, domain vocabulary, validation diagnostics and fixture encoding. Record consequential domain decisions for acceptance. No new store, v0 extensions, source analyzer, runtime observation, provider access, UI or changes to predecessors.",
+        "deliverables": [
+          "Create `crates/mythic-relationships/Cargo.toml` with a local `[workspace]`, Rust 1.100.1 and root-equivalent lints. Include a Cargo-generated lockfile and a local `/target/` ignore rule.",
+          "Implement the versioned relationship contract and structured validation in `src/lib.rs` and internal modules. Keep synthetic inputs in `fixtures/`, integration cases in `tests/relationships.rs` and limits, recovery and AC evidence in `README.md` within that crate."
+        ],
+        "steps": [
+          "Claim MAP-05 on current main containing this handoff. Record HEAD and check for drift from planning revision `b35e14dfebc7ccb09a68eaf29688b8a50481437d`. Run the prerequisite checks before implementation.",
+          "Model responsibility ownership, data movement, interfaces and decision authority across component, application and system boundaries. Reuse FMT identity and immutable revision references for endpoints, assertions, evidence and supersession. Keep domain details separate from v0 wire fields. Document what a v0 export can preserve and reject unsupported projections.",
+          "Validate MAP-01 `Span` paths and nonempty byte ranges against exact approved input bytes, digest and report revision. Require current evidence for current claims. Retain historical claims at their inspected revision. Never follow an opaque reference or infer moves from equal digests.",
+          "Separate authorship, derivation rule, confidence, observation evidence and adoption. Preserve human groupings and corrections alongside competing inferences. Represent supersession without rewriting provenance. An assertion about authority grants no permission.",
+          "Bound input sizes, nesting, traversal and diagnostics. Return structured errors for ambiguous identity, dangling anchors and incompatible endpoints. Distinguish unresolved references in partial exports from unavailable or redacted evidence. Do not use source text or private paths in errors."
+        ],
+        "examples": [
+          "A human groups two components into an application and corrects an inferred owner. Keep both interpretations, their exact sources and the correction history. Replaying an identical revision adds no duplicate.",
+          "A literal include can support an inference. Reject an observed runtime flow based solely on that include. Keep an independently evidenced flow distinct from decision authority.",
+          "Two packages have identical files. A mismatched path, stale digest, invalid byte range or divergent payload for one identity and revision cannot silently resolve to either file."
+        ],
+        "verification_commands": [
+          "Run `git rev-parse HEAD:crates/mythic-inventory HEAD:tools/mythic-inspect`. Match both accepted trees below and stop on drift. Run `cargo test --manifest-path crates/mythic-inventory/Cargo.toml --locked --test inventory` and `cargo test --manifest-path tools/mythic-inspect/Cargo.toml --locked --all-features`. Expect 24 macOS or 25 Linux inventory passes and nine inspector passes.",
+          "After creating the crate, run `cargo fmt --manifest-path crates/mythic-relationships/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-relationships/Cargo.toml --locked --all-features --all-targets -- -D warnings`, `cargo build --manifest-path crates/mythic-relationships/Cargo.toml --locked --all-features` and `cargo test --manifest-path crates/mythic-relationships/Cargo.toml --locked --all-features`. Require exit 0 on macOS and Linux. Record both environments.",
+          "Run `cargo test --manifest-path crates/mythic-relationships/Cargo.toml --locked --test relationships` in the implementation. Round-trip hand-authored positive and negative fixtures for all relationship categories, boundaries, evidence, corrections, conflicts and supersession. Include a valid v0 record array at `fixtures/records.json`. Run `cargo run --manifest-path tools/mythic-inspect/Cargo.toml --locked -- inspect --json - < crates/mythic-relationships/fixtures/records.json` and expect exit 0. Verify domain failures separately even when the v0 records pass."
+        ],
+        "successor_handoff": "Give MAP-02 exact evidence links, MAP-06 the observation requirements, MAP-07 the derivation and invalid anchor cases, and MAP-08 the competing interpretation and correction fixtures. Include accepted revisions, commands and remaining blockers for each. Reserve `handoffs` before editing shared metadata. Keep successors blocked for separate review."
       }
     },
     {
@@ -4790,7 +4846,7 @@
         "ownership": "Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup."
       },
       "handoff": {
-        "state": "blocked",
+        "state": "ready",
         "kind": "implementation",
         "read_first": [
           "docs/alpha/README.md",
@@ -4799,7 +4855,16 @@
           "docs/alpha/epics/RUN/README.md",
           "docs/alpha/features/RUN-05.md",
           "CONTRIBUTING.md",
-          "src/README.md"
+          "src/README.md",
+          "crates/mythic-workspace/README.md",
+          "crates/mythic-workspace/src/lib.rs",
+          "crates/mythic-workspace/tests/isolation.rs",
+          "crates/mythic-runtime/README.md",
+          "crates/mythic-enforcement/README.md",
+          "docs/spec/mythic-execution/v0/README.md",
+          "crates/mythic-audit/README.md",
+          "crates/mythic-audit/src/lib.rs",
+          "crates/mythic-audit/tests/history.rs"
         ],
         "prerequisite_artifacts": [
           {
@@ -4815,17 +4880,38 @@
             "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/87cbc334d6ee5f73d9ae72a7e03067d6abf30af0"
           }
         ],
-        "blockers": [
-          "Review durable checkpoints, process identity, uncertain ref updates and restart authority. RUN-02 retains Git history but has no restart protocol. A separate factory scope is required.",
-          "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
-        ],
-        "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
+        "blockers": [],
+        "authority": "Choose a private checkpoint representation, persistence protocol and test harness within accepted contracts. Bound helper lifetimes, environment and output. No real provider access, arbitrary dispatch, automatic replay, production signalling, publication, cleanup, new portable schema or UI. Leave predecessors unchanged.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
         "direct_successors": [
           "CDX-02",
           "CLD-02",
           "REL-02"
-        ]
+        ],
+        "decision_limits": "Choose a private checkpoint representation, persistence protocol and test harness within accepted contracts. Bound helper lifetimes, environment and output. No real provider access, arbitrary dispatch, automatic replay, production signalling, publication, cleanup, new portable schema or UI. Leave predecessors unchanged.",
+        "deliverables": [
+          "Create `crates/mythic-recovery/Cargo.toml` with a local `[workspace]`, Rust 1.100.1 and root-equivalent lints. Include a Cargo-generated lockfile and a local `/target/` ignore rule.",
+          "Implement durable checkpoints and restart reconciliation in `src/lib.rs` and internal modules. Keep synthetic inputs in `fixtures/`, integration cases in `tests/restart.rs` and limits, recovery and AC evidence in `README.md` within that crate."
+        ],
+        "steps": [
+          "Claim RUN-05 on current main containing this handoff. Record HEAD and check for drift from planning revision `b35e14dfebc7ccb09a68eaf29688b8a50481437d`. Run the prerequisite checks before implementation.",
+          "Use the authenticated host's RUN-02 `Job` with its complete `binding` and exact `operation` revision. Distinguish each launch of the same job. A PID, path, branch or stored claim alone cannot identify a live process. Keep process evidence internal to this crate. Neither runtime ticket requires the other's proposed API.",
+          "On a blocking worker, persist bounded, versioned recovery data in a private host-controlled location outside the checkout. Pin filesystem handles, reject aliases and unsafe links, serialize competing writers and detect stale or torn updates. Keep secrets, executable instructions and raw transcripts out of storage and errors.",
+          "Record pending effects before dispatch and separate confirmed outcomes from unknowns. Retain the whole SEC-03 checkpoint independently and in order. Reopen `History` and use `verify` against the trusted anchor. Preserve unanchored frames. Never infer success from an audit entry alone.",
+          "Reconcile RUN-02 `Receipt` and `Inputs` with independently supplied target history, both parents and retained task ref. Keep exact base, candidate, operation and result revisions. On uncertain publication inspect evidence read-only. Never republish, rerun or clean up from persisted data.",
+          "Recheck current authority, ownership and negotiated resume support after waits and at reattachment. Require fresh matching process and provider session evidence for the same launch. Distinguish live, finished, interrupted, unsupported resume and unknown. Record a gap rather than silently creating a replacement task."
+        ],
+        "examples": [
+          "Restart the host while a synthetic provider remains alive. Only the matching, authorized session can reattach. Reused PID, different session, lost ownership or unsupported resume results in no attachment or new launch.",
+          "Interrupt after a counted effect but before retaining its checkpoint. Two restarts keep the outcome unknown and the effect count at one.",
+          "A completed publication retains its exact candidate and operation history. A loose object without matching ref evidence cannot prove publication. Leave an unrelated dirty worktree untouched."
+        ],
+        "verification_commands": [
+          "Run `git rev-parse HEAD:crates/mythic-workspace HEAD:crates/mythic-audit`. Match both accepted trees below and stop on drift. Run `cargo test --manifest-path crates/mythic-workspace/Cargo.toml --locked --all-features`. Expect two unit and 24 integration cases to pass with local Git. Run `cargo test --manifest-path crates/mythic-audit/Cargo.toml --locked --test history`. Expect 15 passes.",
+          "After creating the crate, run `cargo fmt --manifest-path crates/mythic-recovery/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-recovery/Cargo.toml --locked --all-features --all-targets -- -D warnings`, `cargo build --manifest-path crates/mythic-recovery/Cargo.toml --locked --all-features` and `cargo test --manifest-path crates/mythic-recovery/Cargo.toml --locked --all-features`. Require exit 0 on macOS and Linux. Record both environments.",
+          "Run `cargo test --manifest-path crates/mythic-recovery/Cargo.toml --locked --test restart` in the implementation. Use disposable managed repositories, a synthetic provider and bounded test-only Rust subprocesses. Interrupt the host and provider independently at barriers around checkpoint writes and retention. Reopen in a fresh process. Compare observed liveness, refs, effect counts and unrelated files. Test corruption, replay, partial writes, link swaps, stale identity, contested recovery, denial and unsupported resume. Reap every test process."
+        ],
+        "successor_handoff": "Give CDX-02 and CLD-02 the session matching, resume and denial cases. Give REL-02 restart barriers, corruption fixtures and independent effect counts. Include accepted revisions, commands and remaining blockers for each. Reserve `handoffs` before editing shared metadata. Keep successors blocked for separate review."
       }
     },
     {

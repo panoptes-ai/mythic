@@ -47,7 +47,7 @@ An open, inspectable history of why and how the product evolved compounds across
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** implementation
+**Readiness:** ready · **Work type:** implementation
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -60,11 +60,44 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/MAP-05.md
 - CONTRIBUTING.md
 - src/README.md
+- crates/mythic-inventory/README.md
+- crates/mythic-inventory/src/lib.rs
+- crates/mythic-inventory/src/analysis.rs
+- crates/mythic-inventory/tests/inventory.rs
+- docs/spec/mythic-format/v0/README.md
+- docs/spec/mythic-format/v0/schema/record.json
+- tools/mythic-inspect/README.md
+- tools/mythic-inspect/examples/partial.json
+- tools/mythic-inspect/tests/golden/partial.json
 
-### Remaining blockers
+### Readiness review
 
-- Review relationship vocabulary, evidence requirements, portable identity and conflict fixtures. Inventory supplies no semantic contract. A separate factory scope is required.
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+MAP-01 supplies report-scoped spans and inferred links. FMT-03 validates v0 records and resolves exact references. This ticket defines domain semantics over those inputs. Existing v0 predicates and fields remain closed.
+
+### Owned deliverables
+
+- Create `crates/mythic-relationships/Cargo.toml` with a local `[workspace]`, Rust 1.100.1 and root-equivalent lints. Include a Cargo-generated lockfile and a local `/target/` ignore rule.
+- Implement the versioned relationship contract and structured validation in `src/lib.rs` and internal modules. Keep synthetic inputs in `fixtures/`, integration cases in `tests/relationships.rs` and limits, recovery and AC evidence in `README.md` within that crate.
+
+### Startup steps
+
+- Claim MAP-05 on current main containing this handoff. Record HEAD and check for drift from planning revision `b35e14dfebc7ccb09a68eaf29688b8a50481437d`. Run the prerequisite checks before implementation.
+- Model responsibility ownership, data movement, interfaces and decision authority across component, application and system boundaries. Reuse FMT identity and immutable revision references for endpoints, assertions, evidence and supersession. Keep domain details separate from v0 wire fields. Document what a v0 export can preserve and reject unsupported projections.
+- Validate MAP-01 `Span` paths and nonempty byte ranges against exact approved input bytes, digest and report revision. Require current evidence for current claims. Retain historical claims at their inspected revision. Never follow an opaque reference or infer moves from equal digests.
+- Separate authorship, derivation rule, confidence, observation evidence and adoption. Preserve human groupings and corrections alongside competing inferences. Represent supersession without rewriting provenance. An assertion about authority grants no permission.
+- Bound input sizes, nesting, traversal and diagnostics. Return structured errors for ambiguous identity, dangling anchors and incompatible endpoints. Distinguish unresolved references in partial exports from unavailable or redacted evidence. Do not use source text or private paths in errors.
+
+### Behavior examples
+
+- A human groups two components into an application and corrects an inferred owner. Keep both interpretations, their exact sources and the correction history. Replaying an identical revision adds no duplicate.
+- A literal include can support an inference. Reject an observed runtime flow based solely on that include. Keep an independently evidenced flow distinct from decision authority.
+- Two packages have identical files. A mismatched path, stale digest, invalid byte range or divergent payload for one identity and revision cannot silently resolve to either file.
+
+### Verification commands and procedures
+
+- Run `git rev-parse HEAD:crates/mythic-inventory HEAD:tools/mythic-inspect`. Match both accepted trees below and stop on drift. Run `cargo test --manifest-path crates/mythic-inventory/Cargo.toml --locked --test inventory` and `cargo test --manifest-path tools/mythic-inspect/Cargo.toml --locked --all-features`. Expect 24 macOS or 25 Linux inventory passes and nine inspector passes.
+- After creating the crate, run `cargo fmt --manifest-path crates/mythic-relationships/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-relationships/Cargo.toml --locked --all-features --all-targets -- -D warnings`, `cargo build --manifest-path crates/mythic-relationships/Cargo.toml --locked --all-features` and `cargo test --manifest-path crates/mythic-relationships/Cargo.toml --locked --all-features`. Require exit 0 on macOS and Linux. Record both environments.
+- Run `cargo test --manifest-path crates/mythic-relationships/Cargo.toml --locked --test relationships` in the implementation. Round-trip hand-authored positive and negative fixtures for all relationship categories, boundaries, evidence, corrections, conflicts and supersession. Include a valid v0 record array at `fixtures/records.json`. Run `cargo run --manifest-path tools/mythic-inspect/Cargo.toml --locked -- inspect --json - < crates/mythic-relationships/fixtures/records.json` and expect exit 0. Verify domain failures separately even when the v0 records pass.
 
 ### Prerequisite artifacts
 
@@ -73,12 +106,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+Choose internal Rust types, domain vocabulary, validation diagnostics and fixture encoding. Record consequential domain decisions for acceptance. No new store, v0 extensions, source analyzer, runtime observation, provider access, UI or changes to predecessors.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Give MAP-02 exact evidence links, MAP-06 the observation requirements, MAP-07 the derivation and invalid anchor cases, and MAP-08 the competing interpretation and correction fixtures. Include accepted revisions, commands and remaining blockers for each. Reserve `handoffs` before editing shared metadata. Keep successors blocked for separate review.
 
 Direct successors: MAP-02, MAP-06, MAP-07, MAP-08
 
