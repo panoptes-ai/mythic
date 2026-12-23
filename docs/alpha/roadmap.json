@@ -2490,9 +2490,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "MAP-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:7ca15f6030fb75800e60bd27f074f369aed7a8ec",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/7ca15f6030fb75800e60bd27f074f369aed7a8ec"
           },
           {
             "feature": "SEC-03",
@@ -2526,7 +2526,7 @@
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "MAP-05, MAP-07 and MAP-08 remain pending. Review the links between decisions, architecture and observed behavior before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -2956,9 +2956,9 @@
           },
           {
             "feature": "MAP-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:7ca15f6030fb75800e60bd27f074f369aed7a8ec",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/7ca15f6030fb75800e60bd27f074f369aed7a8ec"
           },
           {
             "feature": "FMT-04",
@@ -2968,7 +2968,7 @@
           }
         ],
         "blockers": [
-          "DSK-03 and MAP-01 remain pending. Review onboarding, cancellation and recovery before pickup.",
+          "DSK-03 remains pending. Review onboarding, cancellation and recovery before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -3860,9 +3860,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "MAP-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:7ca15f6030fb75800e60bd27f074f369aed7a8ec",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/7ca15f6030fb75800e60bd27f074f369aed7a8ec"
           },
           {
             "feature": "FMT-03",
@@ -3872,7 +3872,7 @@
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "Review relationship vocabulary, evidence requirements, portable identity and conflict fixtures. Inventory supplies no semantic contract. A separate factory scope is required.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -4623,9 +4623,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "MAP-01",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:7ca15f6030fb75800e60bd27f074f369aed7a8ec",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/7ca15f6030fb75800e60bd27f074f369aed7a8ec"
           },
           {
             "feature": "MAP-05",
@@ -4641,7 +4641,7 @@
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "MAP-05 remains pending. Review inference rules, unsupported inputs and stale evidence before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
