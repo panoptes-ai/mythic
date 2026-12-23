@@ -1,0 +1,1 @@
+Synthetic event 7. Gateway sent a job to Spool.

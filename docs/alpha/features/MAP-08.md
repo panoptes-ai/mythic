@@ -65,12 +65,12 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- MAP-07, UX-03 and DSK-03 remain pending. Review correction and refresh behavior before opening a factory scope.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
 ### Prerequisite artifacts
 
-- MAP-05: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-05 received [user acceptance](conductor://workspace?id=e492ca49-5a93-4679-8b56-e1e679f4205a&session=b82003ac-f0c0-4214-b48e-e3a2e59e25fa) at `059fd714286a75c42ea44bc3e37d933c9aac9db3` for [semantic relationships v1](https://api.github.com/repos/panoptes-ai/mythic/git/trees/06bc9f59db7b49ddbfc8a9914b9141d18476a2ca). Use [Context::validate](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/2aa75ca9f018231db45653a48611b47f66a34978) with the matching report and v0 snapshot. Inspect [competing interpretations](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/7f83eb42cf0247c58000c4850d746d1717ef2c48) alongside [v0 records](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/d2f353a8926ef1fca41f5dfe42690a8ce58d5463). Retain proposal 23, competitor 24, correction 25 and revision 2 of 23. Preserve the inspection revision through refresh. `View::Historical` requires the original approved evidence. Run `cargo test --manifest-path crates/mythic-relationships/Cargo.toml --locked --test relationships` for [23 cases](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/88c693a5e706c55ac6f9c7f08424fe0179b85098) on macOS and Linux.
 - MAP-07: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - UX-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - DSK-03: pending accepted artifact, interface, and revision; issue closure is insufficient.

@@ -1,0 +1,2 @@
+Gateway and Spool belong to Relay, part of Dispatch. Spool provides the queue.
+Spool owns retention because Gateway only forwards requests. Relay decides expiry.
