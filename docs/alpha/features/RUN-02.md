@@ -47,7 +47,7 @@ Provider independence preserves accumulated product understanding while executio
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** implementation
+**Readiness:** ready · **Work type:** implementation
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -60,11 +60,41 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/RUN-02.md
 - CONTRIBUTING.md
 - src/README.md
+- crates/mythic-runtime/README.md
+- crates/mythic-runtime/src/lib.rs
+- crates/mythic-store/README.md
+- crates/mythic-merge/README.md
+- crates/mythic-merge/src/lib.rs
+- crates/mythic-merge/tests/reconciliation.rs
 
-### Remaining blockers
+### Readiness review
 
-- Review task isolation, ownership, cleanup and source integration. RUN-01 supplies a simulation only. GIT-03 requires a trusted host to retain all three input histories.
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+RUN-01 supplies task identity and simulated status. GIT-03 can reconcile metadata in a separate checkout. Only the trusted host can authorize workspace allocation, source publication or cleanup. Use a managed local target that cannot overwrite a user's checkout.
+
+### Owned deliverables
+
+- Create `crates/mythic-workspace/Cargo.toml` with a local `[workspace]`, Rust 1.100.1 and root-equivalent lints. Include a Cargo-generated lockfile and a local `/target/` ignore rule.
+- Implement allocation, candidate review, integration and cleanup in `src/lib.rs` and internal modules. Keep synthetic inputs in `fixtures/`, integration cases in `tests/isolation.rs` and limits, recovery and AC evidence in `README.md` within that crate.
+
+### Startup steps
+
+- Claim RUN-02 on current main containing this handoff. Record HEAD and check for drift from planning revision `a5636d76cdc6dc7ab47edd82cfd282138637516f`. Run the prerequisite checks before implementation.
+- Bind each private workspace to the host’s `Binding.task`, operation revision and exact base commit. Keep ownership outside task control. Materialize independent files without sharing writable Git state. Treat paths, configuration, hooks, filters, links and task output as untrusted. Bound file counts, bytes, time and subprocess output. Run blocking work away from the UI.
+- Pin base, candidate and current target commits and their validated stores. Verify ancestry and retain recoverable histories. Use `Plan::new` and `Proposal::publish` against a separate base checkout for metadata. Stop on unresolved conflicts. Review source changes independently, including additions and deletions. Never infer source compatibility from a clean metadata union.
+- Bind host authorization to the task, exact inputs, proposed result and destination. Recheck after waits and hold authority through publication. Atomically advance only the expected target, recording the inputs, actor, result and decision references with the change. Refuse stale or dirty inputs. Preserve candidates and reread on uncertain outcomes before any retry.
+- Require current ownership, confirmed quiescence and exclusive access before cleanup. Check pinned resource identities and contents, including ignored and untracked files. Preserve unexpected changes and report remaining resources when safety is uncertain. A cancel request, disconnect or simulated terminal event cannot establish process exit.
+
+### Behavior examples
+
+- Two tasks edit separate files from the same base. Both candidates survive. After one publishes, the other must review the new target before integrating. Replay of a confirmed publication adds no second result.
+- Both tasks edit the same stock rule. Surface the conflict and retain both branches even if the decision records merge cleanly. A divergent decision at the same revision also blocks an otherwise clean source change.
+- Fail allocation midway, exhaust space during publication or replace a task directory before cleanup. Leave user files, the index, unrelated workspaces and retained histories intact. Report any incomplete work.
+
+### Verification commands and procedures
+
+- Run `git rev-parse HEAD:crates/mythic-runtime HEAD:crates/mythic-store HEAD:crates/mythic-merge`. Match the prerequisite trees below and store tree `bda9a8df9cd4fce21618d5df6b5d8f97a4e4cb0a`. Stop on drift. Run `cargo test --manifest-path crates/mythic-runtime/Cargo.toml --locked --test lifecycle` and `cargo test --manifest-path crates/mythic-merge/Cargo.toml --locked --test reconciliation`. Expect 16 and 18 passes.
+- After creating the crate, run `cargo fmt --manifest-path crates/mythic-workspace/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-workspace/Cargo.toml --locked --all-features --all-targets -- -D warnings` and `cargo test --manifest-path crates/mythic-workspace/Cargo.toml --locked --all-features`. Require exit 0 on macOS and Linux. Record both environments.
+- Run `cargo test --manifest-path crates/mythic-workspace/Cargo.toml --locked --test isolation` in the implementation. Use disposable local Git repositories with isolated configuration, disabled hooks and fixed executable and arguments. Race two publishers at a barrier. Verify one advance, exact history and decision endpoints in a fresh clone. Inject denial, revocation, stale ownership, link swaps, disk errors and interrupted cleanup. Compare user bytes, index and refs before and after refusals.
 
 ### Prerequisite artifacts
 
@@ -73,12 +103,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+Choose the internal API and local isolation mechanism within the trusted host boundary. Use synthetic writers and host-controlled repositories only. No changes to user repositories, automatic conflict resolution, new record format, sandbox claims, agent execution, process termination, restart recovery, provider access or UI.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Give RUN-03 ownership and cleanup rules, ACT-01 base and candidate identities with conflict examples, and RUN-05 publication receipts and uncertain recovery cases. Include accepted revisions, commands and remaining blockers for each. Reserve `handoffs` before editing shared metadata. Keep successors blocked for separate review.
 
 Direct successors: RUN-03, ACT-01, RUN-05
 
