@@ -2085,9 +2085,9 @@
           },
           {
             "feature": "RUN-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:e13a283c73d8a2bb4db2954a571bd4ba0ff9707b",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/e13a283c73d8a2bb4db2954a571bd4ba0ff9707b"
           },
           {
             "feature": "RUN-04",
@@ -2127,7 +2127,7 @@
           }
         ],
         "blockers": [
-          "RUN-03, RUN-04 and SEC-05 remain pending. Verify Codex session continuity, current authorization and supported resume modes before opening a factory scope.",
+          "RUN-04 and SEC-05 remain pending. Verify Codex session continuity, current authorization and supported resume modes before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -2300,9 +2300,9 @@
           },
           {
             "feature": "RUN-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:e13a283c73d8a2bb4db2954a571bd4ba0ff9707b",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/e13a283c73d8a2bb4db2954a571bd4ba0ff9707b"
           },
           {
             "feature": "RUN-04",
@@ -2342,7 +2342,7 @@
           }
         ],
         "blockers": [
-          "CLD-01, RUN-03, RUN-04 and SEC-05 remain pending. Verify Claude-specific authentication, session identity and resume semantics before opening a factory scope.",
+          "CLD-01, RUN-04 and SEC-05 remain pending. Verify Claude-specific authentication, session identity and resume semantics before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -2890,9 +2890,9 @@
           },
           {
             "feature": "RUN-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:e13a283c73d8a2bb4db2954a571bd4ba0ff9707b",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/e13a283c73d8a2bb4db2954a571bd4ba0ff9707b"
           },
           {
             "feature": "MAP-03",
@@ -2902,7 +2902,7 @@
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "ACT-01 and MAP-03 remain pending. Review verification isolation and disposition of retained work.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -3067,9 +3067,9 @@
           },
           {
             "feature": "RUN-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:e13a283c73d8a2bb4db2954a571bd4ba0ff9707b",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/e13a283c73d8a2bb4db2954a571bd4ba0ff9707b"
           },
           {
             "feature": "DSK-03",
@@ -3085,7 +3085,7 @@
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "DSK-03 remains pending. Review escalation settings and the boundary between notification preferences and authority.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -4203,13 +4203,13 @@
           },
           {
             "feature": "RUN-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:e13a283c73d8a2bb4db2954a571bd4ba0ff9707b",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/e13a283c73d8a2bb4db2954a571bd4ba0ff9707b"
           }
         ],
         "blockers": [
-          "ACT-04 and RUN-03 remain pending. Review effect ownership, compensation, revocation and interrupted recovery separately.",
+          "ACT-04 remains pending. Review effect ownership, compensation, revocation and interrupted recovery separately.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -4290,9 +4290,9 @@
           },
           {
             "feature": "RUN-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:e13a283c73d8a2bb4db2954a571bd4ba0ff9707b",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/e13a283c73d8a2bb4db2954a571bd4ba0ff9707b"
           },
           {
             "feature": "MAP-03",
@@ -4302,7 +4302,7 @@
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "UX-03, DSK-03 and MAP-03 remain pending. Review ownership and recovery for launched and attached alternatives.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -4489,13 +4489,13 @@
           },
           {
             "feature": "RUN-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:e13a283c73d8a2bb4db2954a571bd4ba0ff9707b",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/e13a283c73d8a2bb4db2954a571bd4ba0ff9707b"
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "Review in-flight revocation, effect ordering, policy evidence and unsupported process topologies before opening this scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",

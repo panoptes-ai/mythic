@@ -65,14 +65,14 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- UX-03, DSK-03 and MAP-03 remain pending. Review ownership and recovery for launched and attached alternatives.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
 ### Prerequisite artifacts
 
 - UX-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - DSK-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- RUN-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- RUN-03 received [user acceptance](conductor://workspace?id=e5e6f90a-e91e-42fd-bc06-e1660349882f&session=20f4a2f2-a6e0-40e3-9961-2b83a1dbf424) at `9f74fa9efd5c97396b48b9f978376ad94902806e` for the [trusted two-process fixture](https://api.github.com/repos/panoptes-ai/mythic/git/trees/e13a283c73d8a2bb4db2954a571bd4ba0ff9707b) only. See the [host API](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/286dc96f967eac6af8932358141342d15b16d64f) and [limits and recovery](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/db60abb4be61cd44fe33db7aa8948546410646ae). Track a separate `Launch` per owned candidate. Never signal an externally managed app based on a PID or path. Before `Tree::remove`, verify quiescence, review the retained revision and authorize both removal checks. On `Removal::Interrupted`, preserve edits and inspect `Project::remaining()`. Run `cargo test --manifest-path crates/mythic-cancellation/Cargo.toml --locked --test termination` for [12 cases](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/93a9d5532c8874df534d6d84b709d2c8a5ee82c0) on macOS and Linux. The current test host serializes macOS fixture startup to prevent descriptor inheritance between concurrent tests.
 - MAP-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 
 ### Decision authority
