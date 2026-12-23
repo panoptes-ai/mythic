@@ -1,0 +1,462 @@
+[
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+    "revision": 1,
+    "kind": "responsibility",
+    "text": "Gateway",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": []
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+    "revision": 1,
+    "kind": "responsibility",
+    "text": "Spool",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": []
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+    "revision": 1,
+    "kind": "responsibility",
+    "text": "Relay",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": []
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000004",
+    "revision": 1,
+    "kind": "responsibility",
+    "text": "Dispatch",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": []
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000005",
+    "revision": 1,
+    "kind": "responsibility",
+    "text": "Retain jobs until expiry",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": []
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000006",
+    "revision": 1,
+    "kind": "responsibility",
+    "text": "Queue enqueue interface",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": []
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000007",
+    "revision": 1,
+    "kind": "decision",
+    "text": "Expire undelivered jobs after one day",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": []
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000010",
+    "revision": 1,
+    "kind": "evidence",
+    "text": "Gateway source",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [],
+    "availability": "available",
+    "verification": "observed",
+    "content_id": "sha256:1361df3a8fb682f43e15f08dc2ad1a853ee461c3bd6f054dc119fea90d75ed12"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000011",
+    "revision": 1,
+    "kind": "evidence",
+    "text": "Queue header",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [],
+    "availability": "available",
+    "verification": "observed",
+    "content_id": "sha256:ef41a6325cf801530172616e15a0b185d2a8fd6049d8ef6419a3092584dc0bc0"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000012",
+    "revision": 1,
+    "kind": "evidence",
+    "text": "Architecture review",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [],
+    "availability": "available",
+    "verification": "verified",
+    "content_id": "sha256:85471ab1991680f3a7ff3732b1e37d7119d49946cbc7d6ceba5aba1e86ed9015"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000013",
+    "revision": 1,
+    "kind": "evidence",
+    "text": "Synthetic trace event",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [],
+    "availability": "available",
+    "verification": "observed",
+    "content_id": "sha256:f6d998152e3187d3a3be65046ecc4a11dcb0d2233251f87d9275284d2335ee4d"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000016",
+    "revision": 1,
+    "kind": "evidence",
+    "text": "Alternate owner proposal",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [],
+    "availability": "available",
+    "verification": "observed",
+    "content_id": "sha256:a2a18c6380feed163773a5e977af1dcdf7285ae07254c6c3bcd2d3dad605a189"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000014",
+    "revision": 1,
+    "kind": "evidence",
+    "text": "Prior note",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [],
+    "availability": "redacted",
+    "verification": "unknown"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000015",
+    "revision": 1,
+    "kind": "evidence",
+    "text": "Prior note",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [],
+    "availability": "unavailable",
+    "verification": "unknown"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000020",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "Gateway supports Relay",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [
+      {
+        "reference": "opaque:review/statement-1",
+        "content_id": "sha256:244d41443fe4e4342ba29d1b9065229a06b744f04307985d3dfeec43aca5d908"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "revision": 1
+    },
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+      "revision": 1
+    },
+    "predicate": "supports"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000021",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "Spool supports Relay",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [
+      {
+        "reference": "opaque:review/statement-2",
+        "content_id": "sha256:1aacb26cfd9b27597fafd771622202e91fa56b57a43589c428c1133c36cd0e8c"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+      "revision": 1
+    },
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+      "revision": 1
+    },
+    "predicate": "supports"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000022",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "Relay supports Dispatch",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [
+      {
+        "reference": "opaque:review/statement-3",
+        "content_id": "sha256:1a1bd9e7b902dd6b574ca0fd76dfdbaef2c662d707efd19fcaaaaee845f35e8b"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+      "revision": 1
+    },
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000004",
+      "revision": 1
+    },
+    "predicate": "supports"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000023",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "Gateway may implement retention",
+    "classification": "inferred",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [
+      {
+        "reference": "opaque:review/statement-4",
+        "content_id": "sha256:f0ff6194200ebfb9ef83087371f5f86312ab3ba5022d91dfc5b4b1e9e9728928"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "revision": 1
+    },
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000005",
+      "revision": 1
+    },
+    "predicate": "implements"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000024",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "Relay may implement retention",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [
+      {
+        "reference": "opaque:review/statement-5",
+        "content_id": "sha256:0b32f2e0c434cdcb1a3a35ef80f334030ac349f8001a637cb1fafb603a6bdcc8"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+      "revision": 1
+    },
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000005",
+      "revision": 1
+    },
+    "predicate": "implements"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000025",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "Spool implements retention because Gateway only forwards jobs",
+    "classification": "explicit",
+    "lifecycle": "accepted",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [
+      {
+        "reference": "opaque:review/statement-6",
+        "content_id": "sha256:ab9529890df6ddb30fd1f55acc3967e244c1a834ef084710d2ddca1963a68675"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+      "revision": 1
+    },
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000005",
+      "revision": 1
+    },
+    "predicate": "implements",
+    "adoption": {
+      "actor": "urn:uuid:00000000-0000-4000-8000-000000000091",
+      "basis": "explicit-adoption",
+      "reference": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000012",
+        "revision": 1
+      }
+    }
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000023",
+    "revision": 2,
+    "kind": "relationship",
+    "text": "Gateway may implement retention",
+    "classification": "inferred",
+    "lifecycle": "superseded",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [
+      {
+        "reference": "opaque:review/statement-7",
+        "content_id": "sha256:70f6a0b1b17230f0d297ce15c6704485edfa8d1f7dce9872952c0dc018406959"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "revision": 1
+    },
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000005",
+      "revision": 1
+    },
+    "predicate": "implements",
+    "superseded_by": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000025",
+      "revision": 1
+    }
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000026",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "Spool implements the enqueue interface",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [
+      {
+        "reference": "opaque:review/statement-8",
+        "content_id": "sha256:7a4227709939c47c55f214dd1aaac983ae2bfb6cb58d351d4b8e463c4fdcd0d6"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+      "revision": 1
+    },
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000006",
+      "revision": 1
+    },
+    "predicate": "implements"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000027",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "Gateway may feed Spool",
+    "classification": "inferred",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [
+      {
+        "reference": "opaque:review/statement-9",
+        "content_id": "sha256:e896c0abf0c9ced42ebd6df85ea86e2f089e69cb7a704f49b7622ce3ce1caffd"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "revision": 1
+    },
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+      "revision": 1
+    },
+    "predicate": "affects"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000028",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "Gateway sent a job to Spool in event 7",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [
+      {
+        "reference": "opaque:review/statement-10",
+        "content_id": "sha256:7b38a331bd70c0d3f7f5baba5374fddb0297249bae1c8a13cbf6578b10ed66a2"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "revision": 1
+    },
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+      "revision": 1
+    },
+    "predicate": "affects"
+  },
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000029",
+    "revision": 1,
+    "kind": "relationship",
+    "text": "Relay sets expiry policy",
+    "classification": "explicit",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "sources": [
+      {
+        "reference": "opaque:review/statement-11",
+        "content_id": "sha256:15898e14b8ddfb886fd1cdb32529c9f40c79a6678964f4173d975bb7a8621ffc"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+      "revision": 1
+    },
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000007",
+      "revision": 1
+    },
+    "predicate": "affects"
+  }
+]

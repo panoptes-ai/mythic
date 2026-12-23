@@ -1,0 +1,202 @@
+[
+  {
+    "name": "include_as_observation",
+    "path": "/assertions/8/relation",
+    "value": "observed_flow",
+    "error": "MissingObservation"
+  },
+  {
+    "name": "source_as_trace",
+    "path": "/assertions/9/basis/observation",
+    "value": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000010",
+      "revision": 1
+    },
+    "error": "MissingObservation"
+  },
+  {
+    "name": "wrong_trace_revision",
+    "path": "/assertions/9/basis/observation",
+    "value": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000013",
+      "revision": 2
+    },
+    "error": "UnknownReference"
+  },
+  {
+    "name": "missing_evidence",
+    "path": "/assertions/1/basis/statement",
+    "value": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000077",
+      "revision": 1
+    },
+    "error": "UnknownReference"
+  },
+  {
+    "name": "redacted_evidence",
+    "path": "/assertions/0/basis/statement",
+    "value": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000014",
+      "revision": 1
+    },
+    "error": "Redacted"
+  },
+  {
+    "name": "unavailable_evidence",
+    "path": "/assertions/0/basis/statement",
+    "value": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000015",
+      "revision": 1
+    },
+    "error": "Unavailable"
+  },
+  {
+    "name": "wrong_package",
+    "path": "/assertions/3/basis/inference/from/path",
+    "value": "south/main.c",
+    "error": "DanglingAnchor"
+  },
+  {
+    "name": "missing_source",
+    "path": "/assertions/3/basis/inference/to/path",
+    "value": "missing.h",
+    "error": "DanglingAnchor"
+  },
+  {
+    "name": "digest_mismatch",
+    "path": "/assertions/3/basis/inference/from/digest",
+    "value": "sha256:ef41a6325cf801530172616e15a0b185d2a8fd6049d8ef6419a3092584dc0bc0",
+    "error": "DigestMismatch"
+  },
+  {
+    "name": "empty_range",
+    "path": "/assertions/3/basis/inference/to/end",
+    "value": 0,
+    "error": "InvalidRange"
+  },
+  {
+    "name": "split_unicode",
+    "path": "/assertions/3/basis/inference/from/start",
+    "value": 4,
+    "error": "InvalidRange"
+  },
+  {
+    "name": "past_end",
+    "path": "/assertions/3/basis/inference/from/end",
+    "value": 26,
+    "error": "InvalidRange"
+  },
+  {
+    "name": "reversed_range",
+    "path": "/assertions/3/basis/inference/to/start",
+    "value": 21,
+    "error": "InvalidRange"
+  },
+  {
+    "name": "wrong_rule",
+    "path": "/assertions/3/basis/inference/rule",
+    "value": "other/v1",
+    "error": "InvalidDerivation"
+  },
+  {
+    "name": "not_the_reported_range",
+    "path": "/assertions/8/basis/inference/from/start",
+    "value": 0,
+    "error": "InvalidDerivation"
+  },
+  {
+    "name": "wrong_report",
+    "path": "/generation",
+    "value": 2,
+    "error": "WrongRevision"
+  },
+  {
+    "name": "wrong_scope",
+    "path": "/scope",
+    "value": "urn:uuid:00000000-0000-4000-8000-000000000099",
+    "error": "WrongRevision"
+  },
+  {
+    "name": "skips_application",
+    "path": "/endpoints/2/role",
+    "value": "system",
+    "error": "IncompatibleEndpoint"
+  },
+  {
+    "name": "interface_as_owner",
+    "path": "/assertions/7/relation",
+    "value": "owns",
+    "error": "IncompatibleEndpoint"
+  },
+  {
+    "name": "flow_as_authority",
+    "path": "/assertions/9/relation",
+    "value": "decides",
+    "error": "IncompatibleEndpoint"
+  },
+  {
+    "name": "authority_as_flow",
+    "path": "/assertions/10/relation",
+    "value": "flow",
+    "error": "IncompatibleEndpoint"
+  },
+  {
+    "name": "agent_correction",
+    "path": "/assertions/5/author",
+    "value": {
+      "agent": "urn:uuid:00000000-0000-4000-8000-000000000092"
+    },
+    "error": "InvalidProvenance"
+  },
+  {
+    "name": "conflict_across_topics",
+    "path": "/assertions/4/challenge/competes_with",
+    "value": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000026",
+      "revision": 1
+    },
+    "error": "InvalidHistory"
+  },
+  {
+    "name": "correction_cycle",
+    "path": "/assertions/5/challenge/corrects",
+    "value": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000023",
+      "revision": 2
+    },
+    "error": "Cycle"
+  },
+  {
+    "name": "no_replacement",
+    "path": "/assertions/5/record",
+    "value": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000077",
+      "revision": 1
+    },
+    "error": "UnknownReference"
+  },
+  {
+    "name": "revision_zero",
+    "path": "/assertions/4/challenge/competes_with/revision",
+    "value": 0,
+    "error": "InvalidReference"
+  },
+  {
+    "name": "revision_too_large",
+    "path": "/endpoints/0/record/revision",
+    "value": 2147483648,
+    "error": "InvalidReference"
+  },
+  {
+    "name": "non_v4",
+    "path": "/assertions/4/record/id",
+    "value": "urn:uuid:00000000-0000-5000-8000-000000000024",
+    "error": "InvalidReference"
+  },
+  {
+    "name": "future_version",
+    "path": "/version",
+    "value": 2,
+    "error": "UnsupportedVersion"
+  }
+]

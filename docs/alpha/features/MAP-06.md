@@ -65,12 +65,12 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- ACT-03, MAP-07 and MAP-08 remain pending. Review opt-in collection, revision correlation and redaction before opening a factory scope.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
 ### Prerequisite artifacts
 
-- MAP-05: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-05 received [user acceptance](conductor://workspace?id=e492ca49-5a93-4679-8b56-e1e679f4205a&session=b82003ac-f0c0-4214-b48e-e3a2e59e25fa) at `059fd714286a75c42ea44bc3e37d933c9aac9db3` for [semantic relationships v1](https://api.github.com/repos/panoptes-ai/mythic/git/trees/06bc9f59db7b49ddbfc8a9914b9141d18476a2ca). Use [Context::validate](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/2aa75ca9f018231db45653a48611b47f66a34978) with the matching report and v0 snapshot. For `observed_flow`, bind approved bytes independently to the exact assertion using `InputKind::Observation`. Require current explicit, available, observed or verified evidence with matching digest. See [evidence validation](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/993a7d80c5dcbea8b1521d7408f7fdbf4745256e). Only synthetic observations were tested. MAP-06 owns actual capture and correlation. Run `cargo test --manifest-path crates/mythic-relationships/Cargo.toml --locked --test relationships` for [23 cases](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/88c693a5e706c55ac6f9c7f08424fe0179b85098) on macOS and Linux.
 - ACT-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - MAP-07: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - MAP-08: pending accepted artifact, interface, and revision; issue closure is insufficient.

@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "scope": "urn:uuid:00000000-0000-4000-8000-000000000090",
+  "generation": 1,
+  "endpoints": [
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      },
+      "role": "component"
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000002",
+        "revision": 1
+      },
+      "role": "component"
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000003",
+        "revision": 1
+      },
+      "role": "application"
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000004",
+        "revision": 1
+      },
+      "role": "system"
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000005",
+        "revision": 1
+      },
+      "role": "concern"
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000006",
+        "revision": 1
+      },
+      "role": "interface"
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000007",
+        "revision": 1
+      },
+      "role": "decision"
+    }
+  ],
+  "assertions": [
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000020",
+        "revision": 1
+      },
+      "relation": "part_of",
+      "author": {
+        "human": "urn:uuid:00000000-0000-4000-8000-000000000091"
+      },
+      "confidence": "high",
+      "basis": {
+        "statement": {
+          "id": "urn:uuid:00000000-0000-4000-8000-000000000012",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000021",
+        "revision": 1
+      },
+      "relation": "part_of",
+      "author": {
+        "human": "urn:uuid:00000000-0000-4000-8000-000000000091"
+      },
+      "confidence": "high",
+      "basis": {
+        "statement": {
+          "id": "urn:uuid:00000000-0000-4000-8000-000000000012",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000022",
+        "revision": 1
+      },
+      "relation": "part_of",
+      "author": {
+        "human": "urn:uuid:00000000-0000-4000-8000-000000000091"
+      },
+      "confidence": "high",
+      "basis": {
+        "statement": {
+          "id": "urn:uuid:00000000-0000-4000-8000-000000000012",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000023",
+        "revision": 1
+      },
+      "relation": "owns",
+      "author": "analyzer",
+      "confidence": "low",
+      "basis": {
+        "inference": {
+          "rule": "c/sibling-include/v1",
+          "from": {
+            "evidence": {
+              "id": "urn:uuid:00000000-0000-4000-8000-000000000010",
+              "revision": 1
+            },
+            "path": "north/main.c",
+            "digest": "sha256:1361df3a8fb682f43e15f08dc2ad1a853ee461c3bd6f054dc119fea90d75ed12",
+            "start": 6,
+            "end": 24
+          },
+          "to": {
+            "evidence": {
+              "id": "urn:uuid:00000000-0000-4000-8000-000000000011",
+              "revision": 1
+            },
+            "path": "north/queue.h",
+            "digest": "sha256:ef41a6325cf801530172616e15a0b185d2a8fd6049d8ef6419a3092584dc0bc0",
+            "start": 0,
+            "end": 20
+          }
+        }
+      }
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000024",
+        "revision": 1
+      },
+      "relation": "owns",
+      "author": {
+        "agent": "urn:uuid:00000000-0000-4000-8000-000000000092"
+      },
+      "confidence": "medium",
+      "basis": {
+        "statement": {
+          "id": "urn:uuid:00000000-0000-4000-8000-000000000016",
+          "revision": 1
+        }
+      },
+      "challenge": {
+        "competes_with": {
+          "id": "urn:uuid:00000000-0000-4000-8000-000000000023",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000025",
+        "revision": 1
+      },
+      "relation": "owns",
+      "author": {
+        "human": "urn:uuid:00000000-0000-4000-8000-000000000091"
+      },
+      "confidence": "high",
+      "basis": {
+        "statement": {
+          "id": "urn:uuid:00000000-0000-4000-8000-000000000012",
+          "revision": 1
+        }
+      },
+      "challenge": {
+        "corrects": {
+          "id": "urn:uuid:00000000-0000-4000-8000-000000000023",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000023",
+        "revision": 2
+      },
+      "relation": "owns",
+      "author": "analyzer",
+      "confidence": "low",
+      "basis": {
+        "inference": {
+          "rule": "c/sibling-include/v1",
+          "from": {
+            "evidence": {
+              "id": "urn:uuid:00000000-0000-4000-8000-000000000010",
+              "revision": 1
+            },
+            "path": "north/main.c",
+            "digest": "sha256:1361df3a8fb682f43e15f08dc2ad1a853ee461c3bd6f054dc119fea90d75ed12",
+            "start": 6,
+            "end": 24
+          },
+          "to": {
+            "evidence": {
+              "id": "urn:uuid:00000000-0000-4000-8000-000000000011",
+              "revision": 1
+            },
+            "path": "north/queue.h",
+            "digest": "sha256:ef41a6325cf801530172616e15a0b185d2a8fd6049d8ef6419a3092584dc0bc0",
+            "start": 0,
+            "end": 20
+          }
+        }
+      }
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000026",
+        "revision": 1
+      },
+      "relation": "exposes",
+      "author": {
+        "human": "urn:uuid:00000000-0000-4000-8000-000000000091"
+      },
+      "confidence": "high",
+      "basis": {
+        "statement": {
+          "id": "urn:uuid:00000000-0000-4000-8000-000000000012",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000027",
+        "revision": 1
+      },
+      "relation": "flow",
+      "author": "analyzer",
+      "confidence": "low",
+      "basis": {
+        "inference": {
+          "rule": "c/sibling-include/v1",
+          "from": {
+            "evidence": {
+              "id": "urn:uuid:00000000-0000-4000-8000-000000000010",
+              "revision": 1
+            },
+            "path": "north/main.c",
+            "digest": "sha256:1361df3a8fb682f43e15f08dc2ad1a853ee461c3bd6f054dc119fea90d75ed12",
+            "start": 6,
+            "end": 24
+          },
+          "to": {
+            "evidence": {
+              "id": "urn:uuid:00000000-0000-4000-8000-000000000011",
+              "revision": 1
+            },
+            "path": "north/queue.h",
+            "digest": "sha256:ef41a6325cf801530172616e15a0b185d2a8fd6049d8ef6419a3092584dc0bc0",
+            "start": 0,
+            "end": 20
+          }
+        }
+      }
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000028",
+        "revision": 1
+      },
+      "relation": "observed_flow",
+      "author": {
+        "human": "urn:uuid:00000000-0000-4000-8000-000000000091"
+      },
+      "confidence": "high",
+      "basis": {
+        "observation": {
+          "id": "urn:uuid:00000000-0000-4000-8000-000000000013",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "record": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000029",
+        "revision": 1
+      },
+      "relation": "decides",
+      "author": {
+        "human": "urn:uuid:00000000-0000-4000-8000-000000000091"
+      },
+      "confidence": "high",
+      "basis": {
+        "statement": {
+          "id": "urn:uuid:00000000-0000-4000-8000-000000000012",
+          "revision": 1
+        }
+      }
+    }
+  ]
+}

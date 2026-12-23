@@ -1,0 +1,1 @@
+Relay may own retention because the application sets the expiry policy.
