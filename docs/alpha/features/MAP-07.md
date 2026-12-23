@@ -65,12 +65,12 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- MAP-05 remains pending. Review inference rules, unsupported inputs and stale evidence before opening a factory scope.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
 ### Prerequisite artifacts
 
-- MAP-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-01 received [user acceptance](conductor://workspace?id=75046179-ff8f-4450-94cd-9391e27d4b74&session=eddbdde6-324a-4a77-a2e3-38ad676a3df9) at `288d55047ef3c98114fa17db980794e248482aad` for the [inventory library](https://api.github.com/repos/panoptes-ai/mythic/git/trees/7ca15f6030fb75800e60bd27f074f369aed7a8ec). See the [Rust API](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/b89d89a0349d76b37b8bf1895f3669174c83eb6f) and [limits and recovery](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/f22d5c2371c6d86468eef2e37a5c83c4b421abc9). Implement a trusted `Analyzer` over approved captured text. `Links::infer` validates both endpoints and nonempty UTF-8 byte ranges. Recheck `Report::freshness` after a scan. Exercise `late_inference_stays_with_the_old_generation_after_a_silent_edit` and the invalid output cases before adding semantic rules. Run `cargo test --manifest-path crates/mythic-inventory/Cargo.toml --locked --test inventory` for the [24 macOS and 25 Linux cases](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/497421dec007128eb79a89bbc3edee6705518f2b).
 - MAP-05: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - SEC-06 received [user acceptance](conductor://workspace?id=8328ec7d-1ce5-40ce-a482-81e36865e6ad&session=6f4c323f-5a06-46d8-8efe-e6bb8b0893d4) at `d80a6f779c0bbe2cbaea569d25286fb7c3aab796` for simulation only. In [mythic-context](https://api.github.com/repos/panoptes-ai/mythic/git/trees/8ae9fcc2c881e71eca61b31d59456847592f80ec), `Selector::inspect` reports eligibility and the collection evidence or denial. `select` requires every source and ancestor to be shareable and allowlisted at its exact revision. Call `replace` on changes. `simulate` rechecks the binding and policy before one in-memory release. Keep `Inspection`, `Denial` and `Disclosure` free of payloads. Run `cargo test --manifest-path crates/mythic-context/Cargo.toml --locked --test egress`. Preserve every input revision through traces, tool output and derived summaries. Bound external analysis separately. The simulation authorizes no external analysis.
 
