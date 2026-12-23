@@ -309,10 +309,20 @@ fn repository_readers_can_join_the_walkthrough_but_exclude_input_writers() -> Re
 
 #[test]
 fn workspace_and_inventory_can_be_claimed_together() -> Result<()> {
+    claim_together(&[("RUN-02", 34), ("MAP-01", 41)])
+}
+
+#[test]
+fn cancellation_recovery_and_relationships_can_be_claimed_together() -> Result<()> {
+    claim_together(&[("RUN-03", 35), ("RUN-05", 67), ("MAP-05", 57)])
+}
+
+fn claim_together(workers: &[(&str, u64)]) -> Result<()> {
     let (policy, features) = fixtures();
     let rows = project_rows(&policy);
     let mut state = State::default();
-    for (id, issue) in [("RUN-02", 34), ("MAP-01", 41)] {
+    for &(id, issue) in workers {
+        assert_eq!(policy.features[id].issue, issue);
         let updates = mythic_factory::project::plan(&policy, &features, &state, &rows)?;
         assert!(
             updates.iter().any(|u| u.issue == issue && u.to == "Ready"),
@@ -329,14 +339,34 @@ fn headless_workers_only_own_their_library() {
     for (id, directory) in [
         ("RUN-01", "crates/mythic-runtime/"),
         ("RUN-02", "crates/mythic-workspace/"),
+        ("RUN-03", "crates/mythic-cancellation/"),
+        ("RUN-05", "crates/mythic-recovery/"),
         ("MAP-01", "crates/mythic-inventory/"),
         ("MAP-04", "crates/mythic-decisions/"),
+        ("MAP-05", "crates/mythic-relationships/"),
         ("SEC-06", "crates/mythic-context/"),
         ("GIT-01", "crates/mythic-store/"),
         ("GIT-02", "crates/mythic-watch/"),
         ("GIT-03", "crates/mythic-merge/"),
     ] {
         assert_eq!(policy.features[id].scope.paths, [directory], "{id}");
+    }
+}
+
+#[test]
+fn downstream_scopes_exclude_writers_of_direct_and_transitive_inputs() {
+    let (policy, _) = fixtures();
+    for (reader, input) in [
+        ("RUN-03", "RUN-02"),
+        ("RUN-05", "RUN-02"),
+        ("MAP-05", "MAP-01"),
+    ] {
+        let scope = &policy.features[reader].scope;
+        let prerequisite = &policy.features[input].scope;
+        assert!(scope.conflicts(prerequisite), "{reader} and {input}");
+        for read in &prerequisite.reads {
+            assert!(scope.reads.contains(read), "{reader} needs {read}");
+        }
     }
 }
 
@@ -1257,8 +1287,9 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
             .collect::<Vec<_>>(),
         [
             "CDX-01", "CLD-01", "DSK-01", "FMT-01", "FMT-02", "FMT-03", "FMT-04", "GIT-01",
-            "GIT-02", "GIT-03", "MAP-01", "MAP-04", "RUN-01", "RUN-02", "RUN-06", "SEC-01",
-            "SEC-02", "SEC-03", "SEC-04", "SEC-06", "UX-01", "UX-02", "UX-05", "UX-06"
+            "GIT-02", "GIT-03", "MAP-01", "MAP-04", "MAP-05", "RUN-01", "RUN-02", "RUN-03",
+            "RUN-05", "RUN-06", "SEC-01", "SEC-02", "SEC-03", "SEC-04", "SEC-06", "UX-01", "UX-02",
+            "UX-05", "UX-06"
         ]
     );
     // Give the fake Project the expected starting state for all mapped issues.

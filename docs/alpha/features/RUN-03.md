@@ -47,7 +47,7 @@ Provider independence preserves accumulated product understanding while executio
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** implementation
+**Readiness:** ready · **Work type:** implementation
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -60,11 +60,42 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/RUN-03.md
 - CONTRIBUTING.md
 - src/README.md
+- crates/mythic-workspace/README.md
+- crates/mythic-workspace/src/lib.rs
+- crates/mythic-workspace/tests/isolation.rs
+- crates/mythic-runtime/README.md
+- crates/mythic-enforcement/README.md
+- docs/spec/mythic-execution/v0/README.md
 
-### Remaining blockers
+### Readiness review
 
-- Review native process identity, confirmed termination, escalation, revocation and partial cleanup. RUN-02 supplies no process control. A separate factory scope is required.
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+RUN-02 supplies job identity and guarded workspace removal. RUN-01 simulates cancellation. This ticket must demonstrate actual termination of a bounded tree of owned test processes on both platforms. RUN-05 cannot authorize a signal.
+
+### Owned deliverables
+
+- Create `crates/mythic-cancellation/Cargo.toml` with a local `[workspace]`, Rust 1.100.1 and root-equivalent lints. Include a Cargo-generated lockfile and a local `/target/` ignore rule.
+- Implement live cancellation, escalation and termination evidence in `src/lib.rs` and internal modules. Keep synthetic inputs in `fixtures/`, integration cases in `tests/termination.rs` and limits, recovery and AC evidence in `README.md` within that crate.
+
+### Startup steps
+
+- Claim RUN-03 on current main containing this handoff. Record HEAD and check for drift from planning revision `b35e14dfebc7ccb09a68eaf29688b8a50481437d`. Run the prerequisite checks before implementation.
+- Use the authenticated host's RUN-02 `Job` with its complete `binding` and exact `operation` revision. Distinguish each launch of the same job. A PID, path, branch or stored claim alone cannot identify a live process. Keep process evidence internal to this crate. Neither runtime ticket requires the other's proposed API.
+- On a blocking worker, supervise only trusted test helpers in private disposable directories. Pin ownership from launch through exit. Bound descendants, runtime, output and inherited resources. Use fixed executables and arguments with a clean environment. Arrange independent teardown even on fixture failure.
+- Record request, acknowledgment, escalation, observed exit and cleanup separately. Make repeated cancellation idempotent. Recheck current host authority and exclusive ownership after waits and before each effect. Do not act on a numeric identifier that could have been reassigned.
+- Confirm the whole owned tree has stopped and reap owned children. Keep unverified descendants, lost custody or unsupported platform guarantees explicit. Preserve earlier effects. Report stopping or unknown when the harness disconnects without proof.
+- Only after confirmed quiescence and explicit disposition may the host call `Project::cleanup`. Check both `Effect::Remove` approvals independently. Preserve changed work and report `remaining()` on partial failure.
+
+### Behavior examples
+
+- Cancel one of two active trees twice. Only the selected tree stops. A late duplicate changes neither the surviving task nor cleanup history.
+- A parent acknowledges and exits but a child ignores the request. Escalate within the authorized bound and require independent confirmation of child exit. A timeout alone leaves termination unknown.
+- Substitute process identity or revoke approval at a barrier before escalation. Issue no signal against the replacement. Preserve a user edit made before removal.
+
+### Verification commands and procedures
+
+- Run `git rev-parse HEAD:crates/mythic-workspace`. Match the accepted tree below and stop on drift. Run `cargo test --manifest-path crates/mythic-workspace/Cargo.toml --locked --all-features`. Expect two unit and 24 integration cases to pass with local Git.
+- After creating the crate, run `cargo fmt --manifest-path crates/mythic-cancellation/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-cancellation/Cargo.toml --locked --all-features --all-targets -- -D warnings`, `cargo build --manifest-path crates/mythic-cancellation/Cargo.toml --locked --all-features` and `cargo test --manifest-path crates/mythic-cancellation/Cargo.toml --locked --all-features`. Require exit 0 on macOS and Linux. Record both environments.
+- Run `cargo test --manifest-path crates/mythic-cancellation/Cargo.toml --locked --test termination` in the implementation. Use a bounded test-only Rust helper under `src/bin/` or `tests/` with explicit readiness barriers. Independently observe live and stopped descendants and an unrelated survivor. Exercise disconnect, duplicate requests, parent-first exit, escalation, revoked authority, cleanup interruption and deterministic PID reuse without targeting unrelated OS processes. Record real platform evidence separately from simulations.
 
 ### Prerequisite artifacts
 
@@ -72,12 +103,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+Choose internal types, native ownership mechanisms and bounded escalation timing. Document the supported process topology and gaps. No general command launcher, repository execution, provider access, policy changes, restart, scheduling, rollback or UI. Leave predecessors unchanged.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Give CDX-02 and CLD-02 the cancellation and disconnect evidence, ACT-03 and ACT-06 the cleanup rules, CFG-02 the escalation limits, ACT-05 the boundary between stopping and compensation, and SEC-05 the authority rechecks and revocation cases. Include accepted revisions, commands and remaining blockers for each. Reserve `handoffs` before editing shared metadata. Keep successors blocked for separate review.
 
 Direct successors: CDX-02, CLD-02, ACT-03, CFG-02, ACT-05, ACT-06, SEC-05
 

@@ -49,7 +49,7 @@ Provider independence preserves accumulated product understanding while executio
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** implementation
+**Readiness:** ready · **Work type:** implementation
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -62,11 +62,45 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/RUN-05.md
 - CONTRIBUTING.md
 - src/README.md
+- crates/mythic-workspace/README.md
+- crates/mythic-workspace/src/lib.rs
+- crates/mythic-workspace/tests/isolation.rs
+- crates/mythic-runtime/README.md
+- crates/mythic-enforcement/README.md
+- docs/spec/mythic-execution/v0/README.md
+- crates/mythic-audit/README.md
+- crates/mythic-audit/src/lib.rs
+- crates/mythic-audit/tests/history.rs
 
-### Remaining blockers
+### Readiness review
 
-- Review durable checkpoints, process identity, uncertain ref updates and restart authority. RUN-02 retains Git history but has no restart protocol. A separate factory scope is required.
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+RUN-02 retains candidate history but its replay protection is scoped to one owner. SEC-03 verifies a checkpointed prefix. Recovery must establish current process and provider identity independently. RUN-03 owns cancellation.
+
+### Owned deliverables
+
+- Create `crates/mythic-recovery/Cargo.toml` with a local `[workspace]`, Rust 1.100.1 and root-equivalent lints. Include a Cargo-generated lockfile and a local `/target/` ignore rule.
+- Implement durable checkpoints and restart reconciliation in `src/lib.rs` and internal modules. Keep synthetic inputs in `fixtures/`, integration cases in `tests/restart.rs` and limits, recovery and AC evidence in `README.md` within that crate.
+
+### Startup steps
+
+- Claim RUN-05 on current main containing this handoff. Record HEAD and check for drift from planning revision `b35e14dfebc7ccb09a68eaf29688b8a50481437d`. Run the prerequisite checks before implementation.
+- Use the authenticated host's RUN-02 `Job` with its complete `binding` and exact `operation` revision. Distinguish each launch of the same job. A PID, path, branch or stored claim alone cannot identify a live process. Keep process evidence internal to this crate. Neither runtime ticket requires the other's proposed API.
+- On a blocking worker, persist bounded, versioned recovery data in a private host-controlled location outside the checkout. Pin filesystem handles, reject aliases and unsafe links, serialize competing writers and detect stale or torn updates. Keep secrets, executable instructions and raw transcripts out of storage and errors.
+- Record pending effects before dispatch and separate confirmed outcomes from unknowns. Retain the whole SEC-03 checkpoint independently and in order. Reopen `History` and use `verify` against the trusted anchor. Preserve unanchored frames. Never infer success from an audit entry alone.
+- Reconcile RUN-02 `Receipt` and `Inputs` with independently supplied target history, both parents and retained task ref. Keep exact base, candidate, operation and result revisions. On uncertain publication inspect evidence read-only. Never republish, rerun or clean up from persisted data.
+- Recheck current authority, ownership and negotiated resume support after waits and at reattachment. Require fresh matching process and provider session evidence for the same launch. Distinguish live, finished, interrupted, unsupported resume and unknown. Record a gap rather than silently creating a replacement task.
+
+### Behavior examples
+
+- Restart the host while a synthetic provider remains alive. Only the matching, authorized session can reattach. Reused PID, different session, lost ownership or unsupported resume results in no attachment or new launch.
+- Interrupt after a counted effect but before retaining its checkpoint. Two restarts keep the outcome unknown and the effect count at one.
+- A completed publication retains its exact candidate and operation history. A loose object without matching ref evidence cannot prove publication. Leave an unrelated dirty worktree untouched.
+
+### Verification commands and procedures
+
+- Run `git rev-parse HEAD:crates/mythic-workspace HEAD:crates/mythic-audit`. Match both accepted trees below and stop on drift. Run `cargo test --manifest-path crates/mythic-workspace/Cargo.toml --locked --all-features`. Expect two unit and 24 integration cases to pass with local Git. Run `cargo test --manifest-path crates/mythic-audit/Cargo.toml --locked --test history`. Expect 15 passes.
+- After creating the crate, run `cargo fmt --manifest-path crates/mythic-recovery/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-recovery/Cargo.toml --locked --all-features --all-targets -- -D warnings`, `cargo build --manifest-path crates/mythic-recovery/Cargo.toml --locked --all-features` and `cargo test --manifest-path crates/mythic-recovery/Cargo.toml --locked --all-features`. Require exit 0 on macOS and Linux. Record both environments.
+- Run `cargo test --manifest-path crates/mythic-recovery/Cargo.toml --locked --test restart` in the implementation. Use disposable managed repositories, a synthetic provider and bounded test-only Rust subprocesses. Interrupt the host and provider independently at barriers around checkpoint writes and retention. Reopen in a fresh process. Compare observed liveness, refs, effect counts and unrelated files. Test corruption, replay, partial writes, link swaps, stale identity, contested recovery, denial and unsupported resume. Reap every test process.
 
 ### Prerequisite artifacts
 
@@ -75,12 +109,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+Choose a private checkpoint representation, persistence protocol and test harness within accepted contracts. Bound helper lifetimes, environment and output. No real provider access, arbitrary dispatch, automatic replay, production signalling, publication, cleanup, new portable schema or UI. Leave predecessors unchanged.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Give CDX-02 and CLD-02 the session matching, resume and denial cases. Give REL-02 restart barriers, corruption fixtures and independent effect counts. Include accepted revisions, commands and remaining blockers for each. Reserve `handoffs` before editing shared metadata. Keep successors blocked for separate review.
 
 Direct successors: CDX-02, CLD-02, REL-02
 

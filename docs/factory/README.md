@@ -167,6 +167,25 @@ host-controlled target. MAP-01 inspects approved inputs read-only. Neither
 worker needs the other’s proposed API or permission to run project code.
 Reserve `handoffs` separately, one worker at a time, for successor updates.
 
+## Cancellation, restart and semantic relationships
+
+These three headless libraries can run concurrently in separate worktrees.
+Each owns an isolated Rust workspace, lockfile, tests, fixtures and evidence.
+The policy also reserves the inputs used by each predecessor's checks.
+
+| Feature | Owned directory | Accepted inputs |
+| --- | --- | --- |
+| [RUN-03](../alpha/features/RUN-03.md) | `crates/mythic-cancellation/` | Managed task workspaces |
+| [RUN-05](../alpha/features/RUN-05.md) | `crates/mythic-recovery/` | Managed task workspaces and anchored audit history |
+| [MAP-05](../alpha/features/MAP-05.md) | `crates/mythic-relationships/` | Source inventory and portable inspection |
+
+Both runtime workers start from the host-bound RUN-02 `Job` and distinguish
+individual launches. RUN-03 owns live process control. RUN-05 reconciles
+durable evidence and must independently verify identity before reattachment.
+Neither worker depends on the other's proposed interface. Use only disposable
+test helpers. MAP-05 validates hand-authored relationships without extending
+the v0 wire format. Reserve `handoffs` separately for successor updates.
+
 ## Human evaluation and concept studies
 
 UX-05 can document the [approved guided extract](../alpha/evaluation-methods.md)
