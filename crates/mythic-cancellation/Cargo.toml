@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Panoptes Research, Inc.
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms under AGPL-3.0 Section 7 apply. See TRADEMARKS.md
+# at the root of this repository.
+
+[package]
+name = "mythic-cancellation"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace]
+resolver = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[[bin]]
+name = "mythic-stop-fixture"
+path = "tests/support/tree.rs"
+test = false
+bench = false
+
+[dependencies]
+mythic-workspace = { path = "../mythic-workspace" }
+close_fds = "=0.3.2"
+getrandom = "0.4"
+rustix = { version = "1", default-features = false, features = ["std", "process", "event"] }
+sha2 = { version = "0.11", default-features = false }
+tempfile = "3"
+
+[dev-dependencies]
+mythic-audit = { path = "../mythic-audit" }
+mythic-runtime = { path = "../mythic-runtime" }
