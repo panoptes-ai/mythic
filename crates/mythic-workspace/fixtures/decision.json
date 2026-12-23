@@ -1,0 +1,18 @@
+[
+  {
+    "schema_version": 0,
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000001",
+    "revision": 1,
+    "kind": "decision",
+    "text": "Only offer items that can be fulfilled.",
+    "classification": "explicit",
+    "lifecycle": "accepted",
+    "adoption": {
+      "actor": "urn:uuid:00000000-0000-4000-8000-000000000010",
+      "basis": "explicit-adoption",
+      "reference": { "id": "urn:uuid:00000000-0000-4000-8000-000000000011", "revision": 1 }
+    },
+    "observed_at": "2026-12-17T10:00:00Z",
+    "sources": []
+  }
+]
