@@ -1,0 +1,2 @@
+include Policy
+station Loom := inlet >> spindle >> outlet

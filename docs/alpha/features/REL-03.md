@@ -81,7 +81,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - ACT-04: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - ACT-05: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - ACT-06: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- MAP-07: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-07 received [user acceptance](conductor://workspace?id=42cd79e6-c66a-4479-8d9c-a099159dfa17&session=81dc5150-f289-4283-ae58-fb39fe7cfb38) at `2533c4d90bfe08d61312f5ee734a04e8d3b54008` for the [headless analysis library](https://api.github.com/repos/panoptes-ai/mythic/git/trees/ed9ecd114071ae101d76467ab090ad2378aeed56). See [Analysis::draft and Draft::validate](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/de237af3cdf1ceb5f078745461f7645dc430e658) and the [rules and limits](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/f832a5a08bee46ef6cfdf9642202d499ef9fcf25). Run `cargo test --manifest-path crates/mythic-analysis/Cargo.toml --locked --test analysis` for [22 cases](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/02f026bf8436346437e0406435916214797c517b) on macOS and Linux. Replay the [catalog, pipeline and unfamiliar assembly](https://api.github.com/repos/panoptes-ai/mythic/git/trees/adf69ca0f9543451819a826d76bbb9bad4c27af3). Expect five proposals, including two competing owners and an attributed decision statement. The offline context simulation supplies no live provider or self-hosting evidence.
 - MAP-08: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - ACT-07: pending accepted artifact, interface, and revision; issue closure is insufficient.
 

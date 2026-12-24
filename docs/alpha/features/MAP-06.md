@@ -65,14 +65,14 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- ACT-03, MAP-07 and MAP-08 remain pending. Review opt-in collection, revision correlation and redaction before opening a factory scope.
+- ACT-03 and MAP-08 remain pending. Review opt-in collection, revision correlation and redaction before opening a factory scope.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
 ### Prerequisite artifacts
 
 - MAP-05 received [user acceptance](conductor://workspace?id=e492ca49-5a93-4679-8b56-e1e679f4205a&session=b82003ac-f0c0-4214-b48e-e3a2e59e25fa) at `059fd714286a75c42ea44bc3e37d933c9aac9db3` for [semantic relationships v1](https://api.github.com/repos/panoptes-ai/mythic/git/trees/06bc9f59db7b49ddbfc8a9914b9141d18476a2ca). Use [Context::validate](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/2aa75ca9f018231db45653a48611b47f66a34978) with the matching report and v0 snapshot. For `observed_flow`, bind approved bytes independently to the exact assertion using `InputKind::Observation`. Require current explicit, available, observed or verified evidence with matching digest. See [evidence validation](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/993a7d80c5dcbea8b1521d7408f7fdbf4745256e). Only synthetic observations were tested. MAP-06 owns actual capture and correlation. Run `cargo test --manifest-path crates/mythic-relationships/Cargo.toml --locked --test relationships` for [23 cases](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/88c693a5e706c55ac6f9c7f08424fe0179b85098) on macOS and Linux.
 - ACT-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- MAP-07: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- MAP-07 received [user acceptance](conductor://workspace?id=42cd79e6-c66a-4479-8d9c-a099159dfa17&session=81dc5150-f289-4283-ae58-fb39fe7cfb38) at `2533c4d90bfe08d61312f5ee734a04e8d3b54008` for the [headless analysis library](https://api.github.com/repos/panoptes-ai/mythic/git/trees/ed9ecd114071ae101d76467ab090ad2378aeed56). See [Analysis::draft and Draft::validate](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/de237af3cdf1ceb5f078745461f7645dc430e658) and the [rules and limits](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/f832a5a08bee46ef6cfdf9642202d499ef9fcf25). Run `cargo test --manifest-path crates/mythic-analysis/Cargo.toml --locked --test analysis` for [22 cases](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/02f026bf8436346437e0406435916214797c517b) on macOS and Linux. Keep the rule and directed UTF-8 spans with each inferred flow. Neither a declaration nor a statement can supply observed execution. Correlate independent runtime evidence at the inspected revision.
 - MAP-08: pending accepted artifact, interface, and revision; issue closure is insufficient.
 
 ### Decision authority

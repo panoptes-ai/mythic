@@ -2541,9 +2541,9 @@
           },
           {
             "feature": "MAP-07",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ed9ecd114071ae101d76467ab090ad2378aeed56",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ed9ecd114071ae101d76467ab090ad2378aeed56"
           },
           {
             "feature": "MAP-08",
@@ -2553,7 +2553,7 @@
           }
         ],
         "blockers": [
-          "MAP-07 and MAP-08 remain pending. Review the links between decisions, architecture and observed behavior before opening a factory scope.",
+          "MAP-08 remains pending. Review the links between decisions, architecture and observed behavior before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -3554,9 +3554,9 @@
           },
           {
             "feature": "MAP-07",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ed9ecd114071ae101d76467ab090ad2378aeed56",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ed9ecd114071ae101d76467ab090ad2378aeed56"
           },
           {
             "feature": "MAP-08",
@@ -4011,9 +4011,9 @@
           },
           {
             "feature": "MAP-07",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ed9ecd114071ae101d76467ab090ad2378aeed56",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ed9ecd114071ae101d76467ab090ad2378aeed56"
           },
           {
             "feature": "MAP-08",
@@ -4023,7 +4023,7 @@
           }
         ],
         "blockers": [
-          "ACT-03, MAP-07 and MAP-08 remain pending. Review opt-in collection, revision correlation and redaction before opening a factory scope.",
+          "ACT-03 and MAP-08 remain pending. Review opt-in collection, revision correlation and redaction before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -4831,9 +4831,9 @@
           },
           {
             "feature": "MAP-07",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:ed9ecd114071ae101d76467ab090ad2378aeed56",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/ed9ecd114071ae101d76467ab090ad2378aeed56"
           },
           {
             "feature": "UX-03",
@@ -4849,7 +4849,7 @@
           }
         ],
         "blockers": [
-          "MAP-07, UX-03 and DSK-03 remain pending. Review correction and refresh behavior before opening a factory scope.",
+          "UX-03 and DSK-03 remain pending. Review correction and refresh behavior before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
