@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: 2026 Panoptes Research, Inc.
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms under AGPL-3.0 Section 7 apply. See TRADEMARKS.md
+# at the root of this repository.
+
+[package]
+name = "mythic-revocation"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace]
+resolver = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+mythic-audit = { path = "../mythic-audit" }
+mythic-cancellation = { path = "../mythic-cancellation" }
+mythic-enforcement = { path = "../mythic-enforcement", features = ["marker-test"] }
+mythic-workspace = { path = "../mythic-workspace" }
+uuid = { version = "1", default-features = false }
+
+[dev-dependencies]
+mythic-runtime = { path = "../mythic-runtime" }
+sha2 = { version = "=0.10.9", default-features = false }
+tempfile = "3"
+
+# Build the two reviewed images from their original sources, only for native tests.
+[features]
+fixtures = ["dep:close_fds", "dep:rustix", "dep:seatbelt-rs", "dep:seccompiler", "dep:libc"]
+
+[[bin]]
+name = "revocation-tree"
+path = "../mythic-cancellation/tests/support/tree.rs"
+required-features = ["fixtures"]
+test = false
+bench = false
+
+[[bin]]
+name = "revocation-marker"
+path = "../mythic-enforcement/src/bin/marker.rs"
+required-features = ["fixtures"]
+test = false
+bench = false
+
+[[test]]
+name = "revocation"
+required-features = ["fixtures"]
+
+[dependencies.close_fds]
+version = "=0.3.2"
+optional = true
+
+[dependencies.rustix]
+version = "=1.1.6"
+features = ["process", "event"]
+optional = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+seatbelt-rs = { version = "=0.1.0", optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = { version = "=0.2.191", optional = true }
+seccompiler = { version = "=0.5.0", optional = true }
