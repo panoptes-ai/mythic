@@ -76,4 +76,4 @@
 | UX-05 | feature | [#112 — UX-05: Document the guided HTML change review](https://github.com/panoptes-ai/mythic/issues/112) | UX | ready |
 | UX-06 | feature | [#113 — UX-06: Demonstrate the Mythic experience on a real product change](https://github.com/panoptes-ai/mythic/issues/113) | UX | ready |
 | UX-07 | feature | [#114 — UX-07: Measure compounding understanding across successive changes](https://github.com/panoptes-ai/mythic/issues/114) | UX | blocked |
-| UX-08 | feature | [#118 — UX-08: Establish the independent terminal and editor baseline](https://github.com/panoptes-ai/mythic/issues/118) | UX | blocked |
+| UX-08 | feature | [#118 — UX-08: Establish the independent terminal and editor baseline](https://github.com/panoptes-ai/mythic/issues/118) | UX | ready |

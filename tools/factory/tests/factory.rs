@@ -93,7 +93,7 @@ fn three_foundations_coexist() {
     s.validate().unwrap();
 }
 #[test]
-fn scheduler_walkthrough_can_start_while_the_terminal_baseline_is_blocked() -> Result<()> {
+fn terminal_baseline_is_ready_while_its_successors_remain_blocked() -> Result<()> {
     let (policy, features) = fixtures();
     let rows = project_rows(&policy);
     let updates = mythic_factory::project::plan(&policy, &features, &State::default(), &rows)?;
@@ -102,7 +102,7 @@ fn scheduler_walkthrough_can_start_while_the_terminal_baseline_is_blocked() -> R
         ("UX-02", 19, "Ready"),
         ("UX-06", 113, "Ready"),
         ("UX-07", 114, "Backlog"),
-        ("UX-08", 118, "Backlog"),
+        ("UX-08", 118, "Ready"),
     ] {
         assert_eq!(policy.features[id].issue, issue);
         assert!(
@@ -110,6 +110,12 @@ fn scheduler_walkthrough_can_start_while_the_terminal_baseline_is_blocked() -> R
             "{id}"
         );
     }
+    let decision = policy.backlog_issues["UX-03"];
+    assert!(
+        updates
+            .iter()
+            .any(|u| u.issue == decision && u.to == "Backlog")
+    );
     Ok(())
 }
 
@@ -1198,11 +1204,13 @@ case "$1:$2" in
           *"project=proj -f field=status -f item=item-18 -f option=busy") item=18; cp "$file.claiming" "$file" ;;
           *"project=proj -f field=status -f item=item-19 -f option=backlog") item=19; cp "$file.blocking-concepts" "$file" ;;
           *"project=proj -f field=status -f item=item-112 -f option=backlog") item=112; cp "$file.blocking-guided" "$file" ;;
-          *"project=proj -f field=status -f item=item-113 -f option=backlog") item=113; cp "$file.busy" "$file" ;;
+          *"project=proj -f field=status -f item=item-113 -f option=backlog") item=113; cp "$file.blocking-walkthrough" "$file" ;;
+          *"project=proj -f field=status -f item=item-118 -f option=backlog") item=118; cp "$file.busy" "$file" ;;
           *"project=proj -f field=status -f item=item-18 -f option=ready") item=18; cp "$file.releasing" "$file" ;;
           *"project=proj -f field=status -f item=item-19 -f option=ready") item=19; cp "$file.restoring-concepts" "$file" ;;
           *"project=proj -f field=status -f item=item-112 -f option=ready") item=112; cp "$file.restoring-guided" "$file" ;;
-          *"project=proj -f field=status -f item=item-113 -f option=ready") item=113; cp "$file.ready" "$file" ;;
+          *"project=proj -f field=status -f item=item-113 -f option=ready") item=113; cp "$file.restoring-walkthrough" "$file" ;;
+          *"project=proj -f field=status -f item=item-118 -f option=ready") item=118; cp "$file.ready" "$file" ;;
           *) exit 1 ;;
         esac
         printf '{"data":{"updateProjectV2ItemFieldValue":{"projectV2Item":{"id":"item-%s"}}}}\n' "$item" ;;
@@ -1307,7 +1315,7 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
             "CDX-01", "CLD-01", "DSK-01", "FMT-01", "FMT-02", "FMT-03", "FMT-04", "GIT-01",
             "GIT-02", "GIT-03", "MAP-01", "MAP-04", "MAP-05", "MAP-07", "RUN-01", "RUN-02",
             "RUN-03", "RUN-05", "RUN-06", "SEC-01", "SEC-02", "SEC-03", "SEC-04", "SEC-05",
-            "SEC-06", "UX-01", "UX-02", "UX-05", "UX-06"
+            "SEC-06", "UX-01", "UX-02", "UX-05", "UX-06", "UX-08"
         ]
     );
     // Give the fake Project the expected starting state for all mapped issues.
@@ -1318,10 +1326,12 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
         ("claiming", "In progress", &[]),
         ("blocking-concepts", "In progress", &[19]),
         ("blocking-guided", "In progress", &[19, 112]),
-        ("busy", "In progress", &[19, 112, 113]),
-        ("releasing", "Ready", &[19, 112, 113]),
-        ("restoring-concepts", "Ready", &[112, 113]),
-        ("restoring-guided", "Ready", &[113]),
+        ("blocking-walkthrough", "In progress", &[19, 112, 113]),
+        ("busy", "In progress", &[19, 112, 113, 118]),
+        ("releasing", "Ready", &[19, 112, 113, 118]),
+        ("restoring-concepts", "Ready", &[112, 113, 118]),
+        ("restoring-guided", "Ready", &[113, 118]),
+        ("restoring-walkthrough", "Ready", &[118]),
     ] {
         let nodes: Vec<_> = project_rows(&policy).into_iter().map(|(number, row)| {
             let title = row["title"].as_str().unwrap();
@@ -1396,7 +1406,8 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
             {"issue":18,"from":"In progress","to":"Ready"},
             {"issue":19,"from":"Backlog","to":"Ready"},
             {"issue":112,"from":"Backlog","to":"Ready"},
-            {"issue":113,"from":"Backlog","to":"Ready"}
+            {"issue":113,"from":"Backlog","to":"Ready"},
+            {"issue":118,"from":"Backlog","to":"Ready"}
         ])
     );
     assert!(!invoke(&["sync-project", "--apply"])?.status.success());
@@ -1601,7 +1612,7 @@ fn project_repairs_drift_without_granting_unreviewed_work() -> Result<()> {
     assert_eq!(status(30), Some("Backlog"));
     assert_eq!(status(19), Some("Ready"));
     assert_eq!(status(113), Some("Ready"));
-    assert_eq!(status(118), Some("Backlog"));
+    assert_eq!(status(118), Some("Ready"));
     assert_eq!(status(999), None);
     for update in changes {
         rows.get_mut(&update.issue).unwrap()["status"] = json!(update.to);
