@@ -162,6 +162,17 @@
       ],
       "paths": ["crates/mythic-credentials/"]
     },
+    "SEC-05": {
+      "issue": 63,
+      "writes": ["code/revocation"],
+      "reads": ["code/enforcement", "code/audit", "code/task-cancellation", "code/task-workspaces", "code/task-lifecycle", "code/metadata-reconciliation", "code/repository-storage", "code/portable-inspection", "code/desktop-foundation", "contract/authority", "contract/execution", "contract/portable-format"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "crates/mythic-revocation/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "crates/mythic-revocation/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-revocation/Cargo.toml", "--locked", "--all-features"]
+      ],
+      "paths": ["crates/mythic-revocation/"]
+    },
     "RUN-01": {
       "issue": 33,
       "writes": ["code/task-lifecycle"],
@@ -300,7 +311,6 @@
     "ACT-04": 59,
     "ACT-05": 60,
     "ACT-06": 61,
-    "SEC-05": 63,
     "MAP-07": 65,
     "MAP-08": 66,
     "ACT-07": 70
