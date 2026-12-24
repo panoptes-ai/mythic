@@ -47,7 +47,8 @@ The [security libraries](../factory/README.md#security-implementations),
 [repository storage, observation and merge libraries](../factory/README.md#repository-storage),
 [task workspace and inventory libraries](../factory/README.md#task-workspaces-and-project-inventory),
 [cancellation, recovery and relationship libraries](../factory/README.md#cancellation-restart-and-semantic-relationships),
-and [revocation library](../factory/README.md#running-task-revocation)
+[revocation library](../factory/README.md#running-task-revocation)
+and [source analysis library](../factory/README.md#source-analysis)
 use independent workspaces. Each manifest triggers its checks as soon as it exists.
 Register new isolated manifests and library doctests in the runner when adding them.
 

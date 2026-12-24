@@ -159,6 +159,7 @@ fn main() -> Result<()> {
         "crates/mythic-recovery/Cargo.toml",
         "crates/mythic-inventory/Cargo.toml",
         "crates/mythic-relationships/Cargo.toml",
+        "crates/mythic-analysis/Cargo.toml",
         "crates/mythic-decisions/Cargo.toml",
         "crates/mythic-context/Cargo.toml",
         "crates/mythic-scheduler/Cargo.toml",

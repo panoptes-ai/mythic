@@ -186,6 +186,16 @@ Neither worker depends on the other's proposed interface. Use only disposable
 test helpers. MAP-05 validates hand-authored relationships without extending
 the v0 wire format. Reserve `handoffs` separately for successor updates.
 
+## Source analysis
+
+[MAP-07](../alpha/features/MAP-07.md) owns only `crates/mythic-analysis/`.
+Its isolated Rust workspace reads inventory, semantic relationships,
+provider context and their inputs. Use approved captures and disposable
+fixtures. Preserve competing proposals and report gaps in coverage.
+Decision authority requires an attributed statement. External analysis
+is limited to the offline context simulation. Reserve `handoffs` separately
+before updating the four successors.
+
 ## Running task revocation
 
 [SEC-05](../alpha/features/SEC-05.md) owns only `crates/mythic-revocation/`,
