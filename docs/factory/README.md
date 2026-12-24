@@ -213,10 +213,11 @@ the scope.
 ## Human evaluation and concept studies
 
 UX-05 can document the [approved guided extract](../alpha/evaluation-methods.md)
-without private session access. UX-08 retains the scored terminal baseline.
-Its handoff remains blocked pending review, participant access and a separate
-scorer. Keep identifying information and raw responses outside the repository,
-issues and coordination ledger. Automated checks cannot attest human judgment.
+without private session access. UX-08 requires an independent terminal and
+editor session. Recheck participant eligibility, consent, private storage
+and a separate scorer before starting. Keep identifying information and raw
+responses outside the repository, issues and coordination ledger. Automated
+checks cannot attest human judgment.
 
 | Feature | Owned directory under `docs/research/` | Input |
 | --- | --- | --- |
