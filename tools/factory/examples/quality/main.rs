@@ -155,6 +155,7 @@ fn main() -> Result<()> {
         "crates/mythic-runtime/Cargo.toml",
         "crates/mythic-workspace/Cargo.toml",
         "crates/mythic-cancellation/Cargo.toml",
+        "crates/mythic-revocation/Cargo.toml",
         "crates/mythic-recovery/Cargo.toml",
         "crates/mythic-inventory/Cargo.toml",
         "crates/mythic-relationships/Cargo.toml",

@@ -186,6 +186,20 @@ Neither worker depends on the other's proposed interface. Use only disposable
 test helpers. MAP-05 validates hand-authored relationships without extending
 the v0 wire format. Reserve `handoffs` separately for successor updates.
 
+## Running task revocation
+
+[SEC-05](../alpha/features/SEC-05.md) owns only `crates/mythic-revocation/`,
+an isolated Rust workspace. It reads enforcement, audit, cancellation and
+their inputs, including the managed workspace publication checks. It can
+share those inputs with recovery. Reserve `handoffs` separately for the
+three successor updates.
+
+Use the fixed marker, trusted two-process fixture and disposable Git history.
+Revoking task authority grants no permission to signal a process, remove
+files or publish a change. Require independent stop evidence and preserve
+any effects already admitted. General commands and providers remain outside
+the scope.
+
 ## Human evaluation and concept studies
 
 UX-05 can document the [approved guided extract](../alpha/evaluation-methods.md)
