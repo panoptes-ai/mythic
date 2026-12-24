@@ -49,7 +49,7 @@ An open, inspectable history of why and how the product evolved compounds across
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** implementation
+**Readiness:** ready · **Work type:** implementation
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -62,11 +62,37 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/MAP-07.md
 - CONTRIBUTING.md
 - src/README.md
+- crates/mythic-inventory/README.md
+- crates/mythic-inventory/src/analysis.rs
+- crates/mythic-relationships/README.md
+- crates/mythic-relationships/src/evidence.rs
+- crates/mythic-context/README.md
+- crates/mythic-context/src/lib.rs
 
-### Remaining blockers
+### Owned deliverables
 
-- Review inference rules, unsupported inputs and stale evidence before opening a factory scope.
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+- Create an isolated Rust 1.100.1 library in `crates/mythic-analysis/` with its own Cargo.toml, generated lockfile, root-equivalent lints and local `/target/` ignore rule.
+- Keep the analysis and coverage API in `src/lib.rs` and internal modules. Put annotated examples in `fixtures/`, integration tests in `tests/analysis.rs` and rules, limits, recovery and AC-01 through AC-08 evidence in the crate README.
+
+### Startup steps
+
+- Claim MAP-07 on main containing this packet. Record HEAD and compare the three accepted trees with planning revision `375677b8af2ef54ad51ea9f5b8d2738425528209`. Resolve drift before proceeding.
+- Use MAP-01 `Capture::analyze` with a trusted replaceable `Analyzer` on approved text. Provide a language-independent rule for explicit source cues. Preserve skipped entries, omissions, generated exclusions, unsupported files and failed or truncated batches. Bound work and output on a blocking worker.
+- Bind each inference to the exact rule, directed spans and host-mapped endpoints. Require independent proposed v0 claims with compatible predicates. Use MAP-05 `annotation_content_id` and `Context::validate` with the matching snapshot for current use. Keep distinct competitors. Require attributed statements for decision authority. Never promote a proposal or infer observed execution.
+- Check host authority and rescan after waits. Preserve scope, generation, revision and evidence identity. Withhold stale or unknown results from current use. For simulated external analysis use SEC-06 `Selector` with exact input lineage, policy and collection proof. Recheck before release. Keep live modes unsupported.
+
+### Behavior examples
+
+- An ownership declaration links a component to a concern. A separate forwarding cue suggests a flow. A competing owner remains visible. An include alone supplies neither runtime nor authority evidence.
+- On an unfamiliar stack accept an attributed human or agent statement. A generated file and a denied read remain coverage gaps. A silent edit invalidates the old candidate even at an unchanged path.
+- A derived summary with an excluded parent or a policy change before simulated delivery produces zero sends. Never echo private content in diagnostics.
+
+### Verification commands and procedures
+
+- Run `git rev-parse HEAD:crates/mythic-inventory HEAD:crates/mythic-relationships HEAD:crates/mythic-context`. Expect the MAP-01, MAP-05 and SEC-06 trees below in order.
+- Run `cargo test --manifest-path crates/mythic-inventory/Cargo.toml --locked --test inventory`, `cargo test --manifest-path crates/mythic-relationships/Cargo.toml --locked --test relationships` and `cargo test --manifest-path crates/mythic-context/Cargo.toml --locked --test egress`. Expect 24 inventory cases on macOS and 25 on Linux, plus 23 relationship and 17 egress cases on each.
+- After creating the crate, run `cargo fmt --manifest-path crates/mythic-analysis/Cargo.toml --all --check`, `cargo clippy --manifest-path crates/mythic-analysis/Cargo.toml --locked --all-features --all-targets -- -D warnings`, `cargo build --manifest-path crates/mythic-analysis/Cargo.toml --locked --all-features` and `cargo test --manifest-path crates/mythic-analysis/Cargo.toml --locked --all-features`. Require exit 0 on macOS and Linux.
+- Run `cargo test --manifest-path crates/mythic-analysis/Cargo.toml --locked --test analysis` on both hosts using disposable local repositories. Compare three distinct stack shapes with hand-annotated expectations. Check exact UTF-8 ranges, attribution, conflicts, stale results, unsupported inputs, limits and denied egress. Require proposal-only output.
 
 ### Prerequisite artifacts
 
@@ -76,12 +102,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+Choose bounded lexical rules, internal types and test fixtures. No new wire fields, predecessor edits, repository writes, UI, adoption, runtime observation, live providers or execution of project code.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Reserve `handoffs` before shared edits. Give MAP-02 the evidence bindings, MAP-06 the inference limits, MAP-08 the competing proposals and freshness rules, and REL-03 the reproducible examples. Retain all other blockers and pin the accepted revisions.
 
 Direct successors: MAP-02, REL-03, MAP-06, MAP-08
 

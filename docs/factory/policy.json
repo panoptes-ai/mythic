@@ -261,6 +261,17 @@
       ],
       "paths": ["crates/mythic-relationships/"]
     },
+    "MAP-07": {
+      "issue": 65,
+      "writes": ["code/source-analysis"],
+      "reads": ["contract/semantic-relationships", "code/provider-context", "code/credentials", "contract/authority", "code/project-inventory", "code/source-observation", "code/repository-storage", "code/portable-inspection", "contract/portable-format", "contract/execution"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "crates/mythic-analysis/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "crates/mythic-analysis/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-analysis/Cargo.toml", "--locked", "--all-features"]
+      ],
+      "paths": ["crates/mythic-analysis/"]
+    },
     "SEC-06": {
       "issue": 64,
       "writes": ["code/provider-context"],
@@ -311,7 +322,6 @@
     "ACT-04": 59,
     "ACT-05": 60,
     "ACT-06": 61,
-    "MAP-07": 65,
     "MAP-08": 66,
     "ACT-07": 70
   },

@@ -322,6 +322,11 @@ fn revocation_can_share_workspace_and_audit_inputs_with_recovery() -> Result<()>
     claim_together(&[("RUN-05", 67), ("SEC-05", 63)])
 }
 
+#[test]
+fn source_analysis_can_share_inspector_inputs_with_decisions() -> Result<()> {
+    claim_together(&[("MAP-04", 56), ("MAP-07", 65)])
+}
+
 fn claim_together(workers: &[(&str, u64)]) -> Result<()> {
     let (policy, features) = fixtures();
     let rows = project_rows(&policy);
@@ -349,6 +354,7 @@ fn headless_workers_only_own_their_library() {
         ("MAP-01", "crates/mythic-inventory/"),
         ("MAP-04", "crates/mythic-decisions/"),
         ("MAP-05", "crates/mythic-relationships/"),
+        ("MAP-07", "crates/mythic-analysis/"),
         ("SEC-05", "crates/mythic-revocation/"),
         ("SEC-06", "crates/mythic-context/"),
         ("GIT-01", "crates/mythic-store/"),
@@ -366,6 +372,9 @@ fn downstream_scopes_exclude_writers_of_direct_and_transitive_inputs() {
         ("RUN-03", "RUN-02"),
         ("RUN-05", "RUN-02"),
         ("MAP-05", "MAP-01"),
+        ("MAP-07", "MAP-01"),
+        ("MAP-07", "MAP-05"),
+        ("MAP-07", "SEC-06"),
         ("SEC-05", "SEC-02"),
         ("SEC-05", "SEC-03"),
         ("SEC-05", "RUN-03"),
@@ -1296,9 +1305,9 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
             .collect::<Vec<_>>(),
         [
             "CDX-01", "CLD-01", "DSK-01", "FMT-01", "FMT-02", "FMT-03", "FMT-04", "GIT-01",
-            "GIT-02", "GIT-03", "MAP-01", "MAP-04", "MAP-05", "RUN-01", "RUN-02", "RUN-03",
-            "RUN-05", "RUN-06", "SEC-01", "SEC-02", "SEC-03", "SEC-04", "SEC-05", "SEC-06",
-            "UX-01", "UX-02", "UX-05", "UX-06"
+            "GIT-02", "GIT-03", "MAP-01", "MAP-04", "MAP-05", "MAP-07", "RUN-01", "RUN-02",
+            "RUN-03", "RUN-05", "RUN-06", "SEC-01", "SEC-02", "SEC-03", "SEC-04", "SEC-05",
+            "SEC-06", "UX-01", "UX-02", "UX-05", "UX-06"
         ]
     );
     // Give the fake Project the expected starting state for all mapped issues.

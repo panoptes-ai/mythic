@@ -67,7 +67,7 @@
 | SEC-04 | feature | [#62 — SEC-04: Isolate credential access and redact sensitive diagnostics](https://github.com/panoptes-ai/mythic/issues/62) | SEC | ready |
 | SEC-05 | feature | [#63 — SEC-05: Revoke and re-evaluate authority during execution](https://github.com/panoptes-ai/mythic/issues/63) | SEC | ready |
 | SEC-06 | feature | [#64 — SEC-06: Control provider-bound context and resist instruction contamination](https://github.com/panoptes-ai/mythic/issues/64) | SEC | ready |
-| MAP-07 | feature | [#65 — MAP-07: Derive semantic relationships from source evidence](https://github.com/panoptes-ai/mythic/issues/65) | MAP | blocked |
+| MAP-07 | feature | [#65 — MAP-07: Derive semantic relationships from source evidence](https://github.com/panoptes-ai/mythic/issues/65) | MAP | ready |
 | MAP-08 | feature | [#66 — MAP-08: Inspect, author, and correct semantic architecture relationships](https://github.com/panoptes-ai/mythic/issues/66) | MAP | blocked |
 | RUN-05 | feature | [#67 — RUN-05: Reconcile durable task state after restart](https://github.com/panoptes-ai/mythic/issues/67) | RUN | ready |
 | RUN-06 | feature | [#68 — RUN-06: Schedule parallel tasks within user-configured resource budgets](https://github.com/panoptes-ai/mythic/issues/68) | RUN | ready |
