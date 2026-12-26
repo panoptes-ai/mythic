@@ -8,7 +8,7 @@ A single developer can use Mythic to build Mythic while understanding what chang
 
 ## Planning authority and status
 
-This is the **Alpha** root artifact and program issue. All themes, epics, and feature tickets in this plan roll up here through native GitHub parent/sub-issue relationships. The roadmap is capability-based, not date-based. Feature definitions are proposed delivery specifications derived from confirmed product direction; listing them does not imply their implementation or UX is already accepted. The [evaluation methods](evaluation-methods.md) distinguish guided HTML exploration (UX-05) from the independent terminal baseline (UX-08). UX-02 explores concepts and UX-06 tests a real change. UX-03 needs those results and UX-08 before selecting a direction. UX-07 also requires UX-08.
+This is the **Alpha** root artifact and program issue. All themes, epics, and feature tickets in this plan roll up here through native GitHub parent/sub-issue relationships. The roadmap is capability-based, not date-based. Feature definitions are proposed delivery specifications derived from confirmed product direction; listing them does not imply their implementation or UX is already accepted. The [evaluation methods](evaluation-methods.md) distinguish guided HTML exploration (UX-05) from the independent terminal baseline (UX-08). UX-02 explores concepts and UX-06 tests a real change. UX-03 can propose a provisional direction from those two studies. UX-07 and the REL-03 release evaluation require the independent UX-08 baseline.
 
 ## Confirmed alpha boundary
 
@@ -62,7 +62,7 @@ These are dependency-aware workstreams, not twelve mandatory serial phases. UX r
 - Higher-level edits complete the proposal → implementation → independent verification → reconciliation loop, with reversible changes undoable through recorded compensation.
 - Actual product alternatives can be experienced and critiqued; the user’s retained understanding is evaluated separately from assisted lookup.
 - Running-task revocation and provider-bound context controls pass hostile-input and sensitive-data fixtures in supported harness modes.
-- REL-03 demonstrates self-development using Mythic, with an evidence-backed evaluation rather than a promotional demo.
+- REL-03 demonstrates self-development using Mythic, with an accepted UX-08 reference, a comparability assessment and the UX-04 evaluation.
 
 ## Required ticket contract
 

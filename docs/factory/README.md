@@ -223,13 +223,15 @@ checks cannot attest human judgment.
 | --- | --- | --- |
 | [UX-05](../alpha/features/UX-05.md) | `guided-review/` | Protocol and approved completion, elapsed times and limitations |
 | [UX-02](../alpha/features/UX-02.md) | `interaction-concepts/` | Protocol and accepted guided report |
+| [UX-03](../alpha/features/UX-03.md) | `interaction-decision/README.md` | Accepted UX-02 recordings and UX-06 walkthroughs |
 | [UX-06](../alpha/features/UX-06.md) | `change-walkthrough/` | Concept comparison and pinned scheduler evidence |
 | [UX-07](../alpha/features/UX-07.md) | `history-study/` | Protocol and accepted UX-08 baseline |
 | [UX-08](../alpha/features/UX-08.md) | `human-baseline/` | UX-01 revision 2 protocol and fixtures |
 
-UX-02 and UX-08 have independent outputs. UX-03 requires the accepted
-UX-08 baseline alongside UX-02 and UX-06. No study grants authority to
-contact a participant, call a provider or edit application UI. Reserve `handoffs`
+UX-03 can run alongside UX-08. It uses only the accepted study artifacts
+to propose provisional behavior. UX-07 and REL-03 still require independent
+UX-08 evidence. No study grants authority to contact a participant, call a
+provider or edit application UI. Reserve `handoffs`
 separately when recording accepted evidence in successors.
 
 ## Worker startup

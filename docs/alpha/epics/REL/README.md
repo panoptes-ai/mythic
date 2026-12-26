@@ -55,3 +55,4 @@ Only the child feature deliverables are in scope. This epic does not introduce p
 - [SEC-05](../../features/SEC-05.md)
 - [SEC-06](../../features/SEC-06.md)
 - [UX-04](../../features/UX-04.md)
+- [UX-08](../../features/UX-08.md)

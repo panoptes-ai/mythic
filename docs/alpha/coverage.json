@@ -1048,6 +1048,12 @@
             "AC-05",
             "AC-06"
           ]
+        },
+        {
+          "feature": "REL-03",
+          "criteria": [
+            "AC-04"
+          ]
         }
       ],
       "status": "Specified; not implemented or validated"
