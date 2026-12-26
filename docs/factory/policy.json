@@ -21,6 +21,13 @@
       "checks": [],
       "paths": ["docs/research/interaction-concepts/"]
     },
+    "UX-03": {
+      "issue": 20,
+      "writes": ["research/interaction-decision"],
+      "reads": ["research/interaction-concepts", "research/change-walkthrough"],
+      "checks": [],
+      "paths": ["docs/research/interaction-decision/README.md"]
+    },
     "UX-05": {
       "issue": 112,
       "writes": ["research/guided-review"],
@@ -299,7 +306,6 @@
     }
   },
   "backlog_issues": {
-    "UX-03": 20,
     "DSK-02": 22,
     "DSK-03": 23,
     "RUN-04": 36,

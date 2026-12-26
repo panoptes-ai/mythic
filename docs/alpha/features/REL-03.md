@@ -27,7 +27,7 @@ Daily use validates that understanding and control scale with agent throughput r
 - [ ] **AC-01:** The user explains what changed, how affected architecture works, and which decisions drove it with evidence
 - [ ] **AC-02:** They intervene at more than one abstraction level and export the resulting explanation
 - [ ] **AC-03:** A fresh decision is captured during work without promoting an unaccepted suggestion; its implemented effect is traced through an exercised runtime behavior
-- [ ] **AC-04:** The finalized UX-04 immediate/delayed explanation and transfer protocol passes its predeclared rubric; assisted lookup is scored separately
+- [ ] **AC-04:** Link the accepted UX-08 baseline and assess comparability. The finalized UX-04 immediate/delayed explanation and transfer protocol must pass its predeclared rubric with assisted lookup scored separately.
 - [ ] **AC-05:** The user compares actual product alternatives, adopts a judgment, completes a higher-level change, and reverses a reversible effect with retained history
 
 ### Edge cases / unhappy paths
@@ -42,7 +42,7 @@ Daily use validates that understanding and control scale with agent throughput r
 
 ## Delivery boundary
 
-**Inputs:** Accepted, versioned outputs of ACT-02, ACT-03, CFG-03, REL-01, REL-02, UX-04, MAP-06, ACT-04, ACT-05, ACT-06, MAP-07, MAP-08, ACT-07.
+**Inputs:** Accepted, versioned outputs of ACT-02, ACT-03, CFG-03, REL-01, REL-02, UX-04, MAP-06, ACT-04, ACT-05, ACT-06, MAP-07, MAP-08, ACT-07, UX-08.
 
 **Outputs:** The intended user demonstrates the alpha value while using Mythic to build Mythic.
 
@@ -63,9 +63,11 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/REL-03.md
 - CONTRIBUTING.md
 - src/README.md
+- docs/alpha/evaluation-methods.md
 
 ### Remaining blockers
 
+- UX-08 must supply the accepted independent terminal and editor baseline. Guided sessions cannot satisfy this release prerequisite.
 - Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
@@ -84,6 +86,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - MAP-07 received [user acceptance](conductor://workspace?id=42cd79e6-c66a-4479-8d9c-a099159dfa17&session=81dc5150-f289-4283-ae58-fb39fe7cfb38) at `2533c4d90bfe08d61312f5ee734a04e8d3b54008` for the [headless analysis library](https://api.github.com/repos/panoptes-ai/mythic/git/trees/ed9ecd114071ae101d76467ab090ad2378aeed56). See [Analysis::draft and Draft::validate](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/de237af3cdf1ceb5f078745461f7645dc430e658) and the [rules and limits](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/f832a5a08bee46ef6cfdf9642202d499ef9fcf25). Run `cargo test --manifest-path crates/mythic-analysis/Cargo.toml --locked --test analysis` for [22 cases](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/02f026bf8436346437e0406435916214797c517b) on macOS and Linux. Replay the [catalog, pipeline and unfamiliar assembly](https://api.github.com/repos/panoptes-ai/mythic/git/trees/adf69ca0f9543451819a826d76bbb9bad4c27af3). Expect five proposals, including two competing owners and an attributed decision statement. The offline context simulation supplies no live provider or self-hosting evidence.
 - MAP-08: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - ACT-07: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- UX-08: pending accepted artifact, interface, and revision.
 
 ### Decision authority
 
@@ -102,6 +105,7 @@ Direct successors: REL-04
 - Reproduce the explanation from a fresh checkout without the original agent chats
 - Execute UX-04 without revealing agent explanations before independent answers; retain negative and inconclusive results
 - Demonstrate the full capture → model → proposal → implementation → runtime verification → reconciliation → undo chain with original source references
+- Verify the UX-08 revision, exposure controls and separate scoring. Record any mismatch in tasks, timing or assistance and request a revised experiment if comparison fails or remains inconclusive.
 - Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
 
 ## Out of scope
@@ -123,3 +127,4 @@ Generalized learning-science claims from one developer or adding live collaborat
 - [MAP-07](MAP-07.md) — must satisfy its relevant contract before this feature is Ready.
 - [MAP-08](MAP-08.md) — must satisfy its relevant contract before this feature is Ready.
 - [ACT-07](ACT-07.md) — must satisfy its relevant contract before this feature is Ready.
+- [UX-08](UX-08.md) — must satisfy its relevant contract before this feature is Ready.

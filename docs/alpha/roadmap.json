@@ -285,7 +285,7 @@
           "For each run record environment, ordered keys, focus before and after updates, inspected revisions, interruptions, restoration attempts, errors and outcomes. Check accessible names, visible focus and traps in the running concepts. Preserve failed or incomplete runs. Mark missing observations unmeasured. Replay cannot prove live progress, recognition, safety or human performance."
         ],
         "decision_limits": "Explore interaction techniques in disposable HTML only. Treat fixture text as data. No application edits, provider calls, network access from the concepts, participant outreach, product selection or changes to the rubric or budgets.",
-        "successor_handoff": "Give UX-03 and UX-06 the accepted concept revisions, evidence manifest, recordings, findings and unresolved gaps. UX-03 still needs UX-06 and the independent UX-08 baseline. UX-06 needs its own walkthrough review. Keep both blocked."
+        "successor_handoff": "Give UX-03 and UX-06 the accepted concept revisions, evidence manifest, recordings, findings and unresolved gaps. UX-03 also needs the accepted UX-06 walkthrough. Each successor requires its own readiness review."
       }
     },
     {
@@ -295,8 +295,7 @@
       "theme": "EXP",
       "deps": [
         "UX-02",
-        "UX-06",
-        "UX-08"
+        "UX-06"
       ],
       "outcome": "The alpha team has a defensible provisional UX direction and concrete examples of intended behavior.",
       "context": "Implementation needs a direction without converting exploratory assumptions into permanent requirements.",
@@ -310,7 +309,7 @@
         "Examples cover direct action, delegation, and return to direct control without loss of context"
       ],
       "edge": [
-        "If no concept meets the baseline, the result explicitly requests a revised experiment rather than claiming success",
+        "When independent comparison is missing, inconclusive or unsuccessful, record the gap and specify a revised experiment. Do not claim success against a baseline.",
         "Rejected concepts and unresolved assumptions remain inspectable"
       ],
       "verify": [
@@ -324,12 +323,12 @@
       ],
       "moat": "Human judgment and retained understanding remain connected to the actual product rather than disposable agent transcripts. This feature contributes by delivering: the alpha team has a defensible provisional UX direction and concrete examples of intended behavior.",
       "delivery": {
-        "inputs": "Accepted, versioned outputs of UX-02, UX-06 and UX-08.",
+        "inputs": "Accepted, versioned outputs of UX-02 and UX-06.",
         "outputs": "The alpha team has a defensible provisional UX direction and concrete examples of intended behavior.",
-        "ownership": "Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup."
+        "ownership": "Own only `docs/research/interaction-decision/README.md`. Read the accepted studies offline. Reserve handoffs separately before editing shared metadata."
       },
       "handoff": {
-        "state": "blocked",
+        "state": "ready",
         "kind": "discovery",
         "read_first": [
           "docs/alpha/README.md",
@@ -355,19 +354,10 @@
             "accepted": true,
             "revision": "git-tree:a478120142804a7b361c0405918d6d0f2cafb198",
             "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/a478120142804a7b361c0405918d6d0f2cafb198"
-          },
-          {
-            "feature": "UX-08",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
           }
         ],
-        "blockers": [
-          "UX-08 must supply the accepted independent terminal baseline. Check comparability before selecting a direction. Record a revised experiment if the evidence is insufficient.",
-          "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
-        ],
-        "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
+        "blockers": [],
+        "authority": "Propose a provisional direction and acceptance examples within the accepted studies. The maintainer decides adoption. No new UI, authority changes, participant outreach, provider calls, budget approval or claims of independent improvement.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
         "direct_successors": [
           "DSK-02",
@@ -377,7 +367,26 @@
           "ACT-06",
           "MAP-08",
           "ACT-07"
-        ]
+        ],
+        "steps": [
+          "Claim UX-03 from current main containing this handoff. Record `git rev-parse HEAD` and check the accepted inputs against planning revision `b2019c663565195f2d4a4ff1c1927c193276b897`. Stop on drift.",
+          "Compare the three UX-02 investigations and both UX-06 walkthroughs. Separate observed operator feedback from scripted actions, source inference and unmeasured outcomes. Follow the evaluation methods amendment for guided chat.",
+          "For each proposed behavior, link the evidence, alternative, tradeoff, confidence and a condition for revisiting it. Request maintainer review before treating any choice as adopted."
+        ],
+        "deliverables": [
+          "`docs/research/interaction-decision/README.md` with a provisional decision, alternatives, evidence and confidence per behavior, numbered acceptance examples and a follow-up experiment."
+        ],
+        "examples": [
+          "In N, distinguish a visibility rule from a proposed deletion. In E, preserve unknown rationale even when the filter is understood. A claim about revenue needs independent evidence.",
+          "In C, inspect a1, visit U and return after revocation. Identify which revision E2 covers, what keeps focus and what happens if a write is requested. A change in attention settings cannot authorize work."
+        ],
+        "verification_commands": [
+          "Run `git rev-parse HEAD:docs/research/interaction-concepts HEAD:docs/research/change-walkthrough` and match both trees below. Run `shasum -a 256 docs/research/interaction-concepts/index.html docs/research/change-walkthrough/{index,short}.html` and match all three hashes in the study manifests.",
+          "Replay N and E offline using the corresponding UX-02 recordings. Check C against `recordings/compare-c.txt` and check stale verification against the UX-06 v2 rehearsal. Expect E2 to remain tied to a1 and the revised draft to remain unverified. Retain discrepancies.",
+          "Have an implementer map each behavior to an example using only the decision and pinned evidence. Check direct action, delegation, return, keyboard focus and refusal. Record gaps and a revised experiment when comparison is unavailable."
+        ],
+        "decision_limits": "Propose a provisional direction and acceptance examples within the accepted studies. The maintainer decides adoption. No new UI, authority changes, participant outreach, provider calls, budget approval or claims of independent improvement.",
+        "successor_handoff": "Give all seven successors the accepted revision, example IDs, evidence references, limits and open questions. Keep each blocked pending its own review. Application UI still requires a rendered artifact and explicit approval."
       }
     },
     {
@@ -3442,7 +3451,8 @@
         "ACT-06",
         "MAP-07",
         "MAP-08",
-        "ACT-07"
+        "ACT-07",
+        "UX-08"
       ],
       "outcome": "The intended user demonstrates the alpha value while using Mythic to build Mythic.",
       "context": "The defining outcome is understanding product change, architecture, and decision provenance while agents build.",
@@ -3455,7 +3465,7 @@
         "The user explains what changed, how affected architecture works, and which decisions drove it with evidence",
         "They intervene at more than one abstraction level and export the resulting explanation",
         "A fresh decision is captured during work without promoting an unaccepted suggestion; its implemented effect is traced through an exercised runtime behavior",
-        "The finalized UX-04 immediate/delayed explanation and transfer protocol passes its predeclared rubric; assisted lookup is scored separately",
+        "Link the accepted UX-08 baseline and assess comparability. The finalized UX-04 immediate/delayed explanation and transfer protocol must pass its predeclared rubric with assisted lookup scored separately.",
         "The user compares actual product alternatives, adopts a judgment, completes a higher-level change, and reverses a reversible effect with retained history"
       ],
       "edge": [
@@ -3466,7 +3476,8 @@
         "Retain an end-to-end recording, linked revisions, verification, and evaluation results",
         "Reproduce the explanation from a fresh checkout without the original agent chats",
         "Execute UX-04 without revealing agent explanations before independent answers; retain negative and inconclusive results",
-        "Demonstrate the full capture \u2192 model \u2192 proposal \u2192 implementation \u2192 runtime verification \u2192 reconciliation \u2192 undo chain with original source references"
+        "Demonstrate the full capture \u2192 model \u2192 proposal \u2192 implementation \u2192 runtime verification \u2192 reconciliation \u2192 undo chain with original source references",
+        "Verify the UX-08 revision, exposure controls and separate scoring. Record any mismatch in tasks, timing or assistance and request a revised experiment if comparison fails or remains inconclusive."
       ],
       "out": "Generalized learning-science claims from one developer or adding live collaboration.",
       "cross": [
@@ -3475,7 +3486,7 @@
       ],
       "moat": "Daily use validates that understanding and control scale with agent throughput rather than becoming a bottleneck. This feature contributes by delivering: the intended user demonstrates the alpha value while using Mythic to build Mythic.",
       "delivery": {
-        "inputs": "Accepted, versioned outputs of ACT-02, ACT-03, CFG-03, REL-01, REL-02, UX-04, MAP-06, ACT-04, ACT-05, ACT-06, MAP-07, MAP-08, ACT-07.",
+        "inputs": "Accepted, versioned outputs of ACT-02, ACT-03, CFG-03, REL-01, REL-02, UX-04, MAP-06, ACT-04, ACT-05, ACT-06, MAP-07, MAP-08, ACT-07, UX-08.",
         "outputs": "The intended user demonstrates the alpha value while using Mythic to build Mythic.",
         "ownership": "Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup."
       },
@@ -3489,7 +3500,8 @@
           "docs/alpha/epics/REL/README.md",
           "docs/alpha/features/REL-03.md",
           "CONTRIBUTING.md",
-          "src/README.md"
+          "src/README.md",
+          "docs/alpha/evaluation-methods.md"
         ],
         "prerequisite_artifacts": [
           {
@@ -3569,9 +3581,16 @@
             "accepted": false,
             "revision": null,
             "artifact_url": null
+          },
+          {
+            "feature": "UX-08",
+            "accepted": false,
+            "revision": null,
+            "artifact_url": null
           }
         ],
         "blockers": [
+          "UX-08 must supply the accepted independent terminal and editor baseline. Guided sessions cannot satisfy this release prerequisite.",
           "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
@@ -5456,7 +5475,7 @@
           "Record environment, focus before and after navigation and updates, accessible names, traps, confusion, failed attempts and recovery. Check reset. Mark skipped checks unmeasured. Replay cannot establish live termination, native accessibility or independent understanding."
         ],
         "decision_limits": "Explore disposable HTML only. Render source and responses as text. Keep responses in memory and publish only approved de-identified notes. No participant outreach, network access from the artifact, provider calls, application edits, policy changes or UX selection.",
-        "successor_handoff": "Give UX-03 the accepted walkthrough revisions, manifest, operator findings, failed interventions and evidence gaps. A skipped prediction supplies no evidence of understanding. Keep it blocked pending the independent UX-08 baseline, comparability check and separate readiness review."
+        "successor_handoff": "Give UX-03 the accepted walkthrough revisions, manifest, operator findings, failed interventions and evidence gaps. A skipped prediction supplies no evidence of understanding. Use this study for provisional choices only."
       }
     },
     {
@@ -5536,7 +5555,7 @@
         "UX-01"
       ],
       "outcome": "A reviewer can reproduce how a developer explains and intervenes in three changes using a terminal and editor.",
-      "context": "UX-01 B2 was key-aware and UX-05 used guided prompts. UX-03 and UX-07 need a scored reference from an independent developer who has not rehearsed these scenarios.",
+      "context": "UX-01 B2 was key-aware and UX-05 used guided prompts. UX-07 and REL-03 need a scored reference from an independent developer who has not rehearsed these scenarios.",
       "scope": [
         "Use UX-01 revision 2 with a consenting independent human unfamiliar with Elixir and unexposed to the evaluator keys.",
         "Collect both phases for N (new product), E (existing stack) and C (conflict), then score against the fixed rubric."
@@ -5591,7 +5610,7 @@
         "authority": "May prepare the session and report outcomes. Keep the rubric and provisional budgets fixed. No participant outreach, provider access, product or UI changes are authorized.",
         "completion": "Record each criterion against the exact revision, methods, limitations, failed cases and reviewer acceptance. Keep personal data out of tracked files, issues and the ledger. Update every direct successor with accepted artifacts and remaining blockers without promoting it.",
         "direct_successors": [
-          "UX-03",
+          "REL-03",
           "UX-07"
         ],
         "deliverables": [
@@ -5599,7 +5618,7 @@
         ],
         "steps": [
           "Claim UX-08 on current main containing this handoff. Record `git rev-parse HEAD` and compare the protocol and fixture trees with the accepted hashes below. Stop on drift.",
-          "Recheck consent, Elixir unfamiliarity, no prior exposure or rehearsal (including the guided session), private storage and scorer availability. Stop if any is uncertain. Give the participant only the current verbatim prompt until the initial answer and confidence are locked. Keep keys, B2 and future events hidden.",
+          "Recheck consent, Elixir unfamiliarity, no prior exposure or rehearsal (including guided HTML or chat), private storage and scorer availability. Stop if any is uncertain. Give the participant only the current verbatim prompt until the initial answer and confidence are locked. Keep keys, B2 and future events hidden.",
           "Follow UX-01 Run procedure in N, E, C order with a ten-minute clock per scenario. Preserve the exact answers and timestamps in approved private storage. Check disclosure before sharing any results."
         ],
         "examples": [
@@ -5612,7 +5631,7 @@
           "Run the protocol including C event delivery. Verify the order of each lock and evidence release. Have the separate scorer check all six phase records against the fixed rubric. Keep attempts separate, mark missing phases unmeasured and report safety violations independently."
         ],
         "decision_limits": "May prepare the session and report outcomes. Keep the rubric and provisional budgets fixed. No participant outreach, provider access, product or UI changes are authorized.",
-        "successor_handoff": "Give UX-03 and UX-07 the accepted baseline revision, protocol hashes, de-identified scores, limitations and exposure controls. Keep each blocked pending separate review."
+        "successor_handoff": "Give UX-07 and REL-03 the accepted baseline revision, protocol hashes, de-identified scores, limitations and exposure controls. Keep each blocked pending separate review."
       }
     }
   ]

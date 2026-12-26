@@ -28,12 +28,14 @@ Each row maps a confirmed requirement or necessary trust implication to explicit
 | R22 | Provider-bound context privacy and hostile-instruction boundaries | [SEC-06](features/SEC-06.md#acceptance-criteria) (AC-01–AC-08) |
 | R23 | Auditable history and honest integrity limits | [SEC-03](features/SEC-03.md#acceptance-criteria) (AC-01–AC-06); [REL-02](features/REL-02.md#acceptance-criteria) (AC-01–AC-06) |
 | R24 | Safe correction, reversal, and conflict handling | [MAP-04](features/MAP-04.md#acceptance-criteria) (AC-01–AC-09); [GIT-03](features/GIT-03.md#acceptance-criteria) (AC-01–AC-06); [ACT-05](features/ACT-05.md#acceptance-criteria) (AC-01–AC-08) |
-| R25 | Discover UX without anchoring to familiar or rejected screens | [UX-01](features/UX-01.md#acceptance-criteria) (AC-01–AC-06); [UX-02](features/UX-02.md#acceptance-criteria) (AC-01–AC-06); [UX-03](features/UX-03.md#acceptance-criteria) (AC-01–AC-06) · [UX-05](features/UX-05.md#acceptance-criteria) (AC-01–AC-06) · [UX-06](features/UX-06.md#acceptance-criteria) (AC-01–AC-06) · [UX-08](features/UX-08.md#acceptance-criteria) (AC-01–AC-06) |
+| R25 | Discover UX without anchoring to familiar or rejected screens | [UX-01](features/UX-01.md#acceptance-criteria) (AC-01–AC-06); [UX-02](features/UX-02.md#acceptance-criteria) (AC-01–AC-06); [UX-03](features/UX-03.md#acceptance-criteria) (AC-01–AC-06) · [UX-05](features/UX-05.md#acceptance-criteria) (AC-01–AC-06) · [UX-06](features/UX-06.md#acceptance-criteria) (AC-01–AC-06) · [UX-08](features/UX-08.md#acceptance-criteria) (AC-01–AC-06) · [REL-03](features/REL-03.md#acceptance-criteria) (AC-04) |
 | R26 | Use Mythic to build Mythic, with capability release gates | [REL-03](features/REL-03.md#acceptance-criteria) (AC-01–AC-09); [REL-04](features/REL-04.md#acceptance-criteria) (AC-01–AC-06) |
 
 For R01 and R25, UX-06 AC-03 tests the path from proposal to replay.
 A participant may skip the prediction. Record that measure as unmeasured.
-UX-03 still needs the independent UX-08 baseline before choosing a direction.
+For R08 and R25, UX-03 AC-03 requires a revised experiment when comparison
+is missing or fails. UX-08 remains mandatory for UX-07 and for the REL-03
+release evaluation (AC-04) under R26. Guided chat provides exploratory input only.
 
 For R19, DSK-01 AC-01 verifies the native window lifecycle, including on
 software-rendered Linux displays. REL-04 AC-01 and AC-05 require the packaged

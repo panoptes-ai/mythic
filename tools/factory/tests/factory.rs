@@ -93,13 +93,14 @@ fn three_foundations_coexist() {
     s.validate().unwrap();
 }
 #[test]
-fn terminal_baseline_is_ready_while_its_successors_remain_blocked() -> Result<()> {
+fn provisional_decision_and_terminal_baseline_are_independently_ready() -> Result<()> {
     let (policy, features) = fixtures();
     let rows = project_rows(&policy);
     let updates = mythic_factory::project::plan(&policy, &features, &State::default(), &rows)?;
     for (id, issue, status) in [
         ("UX-05", 112, "Ready"),
         ("UX-02", 19, "Ready"),
+        ("UX-03", 20, "Ready"),
         ("UX-06", 113, "Ready"),
         ("UX-07", 114, "Backlog"),
         ("UX-08", 118, "Ready"),
@@ -110,13 +111,13 @@ fn terminal_baseline_is_ready_while_its_successors_remain_blocked() -> Result<()
             "{id}"
         );
     }
-    let decision = policy.backlog_issues["UX-03"];
+    let release = policy.backlog_issues["REL-03"];
     assert!(
         updates
             .iter()
-            .any(|u| u.issue == decision && u.to == "Backlog")
+            .any(|u| u.issue == release && u.to == "Backlog")
     );
-    Ok(())
+    claim_together(&[("UX-08", 118), ("UX-03", 20)])
 }
 
 #[test]
@@ -124,17 +125,34 @@ fn guided_evidence_cannot_replace_the_scored_baseline() {
     let (_, features) = fixtures();
     let successors = |id: &str| &features[id]["handoff"]["direct_successors"];
     assert_eq!(successors("UX-05"), &json!(["UX-02"]));
-    assert_eq!(successors("UX-08"), &json!(["UX-03", "UX-07"]));
+    assert_eq!(successors("UX-08"), &json!(["REL-03", "UX-07"]));
+    assert_eq!(features["UX-03"]["deps"], json!(["UX-02", "UX-06"]));
+    for consumer in ["UX-07", "REL-03"] {
+        assert!(
+            features[consumer]["deps"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|id| id == "UX-08"),
+            "{consumer} requires the independent baseline"
+        );
+    }
 }
 
 #[test]
 fn studies_share_accepted_inputs_but_exclude_their_writers() {
     let (policy, _) = fixtures();
     let scope = |id: &str| &policy.features[id].scope;
+    assert_eq!(
+        scope("UX-03").paths,
+        ["docs/research/interaction-decision/README.md"]
+    );
     for (reader, writer) in [
         ("UX-05", "UX-01"),
         ("UX-02", "UX-01"),
         ("UX-02", "UX-05"),
+        ("UX-03", "UX-02"),
+        ("UX-03", "UX-06"),
         ("UX-07", "UX-01"),
         ("UX-07", "UX-08"),
         ("UX-08", "UX-01"),
@@ -1315,7 +1333,7 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
             "CDX-01", "CLD-01", "DSK-01", "FMT-01", "FMT-02", "FMT-03", "FMT-04", "GIT-01",
             "GIT-02", "GIT-03", "MAP-01", "MAP-04", "MAP-05", "MAP-07", "RUN-01", "RUN-02",
             "RUN-03", "RUN-05", "RUN-06", "SEC-01", "SEC-02", "SEC-03", "SEC-04", "SEC-05",
-            "SEC-06", "UX-01", "UX-02", "UX-05", "UX-06", "UX-08"
+            "SEC-06", "UX-01", "UX-02", "UX-03", "UX-05", "UX-06", "UX-08"
         ]
     );
     // Give the fake Project the expected starting state for all mapped issues.

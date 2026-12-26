@@ -36,13 +36,15 @@ A second pass expands 46 features to 52 with six ownership splits: MAP-07 source
 
 UX-01, DSK-01, and FMT-01 now have concrete Ready handoffs with output paths, current repository context, startup steps, behavioral examples, verification procedures, and delegated decision limits. Downstream tickets explicitly identify missing accepted artifacts instead of pretending future interfaces exist. The pickup policy and AGENTS.md require successor enrichment before predecessor completion and a reviewed gate before Ready. Structural validation does not establish semantic trust or prove a task’s tests passed.
 
-## Human evidence before choosing an interaction model
+## Provisional direction and independent evidence
 
 The [evaluation methods amendment](evaluation-methods.md) brings the roadmap
 to 56 features. UX-05 documents guided HTML exploration for UX-02. Its
 prompts and automatic evidence display change the task. UX-08 carries the
 original independent baseline criteria and scoring forward unchanged.
-UX-03 requires the comparison, UX-06 walkthrough and UX-08 baseline.
+UX-03 can propose reversible choices from the UX-02 comparison and UX-06
+walkthrough. REL-03 requires the accepted UX-08 baseline before release
+evaluation so design work can start without claiming measured improvement.
 UX-07 uses UX-08 to study history. UX-04 retains delayed transfer testing
 and REL-03 retains native self-development. Negative results are valid.
 Missing evidence remains an open gate.

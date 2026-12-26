@@ -22,8 +22,8 @@
 | CFG | epic | [#16 — [EPIC CFG] Make daily operation configurable and portable](https://github.com/panoptes-ai/mythic/issues/16) | RDY | Rollup |
 | REL | epic | [#17 — [EPIC REL] Prove and distribute the self-hosted alpha](https://github.com/panoptes-ai/mythic/issues/17) | RDY | Rollup |
 | UX-01 | feature | [#18 — UX-01: Define alpha evaluation scenarios and success measures](https://github.com/panoptes-ai/mythic/issues/18) | UX | ready |
-| UX-02 | feature | [#19 — UX-02: Compare contrasting evidence-backed interaction concepts](https://github.com/panoptes-ai/mythic/issues/19) | UX | blocked |
-| UX-03 | feature | [#20 — UX-03: Record the interaction decision and acceptance examples](https://github.com/panoptes-ai/mythic/issues/20) | UX | blocked |
+| UX-02 | feature | [#19 — UX-02: Compare contrasting evidence-backed interaction concepts](https://github.com/panoptes-ai/mythic/issues/19) | UX | ready |
+| UX-03 | feature | [#20 — UX-03: Record the interaction decision and acceptance examples](https://github.com/panoptes-ai/mythic/issues/20) | UX | ready |
 | DSK-01 | feature | [#21 — DSK-01: Create the Rust workspace and macOS/Linux GPUI host](https://github.com/panoptes-ai/mythic/issues/21) | DSK | ready |
 | DSK-02 | feature | [#22 — DSK-02: Implement responsive model-to-view updates and navigation primitives](https://github.com/panoptes-ai/mythic/issues/22) | DSK | blocked |
 | DSK-03 | feature | [#23 — DSK-03: Provide text interaction, keyboard access, and accessible semantics](https://github.com/panoptes-ai/mythic/issues/23) | DSK | blocked |

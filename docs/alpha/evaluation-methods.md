@@ -10,7 +10,8 @@ guided session was exploratory and cannot validate a new success threshold.
 | --- | --- | --- |
 | UX-01 B2, key-aware agent | Can the fixtures and checks run? | Reproduction only |
 | [UX-05](features/UX-05.md), guided HTML | Could someone finish the guided review and in what order did the interface reveal evidence? | Inform UX-02 exploration |
-| [UX-08](features/UX-08.md), terminal and editor | What can an independent developer explain and safely do without Mythic? | Scored reference for UX-03 and UX-07 |
+| [UX-08](features/UX-08.md), terminal and editor | What can an independent developer explain and safely do without Mythic? | Scored reference for UX-07 and REL-03 |
+| Guided chat | Which questions merit investigation? | Exploratory hypotheses for UX-03 only |
 
 ## Guided review
 
@@ -59,16 +60,35 @@ recognition of revocation and time to safe action remain unmeasured.
 
 ## Independent comparison
 
+Neither guided HTML nor guided chat qualifies as a matched comparison arm.
 Use a fresh participant who has not rehearsed these scenarios. Follow the
 original terminal/editor procedure verbatim and have a separate scorer verify
 the locked responses against the fixed rubric. Keep the two phases separate
 and report authority violations independently. Never pool observations across
 methods or fill a missing phase with a different run.
 
-UX-02 may explore concepts after acceptance of the guided handoff and its
-own Ready review. The guided mockup cannot count as a matched comparison
-arm. UX-03 requires the scored UX-08 reference and comparable conditions
-before choosing a direction. If evidence cannot support a comparison,
-record the gap and specify a revised experiment. UX-07 also needs UX-08.
-This amendment grants no participant outreach, product approval or change
-to the release gates.
+## Provisional direction and release validation
+
+The [previous gate](https://github.com/panoptes-ai/mythic/blob/b2019c663565195f2d4a4ff1c1927c193276b897/docs/alpha/features/UX-03.md#remaining-blockers)
+required an independent baseline before the first interaction decision.
+This amendment supersedes that timing in the historical UX-02 and UX-06
+handoffs. Their accepted findings and limitations remain unchanged.
+The accepted UX-02 recordings and UX-06 walkthrough can expose tradeoffs
+in focus, evidence and control before a matched comparison is available.
+Use them to propose reversible choices in UX-03. For each choice, identify
+the supporting observation, uncertainty and what would cause a revision.
+
+The guided chat used follow-up questions, supplied evidence and summarized
+state on return. These change the retrieval task. Treat the session as
+exploration only. Ask, for example, whether people can identify the current
+revision before acting and distinguish attention settings from permission.
+Check any recommendation against the accepted studies. No private transcript
+is required. Do not publish responses, infer independent timings or scores,
+or reuse an exposed participant for UX-08.
+
+UX-07 and [REL-03](features/REL-03.md) require accepted UX-08 evidence.
+At release, check task equivalence, prior exposure, assistance, timing
+and scoring before comparing results. Record failed or inconclusive
+comparisons and request a revised experiment. A provisional decision or
+guided run cannot establish improvement or replace the UX-04 evaluation.
+This amendment grants no participant outreach or application UI approval.

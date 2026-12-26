@@ -35,4 +35,4 @@ Only the child feature deliverables are in scope. This epic does not introduce p
 
 ## Linked dependencies
 
-The [evaluation methods](../../evaluation-methods.md) separate exploration from independent comparison. UX-05 informs UX-02. UX-03 and UX-07 require UX-08.
+The [evaluation methods](../../evaluation-methods.md) separate exploration from independent comparison. UX-05 informs UX-02. UX-03 uses UX-02 and UX-06 for a provisional decision. UX-07 and REL-03 require UX-08.
