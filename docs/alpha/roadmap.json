@@ -537,13 +537,13 @@
           },
           {
             "feature": "UX-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:b58d527091ea7710843fd57efcf42aee7ae2d976",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/b58d527091ea7710843fd57efcf42aee7ae2d976"
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "Review the navigation and update scope, including the native event workload and resource budgets.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -614,13 +614,13 @@
           },
           {
             "feature": "UX-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:b58d527091ea7710843fd57efcf42aee7ae2d976",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/b58d527091ea7710843fd57efcf42aee7ae2d976"
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "Review native keyboard, text composition and accessibility coverage on macOS and Linux.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -2711,9 +2711,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "UX-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:b58d527091ea7710843fd57efcf42aee7ae2d976",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/b58d527091ea7710843fd57efcf42aee7ae2d976"
           },
           {
             "feature": "DSK-03",
@@ -2735,7 +2735,7 @@
           }
         ],
         "blockers": [
-          "UX-03, DSK-03 and MAP-02 remain pending. Review proposal identity, interaction and stale input handling before opening a factory scope.",
+          "DSK-03 and MAP-02 remain pending. Review proposal identity, interaction and stale input handling before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -3730,13 +3730,13 @@
           },
           {
             "feature": "UX-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:b58d527091ea7710843fd57efcf42aee7ae2d976",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/b58d527091ea7710843fd57efcf42aee7ae2d976"
           }
         ],
         "blockers": [
-          "UX-03 still needs an accepted direction at an immutable revision. The independent and delayed testing scope still needs review.",
+          "The independent and delayed testing scope still needs review.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -4297,9 +4297,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "UX-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:b58d527091ea7710843fd57efcf42aee7ae2d976",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/b58d527091ea7710843fd57efcf42aee7ae2d976"
           },
           {
             "feature": "DSK-03",
@@ -4321,7 +4321,7 @@
           }
         ],
         "blockers": [
-          "UX-03, DSK-03 and MAP-03 remain pending. Review ownership and recovery for launched and attached alternatives.",
+          "DSK-03 and MAP-03 remain pending. Review ownership and recovery for launched and attached alternatives.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -4856,9 +4856,9 @@
           },
           {
             "feature": "UX-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:b58d527091ea7710843fd57efcf42aee7ae2d976",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/b58d527091ea7710843fd57efcf42aee7ae2d976"
           },
           {
             "feature": "DSK-03",
@@ -4868,7 +4868,7 @@
           }
         ],
         "blockers": [
-          "UX-03 and DSK-03 remain pending. Review correction and refresh behavior before opening a factory scope.",
+          "DSK-03 remains pending. Review correction and refresh behavior before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -5276,9 +5276,9 @@
           },
           {
             "feature": "UX-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:b58d527091ea7710843fd57efcf42aee7ae2d976",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/b58d527091ea7710843fd57efcf42aee7ae2d976"
           },
           {
             "feature": "DSK-03",
@@ -5288,7 +5288,7 @@
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "ACT-06 and DSK-03 remain pending. Review annotation capture, disclosure and return to source.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",

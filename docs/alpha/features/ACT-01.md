@@ -65,12 +65,12 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- UX-03, DSK-03 and MAP-02 remain pending. Review proposal identity, interaction and stale input handling before opening a factory scope.
+- DSK-03 and MAP-02 remain pending. Review proposal identity, interaction and stale input handling before opening a factory scope.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
 ### Prerequisite artifacts
 
-- UX-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- UX-03 received maintainer approval for the [provisional direction](../../research/interaction-decision/README.md#provisional-choices) only. The [decision and review evidence](https://api.github.com/repos/panoptes-ai/mythic/git/trees/b58d527091ea7710843fd57efcf42aee7ae2d976) at `b58d527091ea7710843fd57efcf42aee7ae2d976` leave the proposed change view and application UI open. Use EX-2 and EX-3. Keep one proposal through read-only analysis and direct edits. Resume on draft 2. The UX-06 replay cannot verify either draft. Exercise late answers and changed bases before applying anything.
 - DSK-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - MAP-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - RUN-02 received [user acceptance](conductor://workspace?id=ccb28adb-3729-4d7f-a39a-c3a6ce4314d7&session=3f1e9eea-43bb-4222-ac30-a616d4137f9b) at `5fa18694fa7473d1e6e09fcadf5a44e64f16ffdb` for the [managed workspace library](https://api.github.com/repos/panoptes-ai/mythic/git/trees/0cc2e9a61a40546f69245337814e61fb37163f40). See the [Rust API](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/6b78b0d5e73eab022d6196bf6ab06b6de14dec62) and [host and recovery rules](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/3e830a9a6e7ea7e72bd23798beb86dc3b7473b41). Keep `Job` and the exact base, candidate and target from `Project::inputs` with the proposal. `Stale` requires inspection of new inputs. Source conflicts and metadata conflicts preserve both histories. Authoring or retaining a candidate grants no integration authority. Run `cargo test --manifest-path crates/mythic-workspace/Cargo.toml --locked --all-features` for [24 integration cases](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/65ba97eb5f4113c738369cbcd2d72011bc6004d9) and [two fault tests](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/fbe71f234e1139c9a3c6ccd09664f858712c6fa3).
