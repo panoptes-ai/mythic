@@ -3501,6 +3501,7 @@
       ],
       "verify": [
         "Retain an end-to-end recording, linked revisions, verification, and evaluation results",
+        "Report routine workflow friction separately from the product decision. Trace the user need, affected components, tradeoff and observed outcome on the combined revision. Identify any unverified benefit.",
         "Reproduce the explanation from a fresh checkout without the original agent chats",
         "Execute UX-04 without revealing agent explanations before independent answers; retain negative and inconclusive results",
         "Demonstrate the full capture \u2192 model \u2192 proposal \u2192 implementation \u2192 runtime verification \u2192 reconciliation \u2192 undo chain with original source references",
@@ -3705,17 +3706,18 @@
         "UX-01",
         "UX-03"
       ],
-      "outcome": "The selected experience is evaluated for the operator\u2019s own explanatory ability, not only finding information on screen.",
+      "outcome": "The evaluation measures whether a developer can explain a change unaided and use that understanding to decide what to change next in an unfamiliar case.",
       "context": "The vision requires meaningful participation. A well-instrumented dashboard could otherwise pass the roadmap without helping anyone understand.",
       "scope": [
         "Design matched immediate and delayed explanation tasks and unfamiliar transfer cases",
+        "Vary one architectural constraint in a transfer case. Ask what to change, where to intervene and what evidence would change the decision.",
         "Distinguish tool-assisted evidence retrieval from independent explanation",
         "Record intervention quality and interruptions without claiming a controlled scientific study"
       ],
       "happy": [
         "The protocol requires the operator to predict a consequence, explain a relationship, and defend a decision before seeing agent commentary",
         "A delayed session tests the same concepts and a new variation; the interval and scoring rubric are fixed before testing",
-        "Results separately report independent understanding, evidence retrieval, task completion, and confidence calibration"
+        "Report unaided explanation, defended choice, evidence retrieval, task completion and confidence calibration separately. A correct diagnosis can accompany an unsafe proposal."
       ],
       "edge": [
         "Correct repetition of generated wording without causal explanation does not satisfy the explanation criterion",
@@ -3727,13 +3729,14 @@
       ],
       "verify": [
         "Pilot the protocol with UX-03 concepts, preserve anonymized notes and exact prompts, and refine ambiguous rubric items before release evaluation",
+        "Check the key against a correct explanation followed by an unsafe action and two different defensible choices. Require a tradeoff and a reason to reconsider. Use the waiting task for calibration only.",
         "REL-03 must execute the finalized protocol and link results to the tested build"
       ],
       "out": "Clinical learning claims, team studies, or making every daily user action an educational exercise.",
-      "moat": "Human judgment and retained understanding remain connected to the actual product rather than disposable agent transcripts. The selected experience is evaluated for the operator\u2019s own explanatory ability, not only finding information on screen.",
+      "moat": "The test of retained understanding is whether the developer can recognize when a previously sound decision would fail.",
       "delivery": {
         "inputs": "Accepted, versioned outputs of UX-01, UX-03.",
-        "outputs": "The selected experience is evaluated for the operator\u2019s own explanatory ability, not only finding information on screen.",
+        "outputs": "A piloted protocol, matched cases, scoring key and de-identified findings for the REL-03 evaluation.",
         "ownership": "Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup."
       },
       "handoff": {
@@ -3745,6 +3748,7 @@
           "docs/alpha/coverage.md",
           "docs/alpha/epics/UX/README.md",
           "docs/alpha/features/UX-04.md",
+          "docs/alpha/product-judgment.md",
           "CONTRIBUTING.md",
           "src/README.md"
         ],
@@ -5514,10 +5518,11 @@
         "UX-08"
       ],
       "outcome": "The team can assess whether retained project history helps a developer predict and critique later changes.",
-      "context": "UX-04 tests delayed understanding. This experiment isolates the contribution and cost of accumulated history as the project evolves.",
+      "context": "UX-04 tests delayed understanding. This study separates the value of accumulating history from the value of linking facts already available in that history.",
       "scope": [
         "Prepare two matched sequences of at least five related changes each. Include a superseded decision, a rejected alternative, an external edit and a contradiction.",
-        "Compare current evidence alone with current evidence plus prior decision history using the same tools, tasks and time limits. Use synthetic project data."
+        "Compare current evidence alone with current evidence plus prior decision history using the same tools, tasks and time limits. Use synthetic project data.",
+        "Run a separate short comparison of searchable edit and conversation history with the same history linked by decision, responsibility, change and observed behavior."
       ],
       "happy": [
         "Before testing, freeze the paired cases, scoring key, thresholds, order, exposure controls and procedure for interpreting a null result.",
@@ -5530,11 +5535,13 @@
       ],
       "verify": [
         "Have a reviewer replay each sequence from its manifest and check that only the history condition exposes earlier decisions.",
-        "Recompute the paired measures from de-identified observations. Check the protocol against a case where more history makes performance worse."
+        "Recompute the paired measures from de-identified observations. Check the protocol against a case where more history makes performance worse.",
+        "Compare the same history. Reject a comparison if only one version reveals a decision or result. Credit faster lookup separately from better reasoning."
       ],
-      "out": "Production storage, new application UI, modifying UX-04 or requiring a positive effect to complete the study.",
+      "out": "Production storage, new application UI, modifying UX-04, live third-party services or requiring a positive effect to complete the study.",
       "cross": [
-        "Report early versus late differences for each condition and the difference between those trends. Separate lookup from unaided judgment and disclose order effects and sample limits."
+        "Report early versus late differences for each condition and the difference between those trends. Separate lookup from unaided judgment and disclose order effects and sample limits.",
+        "For the short comparison, verify both versions contain the same facts. Report time to find evidence and correct stale claims, unaided prediction accuracy and quality of the decision on a new variation. Report these results separately from AC-06."
       ],
       "moat": "History compounds only if prior judgments help a developer make better decisions on subsequent changes.",
       "delivery": {
@@ -5554,7 +5561,8 @@
           "CONTRIBUTING.md",
           "src/README.md",
           "docs/research/alpha-evaluation/README.md",
-          "docs/alpha/evaluation-methods.md"
+          "docs/alpha/evaluation-methods.md",
+          "docs/alpha/product-judgment.md"
         ],
         "prerequisite_artifacts": [
           {
@@ -5566,7 +5574,8 @@
         ],
         "blockers": [
           "UX-08 must supply accepted human baseline evidence and scoring limits.",
-          "Review the matched sequences, independent participant access, exposure controls and verification procedure before pickup."
+          "Review the matched sequences, independent participant access, exposure controls and verification procedure before pickup.",
+          "Review the additional case pair for equivalent evidence and hidden outcomes before testing."
         ],
         "authority": "Discovery only. Keep evidence and simulation distinct. No product or UX decisions are delegated.",
         "completion": "Record each criterion against the exact revision, methods, limitations, failed cases and reviewer acceptance. Keep personal data out of tracked files, issues and the ledger. Update every direct successor with accepted artifacts and remaining blockers without promoting it.",

@@ -4,7 +4,20 @@
 
 ## Outcome
 
-A single developer can use Mythic to build Mythic while understanding what changes in the product, how its architecture changes, and which decisions those changes implement. Understanding is verifiable, shareable, and remains useful outside Mythic while local agents execute in parallel.
+A single developer can use Mythic to build Mythic while local agents execute in parallel. They can explain how a feature works today, decide how it should change and verify what users actually experience. Another developer can inspect that reasoning and its evidence from a clean checkout, even without Mythic or the original conversations.
+
+## Developer experience
+
+Keep everyday work at least as easy as it is in the developer’s familiar Conductor and Cursor workflows. Starting an agent, switching tasks, editing code, running a check and reviewing a diff should feel familiar. A small fix should stay small. No one should have to maintain a product model by hand to get work done.
+
+Make the first useful action obvious and repeated work fast. Let developers learn shortcuts while using the visible controls, go straight to an exact location and return without losing their place. Keep the affected revision, the evidence behind a claim and the consequences of acting clear on every path.
+
+Mythic’s value should become clear when a developer needs to answer two harder questions.
+
+- **Product understanding.** How does this feature work across the product? Follow a user action through the responsible components to the decisions, constraints and runtime evidence behind it. Surface when concurrent changes undermine an earlier assumption, even if the files merge cleanly.
+- **Product engineering.** What should we change for the user, and how will we know it helped? Compare approaches, identify what must keep working, direct the implementation and check the combined result against the intended outcome. Carry the decision and any remaining uncertainty into the next change.
+
+Use the [developer experience guide](developer-experience.md) to refine the interaction on each change. Check first use, expert navigation and product judgment separately. The guide includes the offline prototype, research and repeatable checks.
 
 ## Planning authority and status
 
@@ -22,7 +35,9 @@ This is the **Alpha** root artifact and program issue. All themes, epics, and fe
 
 ## Moat contribution
 
-The differentiated capability is a durable relationship between human judgment and actual product evolution: decision ↔ architecture/change ↔ observed behavior. Provider-independent provenance and meaningful participation should compound understanding instead of accumulating opaque agent output. This is a hypothesis to validate, not a claim of proven commercial defensibility.
+Our hypothesis is that each verified change makes the next product decision easier to get right. In [the waiting task](product-judgment.md#two-diffs-one-product-question), two individually plausible changes can give users conflicting answers about whether a job has stopped. Can the developer catch that conflict, choose a remedy and verify it across both changes?
+
+[Evaluate everyday usability and product judgment separately](evaluation-methods.md#everyday-work-and-product-engineering). Faster lookup alone leaves the judgment hypothesis open.
 
 ## Theme rollup
 

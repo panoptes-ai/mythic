@@ -48,7 +48,7 @@ fn actual_roadmap_and_cli_validate_without_git_or_authentication() -> Result<()>
     let temp = fixture()?;
     let result = roadmap::validate(temp.path())?;
     assert_eq!(result["features"], 56);
-    assert_eq!(result["criteria"], 378);
+    assert_eq!(result["criteria"], 379);
     assert_eq!(result["requirements"], 26);
     let output = Command::new(env!("CARGO_BIN_EXE_mythic-factory"))
         .args(["validate-roadmap", "--root", temp.path().to_str().unwrap()])

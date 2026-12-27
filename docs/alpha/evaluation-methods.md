@@ -12,6 +12,29 @@ guided session was exploratory and cannot validate a new success threshold.
 | [UX-05](features/UX-05.md), guided HTML | Could someone finish the guided review and in what order did the interface reveal evidence? | Inform UX-02 exploration |
 | [UX-08](features/UX-08.md), terminal and editor | What can an independent developer explain and safely do without Mythic? | Scored reference for UX-07 and REL-03 |
 | Guided chat | Which questions merit investigation? | Exploratory hypotheses for UX-03 only |
+| [UX-07 paired exercise](product-judgment.md#compare-the-same-history), proposed | Do links between decisions, architecture and behavior improve a later choice given the same facts? | Report separately from the study of accumulated history and the UX-04 delayed test |
+
+The [product judgment study](product-judgment.md) gives UX-04 and UX-07
+a worked example. It leaves the UX-08 terminal tasks and REL-03 release
+requirements intact. A live comparison with Delta is optional.
+
+## Everyday work and product engineering
+
+Use two separate questions when reviewing the [self-development
+exercise](features/REL-03.md).
+
+- **Did Mythic get in the way?** Compare routine work with the developer’s
+  usual setup, such as Conductor and Cursor. On matched tasks, start work,
+  switch away, return to an edit, run a check and review a diff. Record
+  time, errors, lost context and repeated instructions. Flag any extra
+  bookkeeping. Describe the setup and mark missing comparisons unmeasured.
+- **Did Mythic improve the product decision?** Record what the developer
+  initially intended, which evidence changed or confirmed the plan, and
+  what they verified across the combined changes. Separate observed system
+  behavior from evidence of user benefit. Keep unsupported outcomes unknown.
+
+Report regressions in either area independently. This exploratory comparison
+leaves the fixed UX-08 baseline, UX-04 scoring and release gates unchanged.
 
 ## Guided review
 
