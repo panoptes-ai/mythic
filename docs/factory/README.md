@@ -36,6 +36,19 @@ Factory CI runs on Linux to keep bootstrap costs down. DSK-01 will add macOS CI
 with the GPUI desktop host; the product still targets macOS and Linux. A local
 pass is not evidence that CI, platform-specific alpha checks or branch rules passed.
 
+## Desktop inspection
+
+[DSK-02](../alpha/features/DSK-02.md) reserves the core and desktop sources
+and tests, desktop manifest, workspace lockfile and desktop guide. The
+inspection writer conflicts with readers and writers of the foundation.
+It can share the evaluation protocol with UX-08. Read the recorded SEC-05
+source and assertions as fixed data. The desktop checks neither invoke
+process helpers nor change the toolchain, GPUI pins or startup workflow.
+
+The approved artifact is revision 3 of `agent-review`. Run the native
+interaction and burst checks in the handoff separately from the automated
+workspace checks. Reserve `handoffs` before updating RUN-04 and REL-01.
+
 ## Execution contract scope
 
 FMT-02 / [#25](https://github.com/panoptes-ai/mythic/issues/25) owns only
