@@ -11,7 +11,7 @@ Each row maps a confirmed requirement or necessary trust implication to explicit
 | R05 | Complete bidirectional implementation/verification/reconciliation | [ACT-04](features/ACT-04.md#acceptance-criteria) (AC-01–AC-09) |
 | R06 | Direct code, English, and delegated control with fluid scope | [ACT-01](features/ACT-01.md#acceptance-criteria) (AC-01–AC-08); [ACT-02](features/ACT-02.md#acceptance-criteria) (AC-01–AC-07) |
 | R07 | Follow actual behavior, manipulate structure, and exercise failures | [MAP-06](features/MAP-06.md#acceptance-criteria) (AC-01–AC-08); [MAP-07](features/MAP-07.md#acceptance-criteria) (AC-01–AC-08); [MAP-08](features/MAP-08.md#acceptance-criteria) (AC-01–AC-08); [ACT-04](features/ACT-04.md#acceptance-criteria) (AC-01–AC-09); [ACT-03](features/ACT-03.md#acceptance-criteria) (AC-01–AC-06) |
-| R08 | Learn through participation; retain and defend understanding | [UX-04](features/UX-04.md#acceptance-criteria) (AC-01–AC-07); [REL-03](features/REL-03.md#acceptance-criteria) (AC-01–AC-09) · [UX-08](features/UX-08.md#acceptance-criteria) (AC-01–AC-06) · [UX-07](features/UX-07.md#acceptance-criteria) (AC-01–AC-06) |
+| R08 | Learn through participation; retain and defend understanding | [UX-04](features/UX-04.md#acceptance-criteria) (AC-01–AC-07); [REL-03](features/REL-03.md#acceptance-criteria) (AC-01–AC-09) · [UX-08](features/UX-08.md#acceptance-criteria) (AC-01–AC-06) · [UX-07](features/UX-07.md#acceptance-criteria) (AC-01–AC-07) |
 | R09 | Preserve and evolve taste, vision, UI, and UX | [ACT-02](features/ACT-02.md#acceptance-criteria) (AC-01–AC-07); [ACT-06](features/ACT-06.md#acceptance-criteria) (AC-01–AC-08); [ACT-07](features/ACT-07.md#acceptance-criteria) (AC-01–AC-08) |
 | R10 | Share inspectable understanding outside Mythic | [CFG-03](features/CFG-03.md#acceptance-criteria) (AC-01–AC-06); [FMT-03](features/FMT-03.md#acceptance-criteria) (AC-01–AC-06) |
 | R11 | Open, versioned format and contract mapped to Git | [FMT-01](features/FMT-01.md#acceptance-criteria) (AC-01–AC-07); [FMT-02](features/FMT-02.md#acceptance-criteria) (AC-01–AC-06); [FMT-03](features/FMT-03.md#acceptance-criteria) (AC-01–AC-06); [FMT-04](features/FMT-04.md#acceptance-criteria) (AC-01–AC-08); [GIT-01](features/GIT-01.md#acceptance-criteria) (AC-01–AC-06) |
@@ -36,6 +36,9 @@ A participant may skip the prediction. Record that measure as unmeasured.
 For R08 and R25, UX-03 AC-03 requires a revised experiment when comparison
 is missing or fails. UX-08 remains mandatory for UX-07 and for the REL-03
 release evaluation (AC-04) under R26. Guided chat provides exploratory input only.
+For R08, [the waiting task](product-judgment.md) illustrates UX-04 AC-03
+(explanation and choice) and UX-07 AC-07 (equal facts with different links).
+Neither the worked example nor the short pair measures delayed retention.
 
 For R19, DSK-01 AC-01 verifies the native window lifecycle, including on
 software-rendered Linux displays. REL-04 AC-01 and AC-05 require the packaged

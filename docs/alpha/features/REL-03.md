@@ -102,6 +102,7 @@ Direct successors: REL-04
 ## Verification
 
 - Retain an end-to-end recording, linked revisions, verification, and evaluation results
+- Report routine workflow friction separately from the product decision. Trace the user need, affected components, tradeoff and observed outcome on the combined revision. Identify any unverified benefit.
 - Reproduce the explanation from a fresh checkout without the original agent chats
 - Execute UX-04 without revealing agent explanations before independent answers; retain negative and inconclusive results
 - Demonstrate the full capture → model → proposal → implementation → runtime verification → reconciliation → undo chain with original source references
