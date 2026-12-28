@@ -90,11 +90,12 @@ Keep regressions, missing observations and counterexamples. Rework the
 smallest responsible interaction, then replay the same failure and a
 neighboring routine task. Faster navigation cannot compensate for a wrong
 revision, lost input or an unsafe action. The next open question is whether
-a new reviewer can distinguish the two fixtures and propose a combined
+the maintainer can distinguish two fresh fixtures and propose a combined
 test without being told to trace the behavior.
 
-Keep exposed examples out of scored sessions. Preserve the independent
-[UX-08 baseline](features/UX-08.md), [UX-04 transfer study](features/UX-04.md),
+Use the [survey policy](evaluation-methods.md#surveys-for-one-developer).
+Keep exposed examples out of scored sessions. Preserve the
+[UX-08 reference](features/UX-08.md), [UX-04 transfer study](features/UX-04.md),
 [UX-07 history comparison](features/UX-07.md) and
 [REL-03 self-development exercise](features/REL-03.md).
 The [alpha acceptance gates](README.md#alpha-acceptance-gates) still apply

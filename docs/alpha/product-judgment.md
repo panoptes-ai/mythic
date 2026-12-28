@@ -93,9 +93,8 @@ to test whether organizing the same knowledge changes a later decision.
    reconstruct every link from the first copy. Keep the same facts, search,
    wording and evidence limits. Remove any extra hints or verdicts. Freeze
    both manifests, prompts, time limits, scoring key and order before testing.
-3. Give an independent developer one case per condition. Never repeat a case
-   for that person. Swap case assignments and order across participants when
-   possible. Record exposure, assistance and any remaining order effects.
+3. Give the maintainer a different case in each condition. Follow the
+   predeclared order. Record exposure, assistance and possible order effects.
    Ask what changed and which decision, if any, authorized it. Time retrieval
    of the exact revision and record incorrect citations.
 4. Close the materials. Introduce an unseen variation of that case. Lock

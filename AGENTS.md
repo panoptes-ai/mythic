@@ -93,6 +93,9 @@
 
 ## UI/UX standards and taste
 
+- For [surveys and UX studies](docs/alpha/evaluation-methods.md#surveys-for-one-developer),
+  the maintainer is the sole participant and may self-score. Reuse approved
+  observations within their disclosure limits. Ask only for new evidence.
 - **Before any UI change, provide a rendered HTML artifact and obtain explicit
   user approval before editing application UI code.** This includes layout,
   styling, copy, navigation and interaction changes. Show the proposed experience

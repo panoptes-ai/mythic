@@ -1,22 +1,32 @@
 # Alpha evaluation methods
 
-This amendment separates the two human methods in the
-[original UX-05 scope](https://github.com/panoptes-ai/mythic/blob/1d88580043844c355394d30aad8fc02a1eae0fdc/docs/alpha/features/UX-05.md).
-It leaves [UX-01 revision 2](../research/alpha-evaluation/README.md), its inputs,
-rubric and provisional budgets unchanged. The split is retrospective. The
-guided session was exploratory and cannot validate a new success threshold.
+## Surveys for one developer
+
+On 2026-12-28 the [maintainer](conductor://workspace?id=7d9e8be5-55db-4fd7-82cb-7b25b2469425&session=8ea4c863-1bdb-40e2-9cfd-9152016855a1)
+approved the completed guided walkthroughs and chose to be the sole human
+for all future Mythic surveys and UX studies. The maintainer may run the
+exercise, answer, score and approve disclosure. No other participant,
+facilitator or scorer is required. Reuse only approved observations within
+their disclosure limits. Ask only for new evidence.
+
+This replaces the [independent terminal study](https://github.com/panoptes-ai/mythic/blob/19bb5b95d6d869d9047f8c8ad90f88f1f2e3b2ac/docs/alpha/features/UX-08.md)
+and earlier requirements for fresh participants or matched groups. UX-08
+documents the existing [guided extract](#approved-input-for-ux-05) as a
+reference for later work. The decision is retrospective. It supplies no
+missing scores or evidence of improvement. The original
+[UX-01 protocol](../research/alpha-evaluation/README.md), its inputs,
+rubric and provisional budgets remain available for reproduction.
 
 | Method | Question | Permitted use |
 | --- | --- | --- |
 | UX-01 B2, key-aware agent | Can the fixtures and checks run? | Reproduction only |
 | [UX-05](features/UX-05.md), guided HTML | Could someone finish the guided review and in what order did the interface reveal evidence? | Inform UX-02 exploration |
-| [UX-08](features/UX-08.md), terminal and editor | What can an independent developer explain and safely do without Mythic? | Scored reference for UX-07 and REL-03 |
+| [UX-08](features/UX-08.md), maintainer reference | What did the guided session establish and what is still unknown? | Method and timing limits for UX-07 and REL-03 |
 | Guided chat | Which questions merit investigation? | Exploratory hypotheses for UX-03 only |
 | [UX-07 paired exercise](product-judgment.md#compare-the-same-history), proposed | Do links between decisions, architecture and behavior improve a later choice given the same facts? | Report separately from the study of accumulated history and the UX-04 delayed test |
 
 The [product judgment study](product-judgment.md) gives UX-04 and UX-07
-a worked example. It leaves the UX-08 terminal tasks and REL-03 release
-requirements intact. A live comparison with Delta is optional.
+a worked example. The REL-03 release checks still apply. A live comparison with Delta is optional.
 
 ## Everyday work and product engineering
 
@@ -34,7 +44,7 @@ exercise](features/REL-03.md).
   behavior from evidence of user benefit. Keep unsupported outcomes unknown.
 
 Report regressions in either area independently. This exploratory comparison
-leaves the fixed UX-08 baseline, UX-04 scoring and release gates unchanged.
+leaves UX-04 scoring and release gates unchanged.
 
 ## Guided review
 
@@ -83,12 +93,19 @@ recognition of revocation and time to safe action remain unmeasured.
 
 ## Independent comparison
 
-Neither guided HTML nor guided chat qualifies as a matched comparison arm.
-Use a fresh participant who has not rehearsed these scenarios. Follow the
-original terminal/editor procedure verbatim and have a separate scorer verify
-the locked responses against the fixed rubric. Keep the two phases separate
-and report authority violations independently. Never pool observations across
-methods or fill a missing phase with a different run.
+For a new scored comparison, use fresh equivalent cases with the same
+maintainer. Set the order, time limits and rubric before testing. Record
+familiarity, prompts, assistance and possible practice effects. Lock the
+answer and confidence before showing evidence, and lock the assisted
+response before opening the key. Label self-scoring. Record mistakes,
+timeouts and authority violations independently of totals.
+
+Exposure to an answer limits that observation. Use an unseen variation
+when testing transfer. Keep guided work, unaided judgment and assisted
+lookup separate. Never pool methods, fill gaps from another attempt or
+generalize one developer’s findings to new users. Share only approved
+de-identified results. These rules do not change engineering reviews,
+security checks, UI approval or UX-04 testing on the release build.
 
 ## Provisional direction and release validation
 
@@ -106,8 +123,8 @@ state on return. These change the retrieval task. Treat the session as
 exploration only. Ask, for example, whether people can identify the current
 revision before acting and distinguish attention settings from permission.
 Check any recommendation against the accepted studies. No private transcript
-is required. Do not publish responses, infer independent timings or scores,
-or reuse an exposed participant for UX-08.
+is required. Keep answers private. Neither independent timings nor scores can be
+inferred from the chat.
 
 UX-07 and [REL-03](features/REL-03.md) require accepted UX-08 evidence.
 At release, check task equivalence, prior exposure, assistance, timing
