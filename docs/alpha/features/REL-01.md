@@ -63,13 +63,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- RUN-04, CDX-02, CLD-02 and MAP-03 still need accepted outputs. Review the mixed-workload baseline, supported hardware and variance protocol before pickup.
+- CDX-02, CLD-02 and MAP-03 still need accepted outputs. Review the mixed-workload baseline, supported hardware and variance protocol before pickup.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
 ### Prerequisite artifacts
 
 - DSK-02 received [user acceptance](conductor://workspace?id=e6383bd4-94de-407d-98cb-3a3555b76a2b&session=ba4423a7-fd77-4d61-bbf4-f91c1631fe61) for the [inspection model and tests](https://api.github.com/repos/panoptes-ai/mythic/git/trees/e7196bd29f50a06ae2b51cd737f38bb94da8102c) and [native workbench](https://api.github.com/repos/panoptes-ai/mythic/git/trees/484033ff5d3e92b9b3c816fca660d3297c3dc9ac). Use `crates/mythic-desktop/src/host/workload.rs` and the [measurement procedure and results](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/c2294a1dd96580a5f5474c55eaaf86d9641caccc). Build with `cargo build --release -p mythic-desktop --locked`. Run `--measure-quiet`, `--measure-held` and `--measure-navigation` separately on the same workload. Check 600,000 ordered IDs and at most one pending projection. The Debian arm64 software-rendered key trial measured 20.64 / 22.66 ms p95 / p99. With concurrent builds and GUI checks, p95 frames took 18.29 ms held and 19.03 ms navigating, above the provisional 16.7 ms target. Compare both trials in the report. Reproduce and explain the miss on supported hardware before release signoff. Measure mixed-provider throughput independently.
-- RUN-04: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- RUN-04 received [user acceptance](conductor://workspace?id=519a669c-9376-48ef-8a63-5f61ac16ac62&session=5ab36bde-a8b1-47d6-a0f1-b37a56d3cc86) for the [headless stream and evidence](https://api.github.com/repos/panoptes-ai/mythic/git/trees/89a69fa44b4cc3c9de0e4860793834658b7ec53f) at `89a69fa44b4cc3c9de0e4860793834658b7ec53f`. Run `cargo run --release --manifest-path crates/mythic-events/Cargo.toml --locked --example burst`. See the crate README for sampling. On macOS arm64 all 234,864 events matched replay. Attached and held terminal throughput reached 102.9% and 102.5% of detached. Investigate a 1.65 s held burst. Measure native rendering and real providers separately on both platforms. The UX-01 targets remain provisional. Run `cargo test --manifest-path crates/mythic-events/Cargo.toml --locked --test stream`. The 17 regular cases use a fake adapter and in-memory checkpoint holders. The Linux disk-full test requires a separate 8 KiB tmpfs.
 - CDX-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - CLD-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - MAP-03: pending accepted artifact, interface, and revision; issue closure is insufficient.

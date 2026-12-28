@@ -63,13 +63,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- MAP-02 remains pending. Review invalidation, competing states and gap handling before pickup.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
 ### Prerequisite artifacts
 
 - MAP-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- RUN-04: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- RUN-04 received [user acceptance](conductor://workspace?id=519a669c-9376-48ef-8a63-5f61ac16ac62&session=5ab36bde-a8b1-47d6-a0f1-b37a56d3cc86) for the [headless stream and evidence](https://api.github.com/repos/panoptes-ai/mythic/git/trees/89a69fa44b4cc3c9de0e4860793834658b7ec53f) at `89a69fa44b4cc3c9de0e4860793834658b7ec53f`. Read `Replay::open` and `inspect_prefix` in `crates/mythic-events/src/journal.rs`. Bind each event to its history, sequence, task, operation revision and record. Keep the inspected point fixed as current support advances. Recover skipped view cursors from the verified prefix. Preserve unknown suffixes and reject stale lookup generations. Run `cargo test --manifest-path crates/mythic-events/Cargo.toml --locked --test stream`. The 17 regular cases use a fake adapter and in-memory checkpoint holders. The Linux disk-full test requires a separate 8 KiB tmpfs.
 
 ### Decision authority
 

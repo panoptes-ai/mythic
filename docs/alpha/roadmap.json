@@ -2154,9 +2154,9 @@
           },
           {
             "feature": "RUN-04",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:89a69fa44b4cc3c9de0e4860793834658b7ec53f",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/89a69fa44b4cc3c9de0e4860793834658b7ec53f"
           },
           {
             "feature": "SEC-04",
@@ -2190,7 +2190,7 @@
           }
         ],
         "blockers": [
-          "RUN-04 remains pending. Verify Codex session continuity, current authorization and supported resume modes before opening a factory scope.",
+          "Verify Codex session continuity, current authorization and supported resume modes before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -2369,9 +2369,9 @@
           },
           {
             "feature": "RUN-04",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:89a69fa44b4cc3c9de0e4860793834658b7ec53f",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/89a69fa44b4cc3c9de0e4860793834658b7ec53f"
           },
           {
             "feature": "SEC-04",
@@ -2405,7 +2405,7 @@
           }
         ],
         "blockers": [
-          "CLD-01 and RUN-04 remain pending. Verify Claude-specific authentication, session identity and resume semantics before opening a factory scope.",
+          "CLD-01 remains pending. Verify Claude-specific authentication, session identity and resume semantics before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -2687,13 +2687,13 @@
           },
           {
             "feature": "RUN-04",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:89a69fa44b4cc3c9de0e4860793834658b7ec53f",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/89a69fa44b4cc3c9de0e4860793834658b7ec53f"
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "MAP-02 remains pending. Review invalidation, competing states and gap handling before pickup.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -3306,9 +3306,9 @@
           },
           {
             "feature": "RUN-04",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:89a69fa44b4cc3c9de0e4860793834658b7ec53f",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/89a69fa44b4cc3c9de0e4860793834658b7ec53f"
           },
           {
             "feature": "CDX-02",
@@ -3336,7 +3336,7 @@
           }
         ],
         "blockers": [
-          "RUN-04, CDX-02, CLD-02 and MAP-03 still need accepted outputs. Review the mixed-workload baseline, supported hardware and variance protocol before pickup.",
+          "CDX-02, CLD-02 and MAP-03 still need accepted outputs. Review the mixed-workload baseline, supported hardware and variance protocol before pickup.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
