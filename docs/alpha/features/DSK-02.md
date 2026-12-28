@@ -67,7 +67,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Approved experience
 
-The maintainer approved [the standalone `agent-review` prototype](../prototypes/agent-review-v3.html) (`99748df6-78bd-4ca0-97aa-4f554dbf2c4e`), revision **3**, SHA-256 `842761e1d9b584437cea96bc1836ba70e810a7a119ef423a755d29a8d4378579`. Verify the file with `shasum -a 256 docs/alpha/prototypes/agent-review-v3.html` and open it locally. This supersedes the three-tab inspector. Approval covers the native cancellation replay, linked source, recorded output, proposed label comparison, simulated edit, selectable evidence and in-memory draft. Material departures require a new rendered artifact and approval.
+The maintainer [approved Mythic Workbench revision 5 and accepted its native implementation](conductor://workspace?id=e6383bd4-94de-407d-98cb-3a3555b76a2b&session=ba4423a7-fd77-4d61-bbf4-f91c1631fe61). Conductor artifact `7760d6fd-8921-40dd-80f9-acad32c3b961`, SHA-256 `03ff2a79d638508359e42e27ffa536538011b17b7569a02c7a05d85fa22671bf`, replaces [agent-review revision 3](../prototypes/agent-review-v3.html). Approval covers the light native workbench, keyboard navigation and history, cancellation replay, linked source, recorded output, proposed label comparison, simulated edit, selectable evidence and in-memory draft. See the [desktop guide](../../development/desktop.md#dsk-02-verification) for accepted trees, measurements and platform limits. Material departures require a new rendered artifact and approval.
 
 ### Owned deliverables
 

@@ -553,7 +553,7 @@
           "RUN-04",
           "REL-01"
         ],
-        "design": "The maintainer approved [the standalone `agent-review` prototype](../prototypes/agent-review-v3.html) (`99748df6-78bd-4ca0-97aa-4f554dbf2c4e`), revision **3**, SHA-256 `842761e1d9b584437cea96bc1836ba70e810a7a119ef423a755d29a8d4378579`. Verify the file with `shasum -a 256 docs/alpha/prototypes/agent-review-v3.html` and open it locally. This supersedes the three-tab inspector. Approval covers the native cancellation replay, linked source, recorded output, proposed label comparison, simulated edit, selectable evidence and in-memory draft. Material departures require a new rendered artifact and approval.",
+        "design": "The maintainer [approved Mythic Workbench revision 5 and accepted its native implementation](conductor://workspace?id=e6383bd4-94de-407d-98cb-3a3555b76a2b&session=ba4423a7-fd77-4d61-bbf4-f91c1631fe61). Conductor artifact `7760d6fd-8921-40dd-80f9-acad32c3b961`, SHA-256 `03ff2a79d638508359e42e27ffa536538011b17b7569a02c7a05d85fa22671bf`, replaces [agent-review revision 3](../prototypes/agent-review-v3.html). Approval covers the light native workbench, keyboard navigation and history, cancellation replay, linked source, recorded output, proposed label comparison, simulated edit, selectable evidence and in-memory draft. See the [desktop guide](../../development/desktop.md#dsk-02-verification) for accepted trees, measurements and platform limits. Material departures require a new rendered artifact and approval.",
         "deliverables": [
           "Keep revision identity, selection, return targets and bounded replay independent of GPUI in `crates/mythic-core/src/` with headless cases in `crates/mythic-core/tests/`.",
           "Start at `FoundationView` in `crates/mythic-desktop/src/host.rs`. Own `crates/mythic-desktop/src/` and `crates/mythic-desktop/tests/`. Use `crates/mythic-desktop/Cargo.toml` and Cargo-generated `Cargo.lock` only to link the local core. Preserve startup diagnostics and keyboard exit.",
@@ -1934,9 +1934,9 @@
           },
           {
             "feature": "DSK-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:e7196bd29f50a06ae2b51cd737f38bb94da8102c",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/e7196bd29f50a06ae2b51cd737f38bb94da8102c"
           },
           {
             "feature": "RUN-06",
@@ -1946,7 +1946,7 @@
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "All three prerequisite artifacts are accepted. Review the durable event interface, recovery after disk failure, and subscriber backpressure policy before pickup.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -3273,9 +3273,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "DSK-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:e7196bd29f50a06ae2b51cd737f38bb94da8102c",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/e7196bd29f50a06ae2b51cd737f38bb94da8102c"
           },
           {
             "feature": "RUN-04",
@@ -3309,7 +3309,7 @@
           }
         ],
         "blockers": [
-          "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
+          "RUN-04, CDX-02, CLD-02 and MAP-03 still need accepted outputs. Review the mixed-workload baseline, supported hardware and variance protocol before pickup.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",

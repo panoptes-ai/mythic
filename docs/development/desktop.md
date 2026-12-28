@@ -1,17 +1,73 @@
-# Desktop foundation (DSK-01)
+# Native desktop
 
-Refs #21. Starting baseline: `1f60366378de96669e22032ddbbe7173a9cdb84e`.
-This is the minimal native host, not the selected alpha interaction model.
+## Inspect a cancellation (DSK-02)
 
-## Approved experience
+Refs #22. Run `cargo run --release -p mythic-desktop --locked` to inspect a
+fixed recording. The replay starts no processes and controls no live tasks.
 
-The workspace user approved Conductor artifact
-`e52d2b1d-6559-4287-835b-6732f13bc446`, revision **1**, before UI implementation.
-Approval covers one resizable native window, initially 800 × 500 logical pixels,
-with native titlebar controls and centered “Mythic” / “Desktop foundation” text.
-Close the window to exit; use Cmd-W on macOS or Ctrl-W on Linux. The surface follows
-system light/dark appearance. There is no project selector, authentication,
-provider activity, persistence, text input or final navigation shell.
+The maintainer [approved Mythic Workbench revision 5](conductor://workspace?id=e6383bd4-94de-407d-98cb-3a3555b76a2b&session=ba4423a7-fd77-4d61-bbf4-f91c1631fe61)
+(Conductor artifact `7760d6fd-8921-40dd-80f9-acad32c3b961`, SHA-256
+`03ff2a79d638508359e42e27ffa536538011b17b7569a02c7a05d85fa22671bf`).
+This replaces the [earlier presentation](../alpha/prototypes/agent-review-v3.html)
+in the [pickup packet](../alpha/features/DSK-02.md#approved-experience).
+Approval covers the light, source-first workbench, collapsible navigation,
+history, keyboard commands, replay inspector, status comparison, simulated
+edit, recorded output, selectable evidence and private draft. Ink is
+`#1B1B1B`. Blue `#053FFC` identifies icons, actions and focus. The maintainer
+[accepted the native implementation](conductor://workspace?id=e6383bd4-94de-407d-98cb-3a3555b76a2b&session=ba4423a7-fd77-4d61-bbf4-f91c1631fe61)
+at local revision `4dd1ccfe9e07bb4e3407b1e750a356b33eebf29d` with the
+[platform limits below](#platform-observations). The immutable
+[core and tests](https://api.github.com/repos/panoptes-ai/mythic/git/trees/e7196bd29f50a06ae2b51cd737f38bb94da8102c) and
+[desktop](https://api.github.com/repos/panoptes-ai/mythic/git/trees/484033ff5d3e92b9b3c816fca660d3297c3dc9ac)
+identify the delivered implementation independently of commit squashing.
+The delivery includes a fix to register each button hover style once.
+The 2× Wayland opening screenshot matched the approved build byte for byte.
+
+1. Start on **Access revoked**. The parent exited. The child was still present
+   and escalation was denied. Compare **Parent exit** and **Verified exit**.
+   Only the proposed label changes. Step with ← and → to see the new permission
+   and independent exit check at lines 464–465.
+2. Return to **Access revoked** at `tests/revocation.rs:455`. Open **lib.rs**,
+   pin line 379, switch to **Disconnect** and inspect **Task isolation**.
+   Escape returns to the caller. Unpin to follow the selected checkpoint.
+3. Press Cmd-K on macOS, Ctrl-K on Linux, or / to jump. Try `lib.rs:376`,
+   `@observe`, `>output` or `:455`. Select a test in **Output** to open its
+   source. Use Up/Down and Page Up/Down in source, F6 to switch panes and
+   Option/Alt with Left/Right for history. Drag the divider or focus it
+   and use Left/Right to resize. Double-click to reset. The sidebar overlays
+   the editor at 1,080 logical pixels or less. At 760 or less the inspector
+   also opens over the editor. The keyboard icon lists shortcuts.
+4. Choose **Simulate edit**, then **Review edit**. Compare the removed verification
+   branch with the recording. Try **Inspect enclosing function** and **Read
+   original function**. The edited outcome stays unknown. **Clear simulation**
+   restores the tested version.
+5. Edit and keep a follow-up. Change the proposal and reopen the draft. In
+   **Evidence**, review the selected checkpoint and copy explicitly if desired.
+   Close with Cmd-W or Ctrl-W. Relaunch to start with an empty session.
+
+### What the review can establish
+
+Use the [alpha review guide](../alpha/developer-experience.md#refine-each-revision)
+to check everyday navigation and product judgment separately. For a future
+comparison with the earlier replay, interrupt a pinned assertion with a
+lookup and a revision change. History should reduce repeated
+searches on return. Record time, commands, wrong turns, focus and draft
+loss. Returning to the wrong revision or treating a preview as evidence
+fails the exercise regardless of speed. No comparative user result is claimed.
+
+Could a user safely infer that the job had finished? At line 455 the answer
+is no. The child is still present at line 456. Changing the label leaves
+both observations intact.
+
+The [waiting task example](../alpha/product-judgment.md#two-diffs-one-product-question)
+adds a separate scheduler fixture at `77aaf97`. A reserved slot there and a
+surviving child here come from different runs. The native replay includes only
+the process evidence. To check a proposed fix across both changes, use one
+revision and one launch with a single slot. Disconnect after acknowledgment,
+recover and retry. Compare the visible label with independent exit evidence,
+verify no overlap and count starts of the next eligible job. Whether the user
+understood the wait needs its own observation. None of those combined checks
+has run here. Keep this exposed example out of scored sessions.
 
 ## Build and run
 
@@ -21,19 +77,26 @@ verify `rustc --version` matches the pin; do not silently substitute another ver
 
 ```sh
 cargo fmt --all -- --check
-cargo check --workspace --locked
+cargo check --workspace --all-targets --locked
 cargo clippy --workspace --all-targets --locked -- -D warnings
-cargo test -p mythic-core --locked
-cargo build -p mythic-desktop --locked
-cargo run -p mythic-desktop --locked
+cargo test --workspace --locked
+cargo build --workspace --locked
+cargo run --release -p mythic-desktop --locked
 ```
 
 For a worktree-local untracked build directory, prefix Cargo commands with
-`CARGO_TARGET_DIR=.context/target`. Dependencies require network access on the first
-build. The host itself needs no login, `.mythic` directory, private repository
-state, or provider credential. Run the built binary from an empty temporary
-working directory to verify that boundary. The headless core import smoke test
-links only `mythic-core` and the Rust standard library; it creates no GUI.
+`CARGO_TARGET_DIR=.context/tmp/desktop-target`. Dependencies require network
+access on the first build. The host itself needs no login, `.mythic` directory,
+private repository state or provider credential. Run the built binary from an empty temporary
+working directory to verify that boundary. The headless core test suite
+links only `mythic-core` and the Rust standard library. It creates no GUI.
+
+The [embedded asset source](../../crates/mythic-desktop/src/host/icons.rs)
+recognizes only fixed icon names and the wordmark. No image path comes from
+a file under inspection. The wordmark is subject to the [separate branding
+notice](../../branding/NOTICE.md). To build without the reserved artwork,
+supply your own PNG (about 2.77:1) at `branding/mythic-blue-on-white.png`
+or change the single `WORDMARK` include to your own asset before building.
 
 ### macOS
 
@@ -90,11 +153,43 @@ not establish a supported hardware configuration.
 
 ## Architecture and trust boundaries
 
-`crates/mythic-core/src/lib.rs` is an intentionally empty domain boundary. No
-execution, storage or record contracts are invented here. `crates/mythic-desktop/`
-owns platform initialization and presentation. Domain logic must remain independent
-of GPUI and providers as later features add it. Factory and format-fixture tools
-remain isolated, with their own lockfiles and manifests.
+[Inspection](../../crates/mythic-core/src/inspection.rs) keeps selection,
+evidence and inspected revision separate from the current revision and its
+support. Returning to a bookmark restores focus only for the same target.
+Back and forward retain up to 70 locations, including the selected case,
+checkpoint, file or output, pin, wrap and scroll position. A new jump drops
+the forward branch. Traveling restores no previous access or current state.
+Lookups must match the target, current revision and generation. Resetting the
+simulation, changing case or leaving the dialog invalidates outstanding work.
+The window owns the lookup and replay tasks. Normal operation has no replay timer.
+
+[Journal and Viewer](../../crates/mythic-core/src/replay.rs) are a finite
+measurement fixture. The background producer checks whole batches and retains
+all accepted IDs in a fixed 600,000-element array. The viewer shares one pending
+snapshot and one waker. Wakes happen outside the slot lock. Closing the viewer
+rejects further batches. This provides no durable event or authority contract.
+RUN-04 owns durable events.
+
+The [desktop host](../../crates/mythic-desktop/src/host.rs) indexes two
+compile-time source snapshots and renders visible lines. Change `375677b`
+introduced the gate. The [recorded run](https://github.com/panoptes-ai/mythic/tree/45dfad242b47992bb64f2c3cf4f8c64916837e41/crates/mythic-revocation)
+at `45dfad2` passed 18 local tests using controlled helpers and disposable Git
+repositories on macOS arm64. It establishes no result for the proposed labels,
+simulated edit or provider behavior. To verify both snapshots from the root, run
+
+```sh
+for file in src/lib.rs tests/revocation.rs; do
+  git show "45dfad242b47992bb64f2c3cf4f8c64916837e41:crates/mythic-revocation/$file" |
+    cmp - "crates/mythic-desktop/src/host/recording/$(basename "$file").txt" || exit 1
+done
+```
+
+Source and input are data. Search accepts up to 100 UTF-16 units and the draft
+up to 1,200. Oversized edits preserve the previous text. Working and kept drafts
+live in the window. Reopening a draft restores the selection and scroll
+position without reusing an IME marked range. The evidence builder takes only the recorded case and
+checkpoint. Copy or cut requires a user action. The OS clipboard, input method
+and accessibility services are outside the window's privacy boundary.
 
 The user launches the trusted binary. GPUI, OS fonts, display servers and graphics
 drivers form the rendering/native-code trust boundary; Rust does not sandbox
@@ -111,7 +206,8 @@ The host reports success only after the window opens.
 
 ## Dependency review
 
-Direct dependencies are the official Zed GPUI `gpui` and `gpui_platform` crates,
+DSK-02 adds only the local `mythic-core` path dependency. External direct
+dependencies are the official Zed GPUI `gpui` and `gpui_platform` crates,
 exactly **0.3.0**, Apache-2.0, published from upstream revision
 `531fd5df2f7fb9c6f8406f885c5254dfa5755ba9` (registry `.cargo_vcs_info.json`).
 Source/examples reviewed: `hello_world.rs`, `on_window_close_quit.rs`, `a11y.rs`,
@@ -139,7 +235,7 @@ Unicode, ISC, Zlib, CC0) except three MPL-2.0 packages; preserve MPL notices/sou
 obligations when distributing. This is a development host, not a completed release
 license or security audit. REL-04 owns distribution compliance.
 
-## Verification and acceptance handoff
+## Startup verification
 
 CI builds macOS 15 and Ubuntu 24.04, runs formatting, locked workspace check,
 Clippy, headless core test and linked desktop build. To repeat the Linux smoke
@@ -153,6 +249,166 @@ produce the expected diagnostic and exit 1. The test also checks that the
 supplied display marker stays out of the log. With normal settings the
 test waits for a visible Mythic window owned by the launched process, focuses
 it, sends Ctrl-W and requires exit 0. A 30-second timeout fails the test.
+
+## DSK-02 verification
+
+The candidate started at `c8af3bfd8e96b0ff8a86e6302610bc2b30d4cda4` and
+was rebased onto `2d7a924e106dc18abf01898f43740fd2a8e38a91` for the updated
+[alpha objective](../alpha/README.md#developer-experience). The update
+preserves the [approved native scope](../alpha/developer-experience.md#design-handoff).
+The DSK-01 workspace inputs matched `2c982d1`. The UX-03 and revocation trees
+matched the [pickup packet](../alpha/features/DSK-02.md#verification-commands-and-procedures).
+Both source comparisons above passed. To identify the exact tested code without
+including this report in its own revision, run
+`git rev-parse HEAD:crates/mythic-core/src HEAD:crates/mythic-desktop`. The trees were
+`2df310d8b20ddaf681627f2884df4c2805221a3c` and
+`484033ff5d3e92b9b3c816fca660d3297c3dc9ac` respectively.
+
+| Criterion | Evidence on this candidate |
+| --- | --- |
+| AC-01 | X11 kept `lib.rs:379` pinned through a checkpoint change, Disconnect, Task isolation, Escape and divider resize. Enter reopened isolation from the restored focus. History tests cover the 70-location limit, branch invalidation and restoration of a pin and viewport without restoring older support. |
+| AC-02 | Review edit showed the missing check at 376–377 and explicitly unknown outcome. Clear simulation restored `45dfad2`. Returning kept the selected source available. |
+| AC-03 | [Core tests](../../crates/mythic-core/tests/inspection.rs) stalled the viewer for 600,000 IDs and received one final snapshot. A counted waker fired once across two publications. Duplicates, gaps, corrupt batches, overflow and a dropped viewer left committed records unchanged. Ctrl-W exited during a burst. |
+| AC-04 | X11 showed an unavailable edited function and reopened the **original** implementation. Tests reject late and repeated lookups after a reset or case change and preserve the anchor across missing baselines and invalidations. |
+| AC-05 | The simulated version stays separate from the tested source and output. The EX-4 test keeps b1 selected and E2 on a1 through a return with current access revoked. A regression test rejects swapped process and queue results even for the same proposal and generation. A separate X11 selection reader confirmed the copied disconnect brief contained the tested revision and omitted the draft and simulated result. |
+| AC-06 | See the release measurements below. These are software-rendered fixture results. Hardware presentation and independent provider throughput remain open. |
+
+### Platform observations
+
+- **macOS 27.3.1, Apple M4 Pro, arm64, Metal.** Rust 1.100.1. Formatting,
+  locked all-target check, Clippy with warnings denied, debug and release builds,
+  14 core tests, six desktop tests and the [quality runner](../engineering/rust-quality.md)
+  passed. Launched the release executable from an empty directory. Checked
+  rendering at 2× and inspected the accessible heading, selected palette item,
+  splitter, proposal, controls and numbered source lines. Arrows moved from
+  455 to 464 and back. Cmd-K, Down and Return opened `lib.rs:379`. Option-Left
+  returned to 455. Activating **Parent exit** changed the proposed status
+  while the child remained live in the recording. Right restored **Verified
+  exit**. Escape and Return reopened task isolation. Cmd-W exited with code 0.
+- **Debian 13.8 arm64, Mesa 25.0.7 software Vulkan, GPUI wgpu.** Same Rust
+  version. The first Linux CI run caught a GPUI debug assertion on duplicate
+  hover registration. Reproduced it locally before the fix. After separating
+  primary and standard button styles, both debug and release builds passed
+  all 20 tests, the seven Xvfb startup denials and Ctrl-W exit 0. Also opened
+  the draft and edit dialogs in both builds. Exercised 1320 × 810, 800 × 500
+  and 375 × 580. Shrinking initially removed the focused checkpoint and made
+  F6 unreachable. After restoring lost focus to the editor, F6 opened and
+  dismissed the narrow inspector with line 464 preserved. Checked pinning,
+  wrap, divider drag, arrow resize, double-click reset, out-of-range search,
+  output-to-test jumps, back and forward and reopening an edited draft with
+  its selection. Latin accents, Greek and CJK round-tripped exactly through
+  the isolated clipboard. One fast synthetic debug input during compilation
+  returned 20 of 23 expected UTF-16 units. A slower retry and five more
+  trials per build at the original 30 ms key delay under replay load returned
+  the exact text. The cause of the short input is unresolved. The DejaVu-only
+  image lacked the CJK glyph.
+  Nested Weston at 1× and 2× handled arrows, Ctrl-K, `lib.rs:376`, Return
+  and Ctrl-W exit 0.
+- **Outstanding.** Verify on physical Linux graphics, exercise screen-reader
+  announcements and compose, cancel and commit text with a real IME. UTF-16
+  range, surrogate, marked text and over-limit tests cover the model only.
+  RUN-04 still needs a reviewed durability and backpressure plan.
+  REL-01 still needs the event stream, provider and mapping prerequisites
+  and an independent mixed-workload baseline.
+
+### Release measurements
+
+Build once with `cargo build --release -p mythic-desktop --locked`. From a
+fresh home and empty working directory with a private X11 display, run the
+same executable in each mode. Keep the default window visible and focused.
+Use a fresh display for each run. For example, inside the test display on
+Linux, with `desktop` set to the absolute executable path, run
+
+```sh
+mode=held  # repeat for navigation and quiet
+"$desktop" "--measure-$mode" 2>"$mode.log" &
+pid=$!
+while kill -0 "$pid" && ! grep -q '^complete ' "$mode.log"; do
+  awk '/^VmRSS:/ { print $2 }' "/proc/$pid/status" >>"$mode.rss"
+  sleep 1
+done
+# Wait for frame_us in viewer modes, then close the window with Ctrl-W.
+wait "$pid"
+```
+
+The [opt-in workload](../../crates/mythic-desktop/src/host/workload.rs)
+warms up for five seconds, then emits 100 consecutive IDs every 100 ms
+for ten minutes. Quiet runs the producer without a subscriber. Held keeps
+the inspected checkpoint. Navigation cycles it on each delivered snapshot.
+Each `sample` gives elapsed milliseconds, records processed and whether the
+one snapshot slot was occupied at that instant. Require 600 samples and
+`complete true 600000` after comparison with the full sequential reference.
+The last field on that line is elapsed microseconds. Measure RSS in KiB
+once a second starting at window focus. The per-mode and frame summaries
+give count, p95 and p99 in microseconds using nearest ranks.
+
+The GPUI clock starts at delivery for updates or immediately before the
+navigation action. The frame clock starts in the view's render method. Both
+end at the deferred effect after the window update. This measures software
+submission. Use a separate test for key-to-visible latency.
+
+For that test, run another `--measure-held` process in its own Xvfb display
+with `-screen 0 1280x1024x24 -fbdir` pointing to a private directory. Move
+the window to (0, 0) and the pointer to (1, 1). Resize to 800 × 500.
+Press Left and Right once to establish keyboard focus. After six seconds,
+alternate `xdotool key --delay 0 Left` and `Right` every 100 ms for 1,200
+actions. Start each monotonic timer before invoking xdotool. Poll the XWD
+framebuffer every 250 µs until the backgrounds at (577, 241) and (647, 241)
+exchange focused RGB (220, 230, 255) and idle RGB (250, 250, 250). Fail on a
+missing transition within two seconds. Verify the initial colors before use.
+This includes process launch and sampling overhead. It excludes physical
+display scanout. All 1,200 transitions appeared, with **20.64 ms p95**,
+**22.66 ms p99** and 35.27 ms maximum.
+
+### Results against the provisional UX-01 budgets
+
+The Debian arm64 container ran on the M4 Pro with 14 virtual CPUs and 7.65 GiB
+of memory. The display was Xvfb 1280 × 1024 at 1× with software rendering.
+There is no physical refresh measurement. All modes used the same executable
+with SHA-256 `8f8ab46b857b0ca7fdf4d27b1aeb8a3dec50836629578c66c203e4e40aab69a1`.
+In each trial the three modes ran concurrently in separate Xvfb sessions
+with 1200 × 810 windows. The first trial overlapped the key test, other
+GUI checks and builds. We repeated the same workload without those jobs
+after the first trial missed the provisional p95 frame target. These are
+paced fixture measurements. Host contention and the changed window size
+preclude a speed comparison with the earlier design.
+
+| Trial | Mode | IDs/s | Active frames | Delivery to submission p95 / p99 (ms) | Frame p95 / p99 (ms) | RSS after warmup / peak / end (MiB) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| First | Quiet | 999.997 | 0 measured | — | — | 187.8 / 231.8 / 231.8 |
+| First | Held | 999.995 | 6,000 | 27.06 / 38.20 | 18.29 / 28.13 | 188.6 / 202.9 / 202.9 |
+| First | Navigation | 999.992 | 6,000 | 32.38 / 44.34 | 19.03 / 31.13 | 188.6 / 232.5 / 232.4 |
+| Repeat | Quiet | 999.996 | 0 measured | — | — | 188.2 / 231.8 / 231.8 |
+| Repeat | Held | 999.989 | 6,000 | 25.32 / 29.06 | 10.54 / 14.23 | 188.2 / 232.0 / 232.0 |
+| Repeat | Navigation | 999.991 | 6,000 | 28.47 / 32.50 | 14.00 / 17.04 | 188.9 / 232.4 / 232.4 |
+
+The [provisional targets](../research/alpha-evaluation/README.md#predeclared-provisional-budgets)
+are 100 / 200 ms for input and 16.7 / 33.3 ms for frames. The key trial met
+both input targets. The first trial exceeded the p95 frame target in both
+views and met the p99 target. The repeat met both frame targets.
+The trials do not isolate the cause of the difference. [REL-01](../alpha/features/REL-01.md)
+must investigate the miss on supported hardware before release signoff.
+Both viewers retained over 99.99% of quiet throughput against the 90% target.
+Every mode produced 600 samples and retained all 600,000 IDs in order.
+Pending depth peaked at zero in quiet and one with either viewer.
+
+In the first trial RSS rose by about 44 MiB in quiet and navigation and
+14 MiB in held. Heap transparent huge pages grew from zero to 80, 82 and
+20 MiB respectively in `/proc/$pid/smaps`. RSS varied by less than 0.03 MiB
+over the final 60 samples in each mode. In the repeat, RSS rose about
+44 MiB and heap transparent huge pages reached 80 MiB in each mode. The
+final 60 RSS samples again varied by less than 0.03 MiB in each mode.
+These software-rendered trials cannot establish long-term memory use on
+deployment hardware or provider throughput.
+
+## Foundation evidence (DSK-01)
+
+Refs #21. Starting baseline `1f60366378de96669e22032ddbbe7173a9cdb84e`.
+The workspace user approved Conductor artifact
+`e52d2b1d-6559-4287-835b-6732f13bc446`, revision **1**, before UI implementation.
+It covered one resizable native window, initially 800 × 500 logical pixels,
+with native titlebar controls and centered “Mythic” / “Desktop foundation” text.
+The foundation followed system appearance and had no editable controls.
 
 On 2026-12-12 the workspace user accepted [the desktop implementation](https://github.com/panoptes-ai/mythic/tree/2c982d1fb24cd19c525e8161d18a0365dde8a85d)
 and the software-rendered Linux GUI results for DSK-01. The X11 and Wayland
@@ -181,13 +437,5 @@ remain unverified by these Linux checks.
 | Other Linux configurations and macOS hardware/versions | Unverified |
 | Windows, mobile, web | Outside this host's supported scope; diagnostic exit only |
 
-Manual checks: launch from an empty directory, inspect native window title,
-resize/minimize/restore, close with native control and keyboard in separate runs,
-verify process exit, test light/dark appearance and display scaling. Inspect
-heading/static text in the accessibility tree and with actual assistive technology.
-No editable input exists, so IME composition is not applicable to this host; DSK-03
-owns real text interaction and Unicode input verification.
-
-DSK-02 and DSK-03 still depend on UX-03. SEC-02 and SEC-04 still depend on
-SEC-01. The foundation supplies no navigation, text editing, process isolation
-or credential access contract.
+The foundation supplied no navigation, text editing, process isolation or
+credential access contract. DSK-03 owns general text and accessibility primitives.
