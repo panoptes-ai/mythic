@@ -34,8 +34,10 @@ Each row maps a confirmed requirement or necessary trust implication to explicit
 For R01 and R25, UX-06 AC-03 tests the path from proposal to replay.
 A participant may skip the prediction. Record that measure as unmeasured.
 For R08 and R25, UX-03 AC-03 requires a revised experiment when comparison
-is missing or fails. UX-08 remains mandatory for UX-07 and for the REL-03
-release evaluation (AC-04) under R26. Guided chat provides exploratory input only.
+is missing or fails. UX-08 records the approved walkthrough under the
+[survey policy](evaluation-methods.md#surveys-for-one-developer). UX-07 and
+REL-03 AC-04 (R26) use its timing and method limits. Guided work provides
+no unaided score. The maintainer can self-score new tasks.
 For R08, [the waiting task](product-judgment.md) illustrates UX-04 AC-03
 (explanation and choice) and UX-07 AC-07 (equal facts with different links).
 Neither the worked example nor the short pair measures delayed retention.

@@ -21,7 +21,7 @@ Human judgment and retained understanding remain connected to the actual product
 - [UX-05 — Document the guided HTML change review](../../features/UX-05.md)
 - [UX-06 — Demonstrate the Mythic experience on a real product change](../../features/UX-06.md)
 - [UX-07 — Measure compounding understanding across successive changes](../../features/UX-07.md)
-- [UX-08 — Establish the independent terminal and editor baseline](../../features/UX-08.md)
+- [UX-08 — Record the maintainer’s approved walkthrough reference](../../features/UX-08.md)
 
 ## Exit criteria
 
@@ -35,4 +35,4 @@ Only the child feature deliverables are in scope. This epic does not introduce p
 
 ## Linked dependencies
 
-The [evaluation methods](../../evaluation-methods.md) separate exploration from independent comparison. UX-05 informs UX-02. UX-03 uses UX-02 and UX-06 for a provisional decision. UX-07 and REL-03 require UX-08.
+The [evaluation methods](../../evaluation-methods.md) use one maintainer for surveys and separate guided work from unaided judgment. UX-05 informs UX-02. UX-03 uses UX-02 and UX-06 for a provisional decision. UX-07 and REL-03 require UX-08.

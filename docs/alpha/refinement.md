@@ -40,10 +40,12 @@ UX-01, DSK-01, and FMT-01 now have concrete Ready handoffs with output paths, cu
 
 The [evaluation methods amendment](evaluation-methods.md) brings the roadmap
 to 56 features. UX-05 documents guided HTML exploration for UX-02. Its
-prompts and automatic evidence display change the task. UX-08 carries the
-original independent baseline criteria and scoring forward unchanged.
+prompts and automatic evidence display change the task. The maintainer
+approved this walkthrough as the UX-08 reference. All surveys use the
+maintainer alone. Record self-scoring and exposure. The earlier independent
+terminal study is retired and its scores remain unmeasured.
 UX-03 can propose reversible choices from the UX-02 comparison and UX-06
-walkthrough. REL-03 requires the accepted UX-08 baseline before release
+walkthrough. REL-03 requires the accepted UX-08 reference before release
 evaluation so design work can start without claiming measured improvement.
 UX-07 uses UX-08 to study history. UX-04 retains delayed transfer testing
 and REL-03 retains native self-development. Negative results are valid.

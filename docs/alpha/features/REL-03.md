@@ -27,7 +27,7 @@ Daily use validates that understanding and control scale with agent throughput r
 - [ ] **AC-01:** The user explains what changed, how affected architecture works, and which decisions drove it with evidence
 - [ ] **AC-02:** They intervene at more than one abstraction level and export the resulting explanation
 - [ ] **AC-03:** A fresh decision is captured during work without promoting an unaccepted suggestion; its implemented effect is traced through an exercised runtime behavior
-- [ ] **AC-04:** Link the accepted UX-08 baseline and assess comparability. The finalized UX-04 immediate/delayed explanation and transfer protocol must pass its predeclared rubric with assisted lookup scored separately.
+- [ ] **AC-04:** Link the approved UX-08 walkthrough and assess comparability with the maintainer’s release run. The finalized UX-04 immediate/delayed explanation and transfer protocol must pass its predeclared rubric with assisted lookup scored separately.
 - [ ] **AC-05:** The user compares actual product alternatives, adopts a judgment, completes a higher-level change, and reverses a reversible effect with retained history
 
 ### Edge cases / unhappy paths
@@ -67,7 +67,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- UX-08 must supply the accepted independent terminal and editor baseline. Guided sessions cannot satisfy this release prerequisite.
+- UX-08 must supply the approved walkthrough reference and its limits. UX-04 still requires fresh tasks on the tested build.
 - Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
@@ -106,7 +106,7 @@ Direct successors: REL-04
 - Reproduce the explanation from a fresh checkout without the original agent chats
 - Execute UX-04 without revealing agent explanations before independent answers; retain negative and inconclusive results
 - Demonstrate the full capture → model → proposal → implementation → runtime verification → reconciliation → undo chain with original source references
-- Verify the UX-08 revision, exposure controls and separate scoring. Record any mismatch in tasks, timing or assistance and request a revised experiment if comparison fails or remains inconclusive.
+- Verify the UX-08 revision and record prior exposure. Never use guided timings as unaided scores. Record any mismatch in tasks, timing or assistance and request a revised experiment if comparison fails or remains inconclusive.
 - Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
 
 ## Out of scope

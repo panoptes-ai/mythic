@@ -235,9 +235,10 @@ the scope.
 ## Human evaluation and concept studies
 
 UX-05 can document the [approved guided extract](../alpha/evaluation-methods.md)
-without private session access. UX-08 requires an independent terminal and
-editor session. Recheck participant eligibility, consent, private storage
-and a separate scorer before starting. Keep identifying information and raw
+without private session access. UX-08 records the maintainer’s approval and
+the limits of that same extract. Do not repeat the survey. Follow the
+[survey policy](../alpha/evaluation-methods.md#surveys-for-one-developer)
+for future studies. The maintainer may self-score. Keep identifying information and raw
 responses outside the repository, issues and coordination ledger. Automated
 checks cannot attest human judgment.
 
@@ -247,12 +248,12 @@ checks cannot attest human judgment.
 | [UX-02](../alpha/features/UX-02.md) | `interaction-concepts/` | Protocol and accepted guided report |
 | [UX-03](../alpha/features/UX-03.md) | `interaction-decision/README.md` | Accepted UX-02 recordings and UX-06 walkthroughs |
 | [UX-06](../alpha/features/UX-06.md) | `change-walkthrough/` | Concept comparison and pinned scheduler evidence |
-| [UX-07](../alpha/features/UX-07.md) | `history-study/` | Protocol and accepted UX-08 baseline |
-| [UX-08](../alpha/features/UX-08.md) | `human-baseline/` | UX-01 revision 2 protocol and fixtures |
+| [UX-07](../alpha/features/UX-07.md) | `history-study/` | Protocol and accepted UX-08 reference |
+| [UX-08](../alpha/features/UX-08.md) | `human-baseline/` | UX-01 revision 2 and the approved v3 extract in the evaluation methods |
 
 UX-03 can run alongside UX-08. It uses only the accepted study artifacts
-to propose provisional behavior. UX-07 and REL-03 still require independent
-UX-08 evidence. No study grants authority to contact a participant, call a
+to propose provisional behavior. UX-07 and REL-03 still require the
+accepted UX-08 reference. No study grants authority to contact a participant, call a
 provider or edit application UI. Reserve `handoffs`
 separately when recording accepted evidence in successors.
 

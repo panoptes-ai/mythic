@@ -93,7 +93,7 @@ fn three_foundations_coexist() {
     s.validate().unwrap();
 }
 #[test]
-fn provisional_decision_and_terminal_baseline_are_independently_ready() -> Result<()> {
+fn provisional_decision_and_solo_reference_are_independently_ready() -> Result<()> {
     let (policy, features) = fixtures();
     let rows = project_rows(&policy);
     let updates = mythic_factory::project::plan(&policy, &features, &State::default(), &rows)?;
@@ -121,7 +121,7 @@ fn provisional_decision_and_terminal_baseline_are_independently_ready() -> Resul
 }
 
 #[test]
-fn guided_evidence_cannot_replace_the_scored_baseline() {
+fn history_and_release_require_the_maintainer_reference() {
     let (_, features) = fixtures();
     let successors = |id: &str| &features[id]["handoff"]["direct_successors"];
     assert_eq!(successors("UX-05"), &json!(["UX-02"]));
@@ -134,7 +134,7 @@ fn guided_evidence_cannot_replace_the_scored_baseline() {
                 .unwrap()
                 .iter()
                 .any(|id| id == "UX-08"),
-            "{consumer} requires the independent baseline"
+            "{consumer} requires the maintainer reference"
         );
     }
 }
@@ -347,12 +347,12 @@ fn revocation_can_share_workspace_and_audit_inputs_with_recovery() -> Result<()>
 }
 
 #[test]
-fn event_stream_and_independent_baseline_can_share_the_protocol() -> Result<()> {
+fn event_stream_and_solo_reference_can_share_the_protocol() -> Result<()> {
     claim_together(&[("RUN-04", 36), ("UX-08", 118)])
 }
 
 #[test]
-fn desktop_inspection_can_share_the_protocol_with_the_independent_baseline() -> Result<()> {
+fn desktop_inspection_can_share_the_protocol_with_the_solo_reference() -> Result<()> {
     claim_together(&[("DSK-02", 22), ("UX-08", 118)])
 }
 

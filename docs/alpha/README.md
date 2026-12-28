@@ -21,7 +21,7 @@ Use the [developer experience guide](developer-experience.md) to refine the inte
 
 ## Planning authority and status
 
-This is the **Alpha** root artifact and program issue. All themes, epics, and feature tickets in this plan roll up here through native GitHub parent/sub-issue relationships. The roadmap is capability-based, not date-based. Feature definitions are proposed delivery specifications derived from confirmed product direction; listing them does not imply their implementation or UX is already accepted. The [evaluation methods](evaluation-methods.md) distinguish guided HTML exploration (UX-05) from the independent terminal baseline (UX-08). UX-02 explores concepts and UX-06 tests a real change. UX-03 can propose a provisional direction from those two studies. UX-07 and the REL-03 release evaluation require the independent UX-08 baseline.
+This is the **Alpha** root artifact and program issue. All themes, epics, and feature tickets in this plan roll up here through native GitHub parent/sub-issue relationships. The roadmap is capability-based, not date-based. Feature definitions are proposed delivery specifications derived from confirmed product direction; listing them does not imply their implementation or UX is already accepted. The [evaluation methods](evaluation-methods.md) use the maintainer as the sole survey participant and allow self-scoring. UX-08 records the approved guided walkthrough and its limits. UX-02 explores concepts and UX-06 tests a real change. UX-03 can propose a provisional direction from those two studies. UX-07 and the REL-03 release evaluation use the UX-08 reference. Fresh cases are required to measure unaided judgment.
 
 ## Confirmed alpha boundary
 
