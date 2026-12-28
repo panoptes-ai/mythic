@@ -1910,11 +1910,11 @@
       "moat": "Provider independence preserves accumulated product understanding while execution engines change. This feature contributes by delivering: agent progress remains observable without UI rendering becoming an execution bottleneck.",
       "delivery": {
         "inputs": "Accepted, versioned outputs of RUN-01, DSK-02, RUN-06.",
-        "outputs": "Agent progress remains observable without UI rendering becoming an execution bottleneck.",
-        "ownership": "Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup."
+        "outputs": "A durable lifecycle journal, bounded inspection snapshots and replay and load evidence.",
+        "ownership": "Own only `crates/mythic-events/`. Read the accepted runtime, scheduler and inspection inputs. Reserve `handoffs` separately for shared metadata."
       },
       "handoff": {
-        "state": "blocked",
+        "state": "ready",
         "kind": "implementation",
         "read_first": [
           "docs/alpha/README.md",
@@ -1923,7 +1923,14 @@
           "docs/alpha/epics/RUN/README.md",
           "docs/alpha/features/RUN-04.md",
           "CONTRIBUTING.md",
-          "src/README.md"
+          "src/README.md",
+          "crates/mythic-runtime/README.md",
+          "crates/mythic-runtime/src/journal.rs",
+          "crates/mythic-scheduler/README.md",
+          "crates/mythic-scheduler/src/lib.rs",
+          "crates/mythic-audit/README.md",
+          "crates/mythic-core/src/replay.rs",
+          "docs/research/alpha-evaluation/README.md"
         ],
         "prerequisite_artifacts": [
           {
@@ -1945,10 +1952,7 @@
             "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/d124f6fc94bc5729d1bbd3f28588625553cc6203"
           }
         ],
-        "blockers": [
-          "All three prerequisite artifacts are accepted. Review the durable event interface, recovery after disk failure, and subscriber backpressure policy before pickup.",
-          "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
-        ],
+        "blockers": [],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
         "direct_successors": [
@@ -1956,7 +1960,30 @@
           "CLD-02",
           "MAP-03",
           "REL-01"
-        ]
+        ],
+        "deliverables": [
+          "Create an isolated Rust 1.100.1 workspace under `crates/mythic-events/` with Cargo.toml, generated Cargo.lock, root-equivalent lints and a local `/target/` ignore rule.",
+          "Expose the worker, read-only replay and bounded subscription in `src/lib.rs` and internal modules. Put synthetic cases in `tests/stream.rs`, the release workload in `examples/burst.rs` and custody, failure policy, limits and AC-01 through AC-06 evidence in the crate README."
+        ],
+        "steps": [
+          "Claim RUN-04 from current main containing this packet. Record HEAD. Compare the trees below with planning revision `9c182953e26c8d1fc9376bb343d6122d649ffebc`. Resolve drift before editing.",
+          "Give one blocking worker exclusive control of the scheduler. After every mutation, including errors and queue drains, consume the entire new prefix of `runtime().events()` in order. Keep task, command, policy revision, status and rejection bound to the exact audit history, sequence and record. Preserve provider claims separately from host verdicts.",
+          "Use private host-controlled storage outside the checkout. Sync bounded records and retain an independent checkpoint before stream acknowledgement or publication. RUN-01 can already have delivered simulated work. On capacity, write, sync or retention failure, expose the stop independently of rendering, fence further admission and preserve uncertain reservations and any suffix. Reopen for verified inspection only. Never infer that an unacknowledged effect did not happen.",
+          "Bound subscribers, pending work and bytes explicitly. Coalesce only derived snapshots. Count skipped updates and expose the durable cursor. A stalled or dropped reader cannot stall production. Keep the inspected revision pinned while current support advances. Reject stale generations."
+        ],
+        "examples": [
+          "Hold a reader while A completes and B starts from the queue. Even if the drain fails after A, retain each acknowledged event exactly once. On return, inspect A at the original revision and compare current status with replay.",
+          "Disconnect after cancellation. A late success claim cannot confirm completion or free the reservation. Replaying the history cannot redeliver a command.",
+          "Inject disk full during a terminal write and fail checkpoint retention after sync. Report the verified prefix and uncertainty. Reject a missing, stale or foreign anchor, reordered records and corrupt or partial tails. Preserve the original bytes."
+        ],
+        "verification_commands": [
+          "Run `git rev-parse HEAD:crates/mythic-runtime HEAD:crates/mythic-core HEAD:crates/mythic-desktop HEAD:crates/mythic-scheduler`. Expect the four linked trees below in order. Run the three prerequisite test commands below and require exit 0.",
+          "After creating the crate, set `manifest=crates/mythic-events/Cargo.toml`. Run `cargo fmt --manifest-path \"$manifest\" --all --check`, `cargo clippy --manifest-path \"$manifest\" --locked --all-features --all-targets -- -D warnings`, `cargo build --manifest-path \"$manifest\" --locked --all-features` and `cargo test --manifest-path \"$manifest\" --locked --all-features`. Require exit 0 on macOS and Linux.",
+          "Run `cargo test --manifest-path \"$manifest\" --locked --test stream` with disposable histories. Exercise the examples, concurrent readers, shutdown, hostile files, replay conflicts and limits. Compare every acknowledged command and lifecycle state with the reference after reopen. Require zero lost completions.",
+          "Run `cargo run --release --manifest-path \"$manifest\" --locked --example burst` on the same host with the same mixed simulated provider workload detached, attached and held. Repeat bounded independent histories for ten minutes per mode after warmup. Check final projected state against durable replay. Sample events/s, completions/s, queue depth, coalescing and RSS each second. Report hardware, storage, retention, tail latency and the [provisional UX-01 comparison](../../research/alpha-evaluation/README.md#predeclared-provisional-budgets) of at least 90% of detached throughput and no sustained queue or memory growth. Distinguish the headless view consumer from native rendering and real provider measurements."
+        ],
+        "decision_limits": "Choose internal encoding, bounds, batching and notification mechanics. Use the existing fake adapter and non-secret references only. No raw output, provider calls, process control, automatic recovery, authority changes, predecessor edits, portable format changes or application UI work.",
+        "successor_handoff": "Reserve `handoffs`. Give CDX-02 and CLD-02 the accepted publication, backpressure and failure contract. Give MAP-03 replay identity, freshness and gap semantics. Give REL-01 the workload, platform evidence and remaining measurement gaps. Keep all four blocked pending separate review."
       }
     },
     {

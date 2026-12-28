@@ -163,6 +163,7 @@ fn main() -> Result<()> {
         "crates/mythic-decisions/Cargo.toml",
         "crates/mythic-context/Cargo.toml",
         "crates/mythic-scheduler/Cargo.toml",
+        "crates/mythic-events/Cargo.toml",
         "crates/mythic-store/Cargo.toml",
         "crates/mythic-watch/Cargo.toml",
         "crates/mythic-merge/Cargo.toml",

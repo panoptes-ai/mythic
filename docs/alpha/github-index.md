@@ -39,7 +39,7 @@
 | RUN-01 | feature | [#33 — RUN-01: Implement task lifecycle and capability-aware dispatch](https://github.com/panoptes-ai/mythic/issues/33) | RUN | ready |
 | RUN-02 | feature | [#34 — RUN-02: Isolate parallel execution workspaces and integrate changes deliberately](https://github.com/panoptes-ai/mythic/issues/34) | RUN | ready |
 | RUN-03 | feature | [#35 — RUN-03: Cancel local tasks and confirm process-tree termination](https://github.com/panoptes-ai/mythic/issues/35) | RUN | ready |
-| RUN-04 | feature | [#36 — RUN-04: Stream bounded events without coupling agent progress to rendering](https://github.com/panoptes-ai/mythic/issues/36) | RUN | blocked |
+| RUN-04 | feature | [#36 — RUN-04: Stream bounded events without coupling agent progress to rendering](https://github.com/panoptes-ai/mythic/issues/36) | RUN | ready |
 | CDX-01 | feature | [#37 — CDX-01: Validate supported Codex authentication and capability mapping](https://github.com/panoptes-ai/mythic/issues/37) | CDX | ready |
 | CDX-02 | feature | [#38 — CDX-02: Implement the Codex local adapter and conformance evidence](https://github.com/panoptes-ai/mythic/issues/38) | CDX | blocked |
 | CLD-01 | feature | [#39 — CLD-01: Validate supported Claude authentication and capability mapping](https://github.com/panoptes-ai/mythic/issues/39) | CLD | ready |

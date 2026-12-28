@@ -347,6 +347,11 @@ fn revocation_can_share_workspace_and_audit_inputs_with_recovery() -> Result<()>
 }
 
 #[test]
+fn event_stream_and_independent_baseline_can_share_the_protocol() -> Result<()> {
+    claim_together(&[("RUN-04", 36), ("UX-08", 118)])
+}
+
+#[test]
 fn desktop_inspection_can_share_the_protocol_with_the_independent_baseline() -> Result<()> {
     claim_together(&[("DSK-02", 22), ("UX-08", 118)])
 }
@@ -400,6 +405,7 @@ fn headless_workers_only_own_their_library() {
         ("RUN-01", "crates/mythic-runtime/"),
         ("RUN-02", "crates/mythic-workspace/"),
         ("RUN-03", "crates/mythic-cancellation/"),
+        ("RUN-04", "crates/mythic-events/"),
         ("RUN-05", "crates/mythic-recovery/"),
         ("MAP-01", "crates/mythic-inventory/"),
         ("MAP-04", "crates/mythic-decisions/"),
@@ -420,6 +426,9 @@ fn downstream_scopes_exclude_writers_of_direct_and_transitive_inputs() {
     let (policy, _) = fixtures();
     for (reader, input) in [
         ("RUN-03", "RUN-02"),
+        ("RUN-04", "RUN-01"),
+        ("RUN-04", "DSK-02"),
+        ("RUN-04", "RUN-06"),
         ("RUN-05", "RUN-02"),
         ("MAP-05", "MAP-01"),
         ("MAP-07", "MAP-01"),
@@ -1247,6 +1256,8 @@ case "$1:$2" in
         case "$*" in
           *"project=proj -f field=status -f item=item-22 -f option=backlog") item=22; cp "$file.blocking-desktop" "$file" ;;
           *"project=proj -f field=status -f item=item-22 -f option=ready") item=22; cp "$file.restoring-desktop" "$file" ;;
+          *"project=proj -f field=status -f item=item-36 -f option=backlog") item=36; cp "$file.blocking-events" "$file" ;;
+          *"project=proj -f field=status -f item=item-36 -f option=ready") item=36; cp "$file.restoring-events" "$file" ;;
           *"project=proj -f field=status -f item=item-18 -f option=busy") item=18; cp "$file.claiming" "$file" ;;
           *"project=proj -f field=status -f item=item-19 -f option=backlog") item=19; cp "$file.blocking-concepts" "$file" ;;
           *"project=proj -f field=status -f item=item-112 -f option=backlog") item=112; cp "$file.blocking-guided" "$file" ;;
@@ -1360,8 +1371,8 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
         [
             "CDX-01", "CLD-01", "DSK-01", "DSK-02", "FMT-01", "FMT-02", "FMT-03", "FMT-04",
             "GIT-01", "GIT-02", "GIT-03", "MAP-01", "MAP-04", "MAP-05", "MAP-07", "RUN-01",
-            "RUN-02", "RUN-03", "RUN-05", "RUN-06", "SEC-01", "SEC-02", "SEC-03", "SEC-04",
-            "SEC-05", "SEC-06", "UX-01", "UX-02", "UX-03", "UX-05", "UX-06", "UX-08"
+            "RUN-02", "RUN-03", "RUN-04", "RUN-05", "RUN-06", "SEC-01", "SEC-02", "SEC-03",
+            "SEC-04", "SEC-05", "SEC-06", "UX-01", "UX-02", "UX-03", "UX-05", "UX-06", "UX-08"
         ]
     );
     // Give the fake Project the expected starting state for all mapped issues.
@@ -1369,13 +1380,19 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
     // Each Project write changes one item. Track which protocol readers are blocked.
     for (suffix, protocol, blocked) in [
         ("ready", "Ready", &[][..]),
-        ("claiming", "In progress", &[22]),
         ("blocking-desktop", "Ready", &[22]),
-        ("blocking-concepts", "In progress", &[19, 22]),
-        ("blocking-guided", "In progress", &[19, 22, 112]),
-        ("blocking-walkthrough", "In progress", &[19, 22, 112, 113]),
-        ("busy", "In progress", &[19, 22, 112, 113, 118]),
-        ("restoring-desktop", "In progress", &[19, 112, 113, 118]),
+        ("blocking-events", "Ready", &[22, 36]),
+        ("claiming", "In progress", &[22, 36]),
+        ("blocking-concepts", "In progress", &[19, 22, 36]),
+        ("blocking-guided", "In progress", &[19, 22, 36, 112]),
+        (
+            "blocking-walkthrough",
+            "In progress",
+            &[19, 22, 36, 112, 113],
+        ),
+        ("busy", "In progress", &[19, 22, 36, 112, 113, 118]),
+        ("restoring-desktop", "In progress", &[19, 36, 112, 113, 118]),
+        ("restoring-events", "In progress", &[19, 112, 113, 118]),
         ("releasing", "Ready", &[19, 112, 113, 118]),
         ("restoring-concepts", "Ready", &[112, 113, 118]),
         ("restoring-guided", "Ready", &[113, 118]),
@@ -1452,6 +1469,7 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
         serde_json::from_slice::<Value>(&preview.stdout)?["changes"],
         json!([
             {"issue":22,"from":"Backlog","to":"Ready"},
+            {"issue":36,"from":"Backlog","to":"Ready"},
             {"issue":18,"from":"In progress","to":"Ready"},
             {"issue":19,"from":"Backlog","to":"Ready"},
             {"issue":112,"from":"Backlog","to":"Ready"},

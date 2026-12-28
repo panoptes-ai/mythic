@@ -126,6 +126,15 @@ offline with synthetic data. None requires another worker's proposed API,
 live provider access or application UI changes. Use the checks in each
 handoff and reserve `handoffs` separately for successor updates.
 
+## Durable task events
+
+[RUN-04](../alpha/features/RUN-04.md) owns the isolated Rust workspace
+`crates/mythic-events/`. It reads the runtime, scheduler, desktop inspection
+and their reserved inputs. It can share the evaluation protocol with UX-08.
+Use disposable private histories and the fake adapter. Keep persistence
+independent of view delivery. Run the release workload separately from CI.
+Reserve `handoffs` before updating CDX-02, CLD-02, MAP-03 and REL-01.
+
 ## Scheduling and migration
 
 These two scopes can run concurrently. Each worker owns one isolated Rust
