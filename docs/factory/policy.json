@@ -226,6 +226,17 @@
       ],
       "paths": ["crates/mythic-cancellation/"]
     },
+    "RUN-04": {
+      "issue": 36,
+      "writes": ["code/task-events"],
+      "reads": ["code/desktop-foundation/inspection", "research/interaction-decision", "research/interaction-concepts", "research/change-walkthrough", "product/evaluation", "code/revocation", "code/task-scheduling", "code/task-lifecycle", "contract/authority", "contract/execution", "code/enforcement", "code/audit"],
+      "checks": [
+        ["cargo", "fmt", "--manifest-path", "crates/mythic-events/Cargo.toml", "--all", "--check"],
+        ["cargo", "clippy", "--manifest-path", "crates/mythic-events/Cargo.toml", "--locked", "--all-features", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-events/Cargo.toml", "--locked", "--all-features"]
+      ],
+      "paths": ["crates/mythic-events/"]
+    },
     "RUN-05": {
       "issue": 67,
       "writes": ["code/task-recovery"],
@@ -320,7 +331,6 @@
   },
   "backlog_issues": {
     "DSK-03": 23,
-    "RUN-04": 36,
     "CDX-02": 38,
     "CLD-02": 40,
     "MAP-02": 42,

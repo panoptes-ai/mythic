@@ -43,6 +43,7 @@ collections fail the build. The runner tests all targets and separately runs
 library doctests.
 The [security libraries](../factory/README.md#security-implementations),
 [runtime, decision and context libraries](../factory/README.md#parallel-headless-libraries),
+[event stream](../factory/README.md#durable-task-events),
 [scheduler and migration tool](../factory/README.md#scheduling-and-migration),
 [repository storage, observation and merge libraries](../factory/README.md#repository-storage),
 [task workspace and inventory libraries](../factory/README.md#task-workspaces-and-project-inventory),
