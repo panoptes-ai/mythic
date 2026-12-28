@@ -3639,13 +3639,12 @@
           },
           {
             "feature": "UX-08",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:4b1dbdf42f4634ccbcc1dd86d65299c6dc17b322",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/4b1dbdf42f4634ccbcc1dd86d65299c6dc17b322"
           }
         ],
         "blockers": [
-          "UX-08 must supply the approved walkthrough reference and its limits. UX-04 still requires fresh tasks on the tested build.",
           "Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
@@ -5594,13 +5593,12 @@
         "prerequisite_artifacts": [
           {
             "feature": "UX-08",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:4b1dbdf42f4634ccbcc1dd86d65299c6dc17b322",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/4b1dbdf42f4634ccbcc1dd86d65299c6dc17b322"
           }
         ],
         "blockers": [
-          "UX-08 must supply the approved walkthrough reference and its limits. Use fresh cases for scoring.",
           "Review the matched sequences, exposure controls and verification procedure before pickup.",
           "Review the additional case pair for equivalent evidence and hidden outcomes before testing."
         ],

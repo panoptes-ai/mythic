@@ -67,7 +67,6 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- UX-08 must supply the approved walkthrough reference and its limits. UX-04 still requires fresh tasks on the tested build.
 - Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
@@ -86,7 +85,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - MAP-07 received [user acceptance](conductor://workspace?id=42cd79e6-c66a-4479-8d9c-a099159dfa17&session=81dc5150-f289-4283-ae58-fb39fe7cfb38) at `2533c4d90bfe08d61312f5ee734a04e8d3b54008` for the [headless analysis library](https://api.github.com/repos/panoptes-ai/mythic/git/trees/ed9ecd114071ae101d76467ab090ad2378aeed56). See [Analysis::draft and Draft::validate](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/de237af3cdf1ceb5f078745461f7645dc430e658) and the [rules and limits](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/f832a5a08bee46ef6cfdf9642202d499ef9fcf25). Run `cargo test --manifest-path crates/mythic-analysis/Cargo.toml --locked --test analysis` for [22 cases](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/02f026bf8436346437e0406435916214797c517b) on macOS and Linux. Replay the [catalog, pipeline and unfamiliar assembly](https://api.github.com/repos/panoptes-ai/mythic/git/trees/adf69ca0f9543451819a826d76bbb9bad4c27af3). Expect five proposals, including two competing owners and an attributed decision statement. The offline context simulation supplies no live provider or self-hosting evidence.
 - MAP-08: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - ACT-07: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- UX-08: pending accepted artifact, interface, and revision.
+- UX-08 received [maintainer approval](https://github.com/panoptes-ai/mythic/blob/36dae26e498feaf8458d16e5ab12306411904417/docs/alpha/evaluation-methods.md#surveys-for-one-developer) for the [guided reference](../../research/human-baseline/README.md) at [tree `4b1dbdf42f4634ccbcc1dd86d65299c6dc17b322`](https://api.github.com/repos/panoptes-ai/mythic/git/trees/4b1dbdf42f4634ccbcc1dd86d65299c6dc17b322). Use the six lock times and conflict replay as observations from one session. Prior exposure is unresolved. Automatic displays and action submission cannot establish independent retrieval, recognition or safety. The maintainer is the sole participant and may self-score. Check comparability against the release task. Keep UX-04 immediate and delayed testing on the actual build. Other release prerequisites remain pending.
 
 ### Decision authority
 
