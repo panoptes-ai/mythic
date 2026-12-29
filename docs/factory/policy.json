@@ -76,6 +76,30 @@
       ],
       "paths": ["crates/mythic-core/src/", "crates/mythic-core/tests/", "crates/mythic-desktop/src/", "crates/mythic-desktop/tests/", "crates/mythic-desktop/Cargo.toml", "Cargo.lock", "docs/development/desktop.md"]
     },
+    "DSK-03": {
+      "issue": 23,
+      "writes": ["code/desktop-foundation/inspection"],
+      "reads": ["research/interaction-decision", "research/interaction-concepts", "research/change-walkthrough", "product/evaluation", "code/revocation"],
+      "checks": [
+        ["cargo", "fmt", "--all", "--", "--check"],
+        ["cargo", "check", "--workspace", "--locked", "--all-targets"],
+        ["cargo", "clippy", "--workspace", "--locked", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "build", "--workspace", "--locked"],
+        ["cargo", "test", "--workspace", "--locked"]
+      ],
+      "paths": [
+        "crates/mythic-desktop/src/host.rs",
+        "crates/mythic-desktop/src/host/field.rs",
+        "crates/mythic-desktop/src/host/panels.rs",
+        "crates/mythic-desktop/src/host/editor.rs",
+        "crates/mythic-desktop/src/host/inspector.rs",
+        "crates/mythic-desktop/src/host/workspace.rs",
+        "crates/mythic-desktop/tests/",
+        "crates/mythic-desktop/Cargo.toml",
+        "Cargo.lock",
+        "docs/development/desktop.md"
+      ]
+    },
     "FMT-02": {
       "issue": 25,
       "writes": ["contract/execution"],
@@ -330,7 +354,6 @@
     }
   },
   "backlog_issues": {
-    "DSK-03": 23,
     "CDX-02": 38,
     "CLD-02": 40,
     "MAP-02": 42,

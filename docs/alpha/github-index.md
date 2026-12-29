@@ -26,7 +26,7 @@
 | UX-03 | feature | [#20 — UX-03: Record the interaction decision and acceptance examples](https://github.com/panoptes-ai/mythic/issues/20) | UX | ready |
 | DSK-01 | feature | [#21 — DSK-01: Create the Rust workspace and macOS/Linux GPUI host](https://github.com/panoptes-ai/mythic/issues/21) | DSK | ready |
 | DSK-02 | feature | [#22 — DSK-02: Implement responsive model-to-view updates and navigation primitives](https://github.com/panoptes-ai/mythic/issues/22) | DSK | ready |
-| DSK-03 | feature | [#23 — DSK-03: Provide text interaction, keyboard access, and accessible semantics](https://github.com/panoptes-ai/mythic/issues/23) | DSK | blocked |
+| DSK-03 | feature | [#23 — DSK-03: Provide text interaction, keyboard access, and accessible semantics](https://github.com/panoptes-ai/mythic/issues/23) | DSK | ready |
 | FMT-01 | feature | [#24 — FMT-01: Specify portable identity and versioned record schemas](https://github.com/panoptes-ai/mythic/issues/24) | FMT | ready |
 | FMT-02 | feature | [#25 — FMT-02: Define the provider-neutral execution contract](https://github.com/panoptes-ai/mythic/issues/25) | FMT | blocked |
 | FMT-03 | feature | [#26 — FMT-03: Validate and inspect portable records outside the app](https://github.com/panoptes-ai/mythic/issues/26) | FMT | ready |
