@@ -45,6 +45,25 @@ The 2× Wayland opening screenshot matched the approved build byte for byte.
    **Evidence**, review the selected checkpoint and copy explicitly if desired.
    Close with Cmd-W or Ctrl-W. Relaunch to start with an empty session.
 
+### Keyboard and text input (DSK-03)
+
+Use F6 to reach the current checkpoint. Tab moves to the selected proposal.
+Left and Right change the selection inside either group. F6 returns to source.
+Use **High contrast** in the status bar or run `>contrast` in Jump. This
+setting lasts for the current window. The desktop controls display scaling.
+
+Tab and Shift-Tab stay inside a dialog and skip unavailable actions. Escape
+returns to the opener. If resizing removed it, the workbench explains the
+return to source. In **Draft follow-up**, Shift with an arrow extends the
+selection. Dismiss an edit, change the proposal and reopen **Resume draft**
+to continue from the original proposal. **Keep draft** is unavailable for
+blank, composing or already kept text. **Revert edits** restores the last
+kept text or the initial proposal.
+
+In **Evidence**, select the exact text you want. **Select text** selects
+the whole recording. Only Cmd-C or Ctrl-C copies it. See the
+[tested paths and platform limitations](#dsk-03-verification).
+
 ### What the review can establish
 
 Use the [alpha review guide](../alpha/developer-experience.md#refine-each-revision)
@@ -184,12 +203,19 @@ for file in src/lib.rs tests/revocation.rs; do
 done
 ```
 
-Source and input are data. Search accepts up to 100 UTF-16 units and the draft
-up to 1,200. Oversized edits preserve the previous text. Working and kept drafts
-live in the window. Reopening a draft restores the selection and scroll
-position without reusing an IME marked range. The evidence builder takes only the recorded case and
-checkpoint. Copy or cut requires a user action. The OS clipboard, input method
-and accessibility services are outside the window's privacy boundary.
+Search accepts up to 100 UTF-16 units and the draft up to 1,200. A native
+handler belongs to one focused editor session. Queries can report adjusted
+ranges. Edits reject reversed, out-of-bounds or split-surrogate ranges.
+Navigation and deletion use extended grapheme clusters. Cancelling preedit
+restores the replaced span and selection. Oversized commits leave the
+previous text intact. Working and kept drafts live in the window.
+
+Paste accepts one plain text entry. The workbench ignores metadata, file
+lists and mixed items. The evidence builder takes only the recorded case
+and checkpoint. It registers no native editor. Only an explicit copy or
+cut writes selected text. The OS clipboard, input method and accessibility
+services are outside the window's privacy boundary. Accessibility clients
+can read the open field and selection, including a private draft.
 
 The user launches the trusted binary. GPUI, OS fonts, display servers and graphics
 drivers form the rendering/native-code trust boundary; Rust does not sandbox
@@ -206,8 +232,17 @@ The host reports success only after the window opens.
 
 ## Dependency review
 
-DSK-02 adds only the local `mythic-core` path dependency. External direct
-dependencies are the official Zed GPUI `gpui` and `gpui_platform` crates,
+DSK-03 directly uses the already locked
+[`unicode-segmentation` 1.14.0](https://github.com/unicode-rs/unicode-segmentation)
+with default features, MIT or Apache-2.0. The registry checksum matched.
+There is no build script or runtime dependency. Cargo changed only the
+desktop dependency list. The 2026-12-29 `cargo audit` reported no finding
+for this crate. It flagged existing Linux dependencies `zbus` 5.19.0 and
+6.6.0 for RUSTSEC-2026-0724 and retained five unmaintained notices.
+The GPUI dependency graph needs a separate reviewed update.
+
+DSK-02 added only the local `mythic-core` path dependency. Its external direct
+dependencies were the official Zed GPUI `gpui` and `gpui_platform` crates,
 exactly **0.3.0**, Apache-2.0, published from upstream revision
 `531fd5df2f7fb9c6f8406f885c5254dfa5755ba9` (registry `.cargo_vcs_info.json`).
 Source/examples reviewed: `hello_world.rs`, `on_window_close_quit.rs`, `a11y.rs`,
@@ -249,6 +284,73 @@ produce the expected diagnostic and exit 1. The test also checks that the
 supplied display marker stays out of the log. With normal settings the
 test waits for a visible Mythic window owned by the launched process, focuses
 it, sends Ctrl-W and requires exit 0. A 30-second timeout fails the test.
+
+## DSK-03 verification
+
+The [approved input revision](../alpha/features/DSK-03.md#approved-input-design)
+keeps the DSK-02 replay and navigation. The candidate on
+`97cf110086e25239b930215d995424d8d4046a53` has desktop tree
+`a293f89312e227b4c367d84160cd5998318a6db1` and lockfile blob
+`292b2074fd8aff5714369d328d0667228230f66a`. Compare with
+`git rev-parse HEAD:crates/mythic-desktop HEAD:Cargo.lock`.
+On 2026-12-29 the [maintainer accepted the implementation and confirmed
+completing the platform checks](conductor://workspace?id=93eed60d-ca24-41da-8037-5606c9632753&session=87770b53-1133-4c7f-ae34-aff90c4569ba)
+at `4e7c66629b469ee4872ca7dc4244c05c8d90c8d7` for
+[DSK-03](https://github.com/panoptes-ai/mythic/issues/23).
+That confirmation covered the workbench as a whole. It supplied no additional
+per-platform versions, screen-reader announcements or input traces. The
+observations below come from the separate engineering runs. The
+[release support matrix](https://github.com/panoptes-ai/mythic/issues/53)
+still requires evidence for each supported configuration.
+
+On 2026-12-29 with Rust 1.100.1, all five
+[workspace commands](../alpha/features/DSK-03.md#verification-commands-and-procedures),
+the locked release build and the [quality runner](../engineering/rust-quality.md)
+exited 0 on macOS. Linux built and tested the same sources in release mode
+with `--frozen`. Both platforms passed 14 core and 14 desktop tests.
+
+| Criterion | Observed behavior and remaining evidence |
+| --- | --- |
+| AC-01 | On X11 and Wayland at 1× and 2×, F6 reached Access revoked. Tab, Left and Right focused the proposal and changed only the preview. Jump to `lib.rs:379`, pin, change checkpoint and return with F6 kept line 379. Checked high contrast and Ctrl-W exit 0. |
+| AC-02 | X11 round-tripped multiline text, combining accents, joined emoji and Japanese. Three Backspaces after `é👩‍💻東京` left the combining sequence intact. The previous build left part of the emoji. At 99 and 1,199 units, pasting a two-unit emoji preserved the text and caret and exposed a limit alert. Selecting one unit and retrying reached 100 and 1,200. Tests also reject malformed native ranges. IME limitations follow below. |
+| AC-03 | X11 at both scales with `--measure-held` preserved a backward selection at offsets 21–23 across a resize to 680 logical pixels and reopening at 375. Escape returned to pinned source with a visible explanation when the caller disappeared. Tab and Shift-Tab wrapped past disabled Keep. Wayland at 2× retained the pin during the replay. The EX-4 return and late lookup tests passed. |
+| AC-04 | [REL-04](../alpha/features/REL-04.md#verification) tracks unverified VoiceOver and Orca combinations. Use the keyboard sequence above with high contrast where usable. For a text-only route to the recorded assertions, open [revocation.rs](../../crates/mythic-revocation/tests/revocation.rs#L434-L466) in an accessible editor. This covers the recording only. |
+| AC-05 | AT-SPI exposed selected Access revoked, modal dialogs, non-actionable Keep, read-only Evidence, pending lookup and the unavailable notification. Focus stayed on Close and return until Tab reached Read original function. X11 reported field text, caret and backward selection through the Text interface. See the disabled-state limitation below. |
+| AC-06 | On an isolated X11 clipboard, tested distinct draft and unrelated markers with a simulated edit. Selecting, cutting and pasting in Evidence left the clipboard unchanged. Explicit copy returned exactly `45dfad242b47992bb64f2c3cf4f8c64916837e41`. The full brief excluded both markers and the simulation. Copy after dismissal had no effect. A new process opened the initial proposal. |
+
+To repeat the dismissal check on X11, edit a draft under **Parent exit**,
+select the last word backwards, then send Escape, X, Y and Z at 1 ms
+intervals. Switch to **Verified exit** and reopen the draft. The original
+proposal, entire draft and selected word survived without the extra letters.
+Starting a lookup, dismissing it and opening Jump at 50 ms intervals left
+Jump focused after the 450 ms lookup deadline.
+
+### Platform limits and recovery
+
+- **Linux** used Debian 13.8 arm64, Xvfb, nested Weston 14.0.2 and Mesa
+  25.0.7 software rendering. Repeat with `GPUI_X11_SCALE_FACTOR=1` and
+  `2`, or the equivalent Weston output scale. Five 23-character X11 draft
+  trials at 30 ms per key during replay matched exactly. The earlier
+  [short-input failure](#platform-observations) remains unexplained.
+- **Japanese input** used X11, IBus 1.5.32 and Anthy 1.5.17. In fresh
+  sessions open Jump directly or activate Draft follow-up via AT-SPI.
+  Type `toukyou` and press Space. Escape returned 東京 to とうきょう,
+  then a second Escape restored the empty search or selected proposal.
+  In separate trials Return committed 東京 in both fields. After using
+  Jump to open Draft, some trials stalled at とうきょう or produced short
+  input. Verify the text before keeping it. Direct activation and pasting
+  plain text worked. The nested Wayland session lacked a Japanese IME path.
+- **Screen readers** used Orca 48.1 with AT-SPI 2.56.2. On both backends
+  the speech log reached “Mythic frame” without confirming control
+  announcements. AT-SPI also reported disabled buttons as sensitive.
+  Their names include “unavailable”, with no action or Tab stop. Inspect
+  the tree separately from testing speech. A graphical retest with a
+  working speech session and physical Linux graphics remains necessary.
+- **macOS 27.3.1 arm64** launched the release replay from an empty working
+  directory. The final bounded smoke run reached 9,000 records before
+  the harness timeout (124). Native automation was unavailable. Keyboard
+  exit, focus, scaling, Japanese composition and VoiceOver still need a
+  graphical run. Use the tested Linux keyboard route for inspection.
 
 ## DSK-02 verification
 

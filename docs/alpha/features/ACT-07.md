@@ -65,7 +65,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- ACT-06 and DSK-03 remain pending. Review annotation capture, disclosure and return to source.
+- ACT-06 remains pending. Review annotation capture, disclosure and return to source.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
 ### Prerequisite artifacts
@@ -73,7 +73,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - ACT-06: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - MAP-04 received [user acceptance](conductor://workspace?id=76e6ad04-e5c4-4bd0-aa0b-6df5deed3fd9&session=f7f5bce4-db85-45d0-9492-217c63f130c4) at `20e58b657e39c5cf7aba90ffb6682252cc0cddb5` for [`crates/mythic-decisions`](https://api.github.com/repos/panoptes-ai/mythic/git/trees/26fd18f9dea605c6e363b2856f900ca8cad77f93). Pin the annotation to a `Reference` in `Decisions::history` and retain `Source::evidence` and optional `Source::audit` from `src/lib.rs`. Preserve conflicts and redacted or unavailable selections. Never rebind an annotation to the latest decision or infer adoption from critique. Run `cargo test --manifest-path crates/mythic-decisions/Cargo.toml --locked --test capture` for 16 passing cases including forks and redaction. The [v0 sample](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/e2f8971a4b4d5b3a60c9f1a09bafc4d91d3dec8e) supersedes decision …0010 with …0012 revision 2. The [inspector procedure](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/51428d5013b4abcb819be8d725e6245de5094c4a) accepts all 15 records and leaves three external references unknown. Only the trusted host can authenticate actions, recheck delegation and approve disclosure.
 - UX-03 received maintainer approval for the [provisional direction](../../research/interaction-decision/README.md#provisional-choices) only. The [decision and review evidence](https://api.github.com/repos/panoptes-ai/mythic/git/trees/b58d527091ea7710843fd57efcf42aee7ae2d976) at `b58d527091ea7710843fd57efcf42aee7ae2d976` leave the proposed change view and application UI open. Use EX-5 for annotations bound to an exact candidate, revision and observation. Exercise restart, missing media, redaction and denial of capture. The UX-02 selection replay alone cannot verify live annotations.
-- DSK-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- The maintainer [accepted](conductor://workspace?id=93eed60d-ca24-41da-8037-5606c9632753&session=87770b53-1133-4c7f-ae34-aff90c4569ba) the [DSK-03 desktop](https://api.github.com/repos/panoptes-ai/mythic/git/trees/a293f89312e227b4c367d84160cd5998318a6db1). Trace `Field::suspend` in `src/host/field.rs` and `open` and `close` in `src/host/panels.rs`. Cancel preedit on dismissal. Preserve the original base and selection across preview changes. Only explicit copy exports the selected recording text. Check the X11 composition fallback before reusing this path. See [platform limits and recovery](../../development/desktop.md#platform-limits-and-recovery).
 
 ### Decision authority
 

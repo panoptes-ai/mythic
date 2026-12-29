@@ -80,6 +80,7 @@ enum Action {
     Pin,
     Wrap,
     Expand,
+    Contrast,
     Travel(bool),
     Cycle,
     Inspect,
@@ -112,10 +113,13 @@ struct FoundationView {
     points: [FocusHandle; 3],
     previous: Option<mythic_core::inspection::ReviewReturn<FocusHandle>>,
     dismiss: FocusHandle,
+    revert: FocusHandle,
     last: FocusHandle,
     review: Review,
     book: Book,
     early: bool,
+    high_contrast: bool,
+    lost_caller: bool,
     split: Split,
     scroll: UniformListScrollHandle,
     wrapped: gpui::ListState,
@@ -159,16 +163,19 @@ impl FoundationView {
             code: cx.focus_handle().tab_stop(true),
             inspector: cx.focus_handle(),
             divider: cx.focus_handle().tab_stop(true),
-            rules: std::array::from_fn(|_| cx.focus_handle().tab_stop(true)),
+            rules: std::array::from_fn(|i| cx.focus_handle().tab_stop(i == 1)),
             history: History::default(),
             output_scroll: ScrollHandle::new(),
-            points: std::array::from_fn(|_| cx.focus_handle().tab_stop(true)),
+            points: Moment::ALL.map(|m| cx.focus_handle().tab_stop(m == Moment::default())),
             previous: None,
             dismiss: cx.focus_handle().tab_stop(true),
+            revert: cx.focus_handle().tab_stop(true),
             last: cx.focus_handle().tab_stop(true),
             review: Review::default(),
             book: Book::new(),
             early: false,
+            high_contrast: false,
+            lost_caller: false,
             split: Split::default(),
             scroll: UniformListScrollHandle::new(),
             wrapped: gpui::ListState::new(0, gpui::ListAlignment::Top, px(20.)),
@@ -184,6 +191,14 @@ impl FoundationView {
         };
         view.reveal(window);
         view
+    }
+
+    fn edge(&self) -> gpui::Rgba {
+        rgb(if self.high_contrast { 0x484848 } else { LINE })
+    }
+
+    fn secondary(&self) -> gpui::Rgba {
+        rgb(if self.high_contrast { TEXT } else { DIM })
     }
 
     fn moment(&self) -> Moment {
@@ -217,6 +232,13 @@ impl FoundationView {
     }
 
     fn act(&mut self, action: Action, w: &mut Window, cx: &mut Context<Self>) {
+        if matches!(
+            action,
+            Action::Keep | Action::Revert | Action::SelectText | Action::Close
+        ) && self.panel.is_none()
+        {
+            return;
+        }
         // An obscured control can still receive an accessibility activation.
         // It must never redirect a pending lookup or replace the private field.
         if let Some(panel) = self.panel
@@ -242,6 +264,7 @@ impl FoundationView {
         {
             return;
         }
+        self.lost_caller = false;
         let layout = Layout::new(&self.split, w);
         if matches!(
             (self.panel, action),
@@ -308,6 +331,7 @@ impl FoundationView {
                 self.split.wrap = !self.split.wrap;
                 self.reveal(w);
             }
+            Action::Contrast => self.high_contrast = !self.high_contrast,
             Action::Expand => {
                 self.split.max = !self.split.max;
                 self.reveal(w);
@@ -339,25 +363,24 @@ impl FoundationView {
             Action::Find(prefix) => {
                 if self.panel.is_none() {
                     self.open(Panel::Palette, w, cx);
+                } else {
+                    self.focus_new_input(w, cx);
                 }
-                self.input.focus(w, cx);
                 self.field = Field::new(prefix.into());
                 self.field.end();
                 self.filter();
             }
             Action::Close => self.close(w, cx),
             Action::Keep => {
-                if !self.field.text.trim().is_empty()
-                    && self.draft.saved.as_ref() != Some(&self.field.text)
-                {
+                if self.draft.can_keep(&self.field) {
                     self.draft.saved = Some(self.field.text.clone());
                     self.input.focus(w, cx);
                 }
             }
-            Action::Revert if self.field.text == self.draft.baseline() => return,
+            Action::Revert if !self.draft.can_revert(&self.field) => return,
             Action::Revert => {
                 self.field = Field::new(self.draft.baseline().to_owned());
-                self.input.focus(w, cx);
+                self.focus_new_input(w, cx);
             }
             Action::SelectText => {
                 self.field.select_all();
@@ -393,6 +416,10 @@ impl FoundationView {
                 self.focus_replay(w, cx);
             }
         }
+        // History can restore a different checkpoint as well as a viewport.
+        let selected = self.moment() as usize;
+        rove(&mut self.points, selected);
+        rove(&mut self.rules, usize::from(!self.early));
         if layout.overlay
             && layout.files
             && matches!(
@@ -436,6 +463,13 @@ impl FoundationView {
                 };
                 let last = match self.panel {
                     Some(Panel::Keys) => &self.dismiss,
+                    Some(Panel::Draft) if !self.draft.can_keep(&self.field) => {
+                        if self.draft.can_revert(&self.field) {
+                            &self.revert
+                        } else {
+                            &self.input
+                        }
+                    }
                     _ => &self.last,
                 };
                 if self.panel.is_some() && k.modifiers.shift && first.is_focused(w) {
@@ -511,6 +545,15 @@ impl FoundationView {
     }
 }
 
+// For explicitly tracked controls, GPUI reads the tab stop from the handle.
+fn rove(group: &mut [FocusHandle], selected: usize) {
+    for (i, handle) in group.iter_mut().enumerate() {
+        if handle.tab_stop != (i == selected) {
+            *handle = handle.clone().tab_stop(i == selected);
+        }
+    }
+}
+
 fn row() -> Div {
     div().flex().items_center()
 }
@@ -520,6 +563,17 @@ fn column() -> Div {
 fn label(s: impl Into<gpui::SharedString>) -> Div {
     div().text_color(rgb(DIM)).child(s.into())
 }
+
+// The pinned AT-SPI adapter can report disabled buttons as sensitive.
+// Include the state in the name and register neither focus nor activation.
+fn unavailable(id: &'static str, name: &'static str) -> Stateful<Div> {
+    row()
+        .id(id)
+        .role(Role::Button)
+        .aria_label(format!("{name}, unavailable"))
+        .a11y_synthetic_children(|tree| tree.parent_node().set_disabled())
+}
+
 fn button(
     id: impl Into<ElementId>,
     name: impl Into<gpui::SharedString>,
@@ -601,10 +655,16 @@ impl Render for FoundationView {
             .overflow_hidden()
             .bg(rgb(PAPER))
             .when(cfg!(target_os = "linux"), |d| d.font_family("DejaVu Sans"))
-            .text_color(rgb(TEXT))
+            .text_color(rgb(if self.high_contrast { 0 } else { TEXT }))
             .text_size(px(12.))
             .line_height(px(18.));
-        root = root.child(self.workspace(layout, cx));
+        root = root.child(self.workspace(layout, cx).id("workspace").when(
+            self.panel.is_some(),
+            |d| {
+                d.role(Role::Group)
+                    .a11y_synthetic_children(|tree| tree.parent_node().set_hidden())
+            },
+        ));
         if let Some(panel) = self.panel {
             root = root.child(self.dialog(panel, cx));
         }
