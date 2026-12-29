@@ -378,6 +378,40 @@ fn desktop_inspection_excludes_unapproved_paths_and_conflicting_workers() {
 }
 
 #[test]
+fn desktop_input_cannot_change_recordings_or_the_replay_model() {
+    let (policy, _) = fixtures();
+    let input = &policy.features["DSK-03"];
+    assert_eq!(input.issue, 23);
+    let paths = &input.scope.paths;
+    assert!(permits("crates/mythic-desktop/src/host/field.rs", paths));
+    for path in [
+        "crates/mythic-desktop/src/host/recording/revocation.rs.txt",
+        "crates/mythic-desktop/src/host/workload.rs",
+        "crates/mythic-desktop/src/main.rs",
+        "crates/mythic-core/src/inspection.rs",
+        "Cargo.toml",
+        "rust-toolchain.toml",
+        "docs/alpha/roadmap.json",
+    ] {
+        assert!(!permits(path, paths), "{path}");
+    }
+}
+
+#[test]
+fn ready_markers_cannot_override_unresolved_input_blockers() {
+    let (policy, mut features) = fixtures();
+    let mut rows = project_rows(&policy);
+    rows.get_mut(&23).unwrap()["status"] = json!("Ready");
+    let input = features.get_mut("DSK-03").unwrap();
+    input["handoff"]["state"] = json!("ready");
+    input["handoff"]["blockers"] = json!(["Design review pending"]);
+    assert_eq!(
+        readiness(input, &policy.features["DSK-03"], &rows),
+        ["Handoff blocked"]
+    );
+}
+
+#[test]
 fn source_analysis_can_share_inspector_inputs_with_decisions() -> Result<()> {
     claim_together(&[("MAP-04", 56), ("MAP-07", 65)])
 }
@@ -425,9 +459,11 @@ fn headless_workers_only_own_their_library() {
 fn downstream_scopes_exclude_writers_of_direct_and_transitive_inputs() {
     let (policy, _) = fixtures();
     for (reader, input) in [
+        ("DSK-03", "DSK-02"),
         ("RUN-03", "RUN-02"),
         ("RUN-04", "RUN-01"),
         ("RUN-04", "DSK-02"),
+        ("RUN-04", "DSK-03"),
         ("RUN-04", "RUN-06"),
         ("RUN-05", "RUN-02"),
         ("MAP-05", "MAP-01"),
@@ -1256,6 +1292,8 @@ case "$1:$2" in
         case "$*" in
           *"project=proj -f field=status -f item=item-22 -f option=backlog") item=22; cp "$file.blocking-desktop" "$file" ;;
           *"project=proj -f field=status -f item=item-22 -f option=ready") item=22; cp "$file.restoring-desktop" "$file" ;;
+          *"project=proj -f field=status -f item=item-23 -f option=backlog") item=23; cp "$file.blocking-input" "$file" ;;
+          *"project=proj -f field=status -f item=item-23 -f option=ready") item=23; cp "$file.restoring-input" "$file" ;;
           *"project=proj -f field=status -f item=item-36 -f option=backlog") item=36; cp "$file.blocking-events" "$file" ;;
           *"project=proj -f field=status -f item=item-36 -f option=ready") item=36; cp "$file.restoring-events" "$file" ;;
           *"project=proj -f field=status -f item=item-18 -f option=busy") item=18; cp "$file.claiming" "$file" ;;
@@ -1369,10 +1407,11 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
             .map(|r| r["feature"].as_str().unwrap())
             .collect::<Vec<_>>(),
         [
-            "CDX-01", "CLD-01", "DSK-01", "DSK-02", "FMT-01", "FMT-02", "FMT-03", "FMT-04",
-            "GIT-01", "GIT-02", "GIT-03", "MAP-01", "MAP-04", "MAP-05", "MAP-07", "RUN-01",
-            "RUN-02", "RUN-03", "RUN-04", "RUN-05", "RUN-06", "SEC-01", "SEC-02", "SEC-03",
-            "SEC-04", "SEC-05", "SEC-06", "UX-01", "UX-02", "UX-03", "UX-05", "UX-06", "UX-08"
+            "CDX-01", "CLD-01", "DSK-01", "DSK-02", "DSK-03", "FMT-01", "FMT-02", "FMT-03",
+            "FMT-04", "GIT-01", "GIT-02", "GIT-03", "MAP-01", "MAP-04", "MAP-05", "MAP-07",
+            "RUN-01", "RUN-02", "RUN-03", "RUN-04", "RUN-05", "RUN-06", "SEC-01", "SEC-02",
+            "SEC-03", "SEC-04", "SEC-05", "SEC-06", "UX-01", "UX-02", "UX-03", "UX-05", "UX-06",
+            "UX-08"
         ]
     );
     // Give the fake Project the expected starting state for all mapped issues.
@@ -1381,17 +1420,23 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
     for (suffix, protocol, blocked) in [
         ("ready", "Ready", &[][..]),
         ("blocking-desktop", "Ready", &[22]),
-        ("blocking-events", "Ready", &[22, 36]),
-        ("claiming", "In progress", &[22, 36]),
-        ("blocking-concepts", "In progress", &[19, 22, 36]),
-        ("blocking-guided", "In progress", &[19, 22, 36, 112]),
+        ("blocking-input", "Ready", &[22, 23]),
+        ("blocking-events", "Ready", &[22, 23, 36]),
+        ("claiming", "In progress", &[22, 23, 36]),
+        ("blocking-concepts", "In progress", &[19, 22, 23, 36]),
+        ("blocking-guided", "In progress", &[19, 22, 23, 36, 112]),
         (
             "blocking-walkthrough",
             "In progress",
-            &[19, 22, 36, 112, 113],
+            &[19, 22, 23, 36, 112, 113],
         ),
-        ("busy", "In progress", &[19, 22, 36, 112, 113, 118]),
-        ("restoring-desktop", "In progress", &[19, 36, 112, 113, 118]),
+        ("busy", "In progress", &[19, 22, 23, 36, 112, 113, 118]),
+        (
+            "restoring-desktop",
+            "In progress",
+            &[19, 23, 36, 112, 113, 118],
+        ),
+        ("restoring-input", "In progress", &[19, 36, 112, 113, 118]),
         ("restoring-events", "In progress", &[19, 112, 113, 118]),
         ("releasing", "Ready", &[19, 112, 113, 118]),
         ("restoring-concepts", "Ready", &[112, 113, 118]),
@@ -1469,6 +1514,7 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
         serde_json::from_slice::<Value>(&preview.stdout)?["changes"],
         json!([
             {"issue":22,"from":"Backlog","to":"Ready"},
+            {"issue":23,"from":"Backlog","to":"Ready"},
             {"issue":36,"from":"Backlog","to":"Ready"},
             {"issue":18,"from":"In progress","to":"Ready"},
             {"issue":19,"from":"Backlog","to":"Ready"},

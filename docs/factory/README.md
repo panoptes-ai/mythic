@@ -45,9 +45,18 @@ It can share the evaluation protocol with UX-08. Read the recorded SEC-05
 source and assertions as fixed data. The desktop checks neither invoke
 process helpers nor change the toolchain, GPUI pins or startup workflow.
 
-The approved artifact is revision 3 of `agent-review`. Run the native
+The approved [Workbench revision 5](../alpha/features/DSK-02.md#approved-experience)
+supersedes `agent-review` revision 3. Run the native
 interaction and burst checks in the handoff separately from the automated
 workspace checks. Reserve `handoffs` before updating RUN-04 and REL-01.
+
+[DSK-03](../alpha/features/DSK-03.md) shares the inspection write reservation
+with DSK-02, so either writer conflicts with RUN-04. Its narrower paths
+exclude the core, recordings, workload and startup entry point. The
+[approved input design](../alpha/features/DSK-03.md#approved-input-design)
+preserves the workbench layout. Verify native input, keyboard return and
+screen readers separately on macOS, X11 and Wayland.
+Reserve `handoffs` before updating the six successors.
 
 ## Execution contract scope
 
