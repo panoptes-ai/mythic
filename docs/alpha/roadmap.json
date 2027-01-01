@@ -4912,10 +4912,10 @@
       "delivery": {
         "inputs": "Accepted, versioned outputs of MAP-05, MAP-07, UX-03, DSK-03.",
         "outputs": "The user can navigate and reshape an evidence-backed architecture explanation without losing corrections during refresh.",
-        "ownership": "Own only the listed scope, its fixtures, and verification. Consume prerequisite interfaces; changes to a predecessor contract require an explicit recorded amendment before downstream pickup."
+        "ownership": "Own the native architecture inspector and its window-local model, tests and evidence. Preserve the accepted relationship contracts and cancellation replay."
       },
       "handoff": {
-        "state": "blocked",
+        "state": "ready",
         "kind": "implementation",
         "read_first": [
           "docs/alpha/README.md",
@@ -4924,7 +4924,11 @@
           "docs/alpha/epics/MAP/README.md",
           "docs/alpha/features/MAP-08.md",
           "CONTRIBUTING.md",
-          "src/README.md"
+          "src/README.md",
+          "docs/development/desktop.md",
+          "docs/research/interaction-decision/README.md",
+          "crates/mythic-relationships/README.md",
+          "crates/mythic-analysis/README.md"
         ],
         "prerequisite_artifacts": [
           {
@@ -4952,17 +4956,38 @@
             "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/a293f89312e227b4c367d84160cd5998318a6db1"
           }
         ],
-        "blockers": [
-          "Review correction and refresh behavior before opening a factory scope.",
-          "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
-        ],
+        "blockers": [],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
         "completion": "Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.",
         "direct_successors": [
           "MAP-02",
           "REL-03",
           "MAP-06"
-        ]
+        ],
+        "design": "The maintainer [approved revision 3 for implementation](conductor://workspace?id=24f1d29f-e02e-4af1-a0d7-b16031a5f313&session=35d52d77-bc5b-474a-98c9-77700d04af4d) on 2027-01-01. Conductor artifact `41631a01-2132-403d-980b-73cd279f79c2`, SHA-256 `a48c49d4abc14e0c6b82496c05c6cd062e674824d5ee216bc3a066c0ba96fceb`, asks “Where do jobs wait?” Keep the Dispatch map, compact inspector, collapsible evidence and related items, search, history, one-step pinning, optional list naming, separate suggestion and acceptance, undo and simulated changes. Below 761 logical pixels, show one pane at a time with a return path. Material departures require renewed approval.",
+        "deliverables": [
+          "In `crates/mythic-core/src/lib.rs`, expose a GPUI-independent `architecture.rs` and optional `architecture/` submodules for the checked fixture, revision-bound navigation, corrections and refresh. Test alongside them or in `crates/mythic-core/tests/architecture.rs`. Limit `crates/mythic-core/Cargo.toml` and Cargo-generated `Cargo.lock` changes to the accepted local libraries and already locked dependencies needed for the fixture and its checks.",
+          "In `crates/mythic-desktop/src/host.rs`, route `--architecture` to native `host/architecture.rs` and optional `host/architecture/` modules. Share existing input and icons through `host/field.rs` and `host/icons.rs`. Keep tests beside the code or in `crates/mythic-desktop/tests/architecture.rs`. Preserve default startup, the recording and the measurement modes.",
+          "Document the launch, input, evidence limits and AC-01 through AC-08 results in `docs/development/desktop.md`."
+        ],
+        "steps": [
+          "Claim MAP-08 from accepted main after Ready review. Record HEAD and compare the four trees below to the planning baseline `4c0e8e9b9db5ef3cec1375f3c3fbf89542f33770`. Stop on unexplained drift.",
+          "Start with `crates/mythic-relationships/tests/relationships.rs` and its sibling `fixtures/`. Bind the exact records, statements, source spans and synthetic observation. Check the projection against `Context::validate` and `Checked::assertions`. Keep a pin on an exact revision distinct from an architectural assertion. Follow MAP-07 proposal rules. Never infer a decision or an observed call from an include.",
+          "Trace desktop `host::run`, `FoundationView::key`, `Field` and the focus return in `host/panels.rs`. Prepare data outside render. Bound inputs and history, recheck the inspection and access after waits, and discard late results without taking focus."
+        ],
+        "examples": [
+          "Follow Gateway through Relay to Dispatch. The header include suggests a connection. Event 7 shows one transfer. Review 12 supports Spool as the queue owner and names Relay for expiry. Return from the source to the same inspected revision.",
+          "Pin 23 r1 and 25 r1. Suggest Relay with a reason. Cancel acceptance, then explicitly accept and undo. Preserve the original, the competing suggestion 24, supersession 23 r2 and the attributed edit. Reload the fixture within the same window and add a competing suggestion. Neither may replace a human choice.",
+          "Rename `north/queue.h` in the simulation. Flag the pin and retain the unresolved path even if the new file has identical bytes. Historical inspection requires the original approved bytes. Denial hides even prior excerpts. Restore access and revalidate before showing them again."
+        ],
+        "verification_commands": [
+          "Run `git rev-parse HEAD:crates/mythic-relationships HEAD:crates/mythic-analysis HEAD:docs/research/interaction-decision HEAD:crates/mythic-desktop` before edits. Compare in prerequisite order. Run both locked suites below.",
+          "Run `cargo fmt --all -- --check`, `cargo check --workspace --locked --all-targets`, `cargo clippy --workspace --locked --all-targets -- -D warnings`, `cargo build --workspace --locked`, `cargo test --workspace --locked` from the root. Require exit 0. Include tests for replay, missing or redacted evidence, wrong revisions, conflicting updates, stale delivery, invalid input and undo.",
+          "After implementation, run `cargo run --release --locked -p mythic-desktop -- --architecture`. Repeat the examples on macOS Metal and Linux X11 and Wayland. Check Tab, arrows, F6, Escape, search and history across the pane breakpoint, at 1× and 2× and with higher contrast. Verify Japanese composition, Unicode selection, focus return and actual VoiceOver or Orca names, states and actions. Keep untested combinations open.",
+          "Run `cargo run --release --locked -p mythic-desktop` and repeat the cancellation inspection and input checks in the desktop guide. Reopen the architecture view after restart. No private notes or pins should persist. Confirm no code, provider, permission or project changes follow from any action."
+        ],
+        "decision_limits": "Use only the fixed sample and explicit preview actions. Keep proposals, their provenance, acceptance, pins and undo in memory for the window. Reloading the fixture preserves them. Closing the window discards them. No external project reads, automatic clipboard use, export, shell or provider actions, live analysis, execution grants, schema changes or GPUI upgrades. Keep unavailable evidence explicit.",
+        "successor_handoff": "Reserve `handoffs` separately. Give MAP-02 the accepted revision and correction history, MAP-06 the exact distinction between inferred and observed flow and REL-03 the keyboard and refresh checks. Pin the accepted artifacts and outstanding limits for all three without promoting them."
       }
     },
     {

@@ -327,6 +327,35 @@
       ],
       "paths": ["crates/mythic-analysis/"]
     },
+    "MAP-08": {
+      "issue": 66,
+      "writes": ["code/desktop-foundation/inspection"],
+      "reads": ["research/interaction-decision", "research/interaction-concepts", "research/change-walkthrough", "product/evaluation", "code/revocation", "code/source-analysis", "contract/semantic-relationships", "code/provider-context", "code/credentials", "contract/authority", "code/project-inventory", "code/source-observation", "code/repository-storage", "code/portable-inspection", "contract/portable-format", "contract/execution"],
+      "checks": [
+        ["cargo", "fmt", "--all", "--", "--check"],
+        ["cargo", "check", "--workspace", "--locked", "--all-targets"],
+        ["cargo", "clippy", "--workspace", "--locked", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "build", "--workspace", "--locked"],
+        ["cargo", "test", "--workspace", "--locked"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-relationships/Cargo.toml", "--locked", "--test", "relationships"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-analysis/Cargo.toml", "--locked", "--test", "analysis"]
+      ],
+      "paths": [
+        "crates/mythic-core/Cargo.toml",
+        "crates/mythic-core/src/lib.rs",
+        "crates/mythic-core/src/architecture.rs",
+        "crates/mythic-core/src/architecture/",
+        "crates/mythic-core/tests/architecture.rs",
+        "crates/mythic-desktop/src/host.rs",
+        "crates/mythic-desktop/src/host/architecture.rs",
+        "crates/mythic-desktop/src/host/architecture/",
+        "crates/mythic-desktop/src/host/field.rs",
+        "crates/mythic-desktop/src/host/icons.rs",
+        "crates/mythic-desktop/tests/architecture.rs",
+        "Cargo.lock",
+        "docs/development/desktop.md"
+      ]
+    },
     "SEC-06": {
       "issue": 64,
       "writes": ["code/provider-context"],
@@ -373,7 +402,6 @@
     "ACT-04": 59,
     "ACT-05": 60,
     "ACT-06": 61,
-    "MAP-08": 66,
     "ACT-07": 70
   },
   "additional_scopes": {
