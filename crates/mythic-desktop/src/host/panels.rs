@@ -19,6 +19,16 @@ pub(super) struct Draft {
 }
 
 impl Draft {
+    pub fn can_keep(&self, field: &Field) -> bool {
+        !field.composing()
+            && !field.text.trim().is_empty()
+            && self.saved.as_ref() != Some(&field.text)
+    }
+
+    pub fn can_revert(&self, field: &Field) -> bool {
+        !field.composing() && field.text != self.baseline()
+    }
+
     pub fn baseline(&self) -> &str {
         self.saved.as_deref().unwrap_or(if self.rule == Some(true) {
             "Check the risk of reporting “Stopped” after parent exit. The recorded test still found a child. Compare that rule with waiting for verified exit."
@@ -97,6 +107,11 @@ fn goto(file: File, line: usize) -> Action {
 }
 
 impl FoundationView {
+    pub(super) fn focus_new_input(&mut self, w: &mut Window, cx: &mut Context<Self>) {
+        self.input = cx.focus_handle().tab_stop(true);
+        self.input.focus(w, cx);
+    }
+
     pub(super) fn open(&mut self, panel: Panel, w: &mut Window, cx: &mut Context<Self>) {
         self.previous = w.focused(cx).map(|focus| self.review.run.bookmark(focus));
         self.panel = Some(panel);
@@ -116,7 +131,7 @@ impl FoundationView {
             self.filter();
         }
         if matches!(panel, Panel::Draft | Panel::Brief | Panel::Palette) {
-            self.input.focus(w, cx);
+            self.focus_new_input(w, cx);
         } else {
             self.dismiss.focus(w, cx);
         }
@@ -124,8 +139,9 @@ impl FoundationView {
 
     pub(super) fn close(&mut self, w: &mut Window, cx: &mut Context<Self>) {
         if self.panel.take() == Some(Panel::Draft) {
-            if self.field.text != self.draft.baseline() || self.draft.saved.is_some() {
-                self.draft.working = Some(std::mem::take(&mut self.field).suspend());
+            let draft = std::mem::take(&mut self.field).suspend();
+            if draft.text != self.draft.baseline() || self.draft.saved.is_some() {
+                self.draft.working = Some(draft);
             } else {
                 self.draft.rule = None;
             }
@@ -137,13 +153,17 @@ impl FoundationView {
                 .run
                 .advance(Revision::Simulated, Support::Removed);
         }
-        self.previous
+        if let Some(caller) = self
+            .previous
             .take()
             .and_then(|point| self.review.run.resume(point))
             .filter(|focus| focus.is_rendered(w))
-            .as_ref()
-            .unwrap_or(&self.focus)
-            .focus(w, cx);
+        {
+            caller.focus(w, cx);
+        } else {
+            self.lost_caller = true;
+            self.focus_source(w, cx);
+        }
     }
 
     pub(super) fn filter(&mut self) {
@@ -232,6 +252,7 @@ impl FoundationView {
             ("Toggle sidebar", "Layout", Action::Explorer),
             ("Toggle inspector", "Layout", Action::Inspect),
             ("Toggle line wrap", "Source", Action::Wrap),
+            ("Toggle high contrast", "Appearance", Action::Contrast),
             ("Keyboard shortcuts", "Help", Action::Open(Panel::Keys)),
             ("Toggle full editor", "layout", Action::Expand),
             (
@@ -332,6 +353,13 @@ impl FoundationView {
             }));
         column()
             .gap(px(6.))
+            .when(self.field.limit_hit, |d| {
+                d.child(feedback(
+                    "search-limit",
+                    "Search exceeds 100 UTF-16 units. Shorten the text.",
+                    true,
+                ))
+            })
             .when(self.options.is_empty(), |d| {
                 let file = if self.review.output {
                     File::Test
@@ -351,7 +379,7 @@ impl FoundationView {
                     query if query.starts_with(':') => format!("Line out of range. Enter 1–{end}."),
                     _ => "No results. Try lib.rs:376 or isolation.".to_string(),
                 };
-                d.child(label(message).p(px(12.)))
+                d.child(feedback("no-matches", message, true).p(px(12.)))
             })
             .child(options)
             .child(
@@ -359,7 +387,7 @@ impl FoundationView {
                     .flex_wrap()
                     .gap(px(4.))
                     .border_t_1()
-                    .border_color(rgb(LINE))
+                    .border_color(self.edge())
                     .pt(px(6.))
                     .child(button("find-line", ":  Line", Action::Find(":"), cx))
                     .child(button("find-symbol", "@  Symbol", Action::Find("@"), cx))
@@ -381,14 +409,20 @@ impl FoundationView {
             .child(label("Recorded at 45dfad2 · src/lib.rs"))
             .child(code(self.book.excerpt(File::Gate, 376..378)));
         d = match status {
-            Support::Pending => d.child(label("Looking up the edited function…")),
+            Support::Pending => d.child(feedback(
+                "lookup-status",
+                "Looking up the edited function…",
+                false,
+            )),
             Support::Unavailable if self.original => d
                 .child(label("Original · 45dfad2"))
                 .child(code(self.book.excerpt(File::Gate, 367..381))),
             Support::Unavailable => d
-                .child(label(
+                .child(feedback(
+                    "lookup-status",
                     "The edited file is unavailable in this replay. You can inspect \
                 the recorded function at 45dfad2.",
+                    true,
                 ))
                 .child(
                     button("original", "Read original function", Action::Original, cx)
@@ -407,13 +441,73 @@ impl FoundationView {
                 .flex_wrap()
                 .justify_between()
                 .child(
-                    button("reset", "Clear simulation", Action::Reset, cx).border_color(rgb(LINE)),
+                    button("reset", "Clear simulation", Action::Reset, cx)
+                        .border_color(self.edge()),
                 )
                 .child(
                     primary("return", "Return to selection", Action::Return, cx)
                         .track_focus(&self.last),
                 ),
         )
+    }
+
+    fn draft_panel(&self, body: Div, cx: &Context<Self>) -> Div {
+        let status = if self.field.limit_hit {
+            "Edit exceeds 1,200 UTF-16 units. Your draft is unchanged."
+        } else if self.field.text.trim().is_empty() {
+            "Enter a follow-up to keep it."
+        } else if self.field.text != self.draft.baseline() {
+            "Edited"
+        } else if self.draft.saved.is_some() {
+            "Kept in this session"
+        } else {
+            "Proposed text"
+        };
+        let keep = if self.draft.can_keep(&self.field) {
+            primary("keep", "Keep draft", Action::Keep, cx).track_focus(&self.last)
+        } else {
+            disabled("keep", "Keep draft").h(px(31.)).px(px(11.))
+        };
+        let revert = if self.draft.can_revert(&self.field) {
+            button("revert", "Revert edits", Action::Revert, cx).track_focus(&self.revert)
+        } else {
+            disabled("revert", "Revert edits")
+        }
+        .border_color(self.edge());
+        body.child(heading(if self.draft.rule == Some(true) {
+            "Based on parent exit · 45dfad2"
+        } else {
+            "Based on verified exit · 45dfad2"
+        }))
+        .when(self.draft.rule != Some(self.early), |d| {
+            d.child(
+                feedback(
+                    "draft-origin",
+                    "The preview changed. Your original draft is preserved.",
+                    false,
+                )
+                .bg(rgb(BASE))
+                .p(px(6.)),
+            )
+        })
+        .child(self.input_box("Follow-up draft", 149., cx))
+        .child(
+            row()
+                .justify_between()
+                .flex_wrap()
+                .child(feedback("draft-status", status, self.field.limit_hit))
+                .child(
+                    label(format!(
+                        "{} / 1,200 UTF-16",
+                        self.field.text.encode_utf16().count()
+                    ))
+                    .font_family(MONO),
+                ),
+        )
+        .child(label(
+            "Kept in memory until this window closes. No agent will start.",
+        ))
+        .child(row().justify_between().child(revert).child(keep))
     }
 
     pub(super) fn dialog(&self, panel: Panel, cx: &Context<Self>) -> Div {
@@ -442,38 +536,7 @@ impl FoundationView {
             ].into_iter().map(|(name,shortcut)|row().justify_between().child(name)
                 .child(label(shortcut).bg(rgb(BASE)).rounded_sm().px(px(6.))))),
             Panel::Change => self.change(cx),
-            Panel::Draft => {
-                let changed = self.field.text != self.draft.baseline();
-                let saved = self.draft.saved.as_deref() == Some(&self.field.text);
-                let status = if self.field.limit_hit {
-                    "1,200 UTF-16 unit limit"
-                } else if changed {
-                    "Edited"
-                } else if saved {
-                    "Kept in this session"
-                } else {
-                    "Proposed text"
-                };
-                let keep = primary("keep", "Keep draft", Action::Keep, cx).track_focus(&self.last)
-                    .when(saved || self.field.text.trim().is_empty(), |d| {
-                        d.opacity(0.5)
-                    });
-                let revert = button("revert", "Revert edits", Action::Revert, cx)
-                    .border_color(rgb(LINE))
-                    .when(!changed, |d| d.opacity(0.5));
-                body.child(heading(if self.draft.rule == Some(true) {
-                    "Based on parent exit · 45dfad2"
-                } else {
-                    "Based on verified exit · 45dfad2"
-                }))
-                .when(self.draft.rule != Some(self.early), |d| d.child(
-                    label("The preview changed. Your original draft is preserved.").bg(rgb(BASE)).p(px(6.))))
-                .child(self.input_box("Follow-up draft", 149., cx))
-                .child(row().justify_between().child(label(status))
-                    .child(label(format!("{} / 1,200",self.field.text.encode_utf16().count())).font_family(MONO)))
-                .child(label("Kept in memory until this window closes. No agent will start."))
-                .child(row().justify_between().child(revert).child(keep))
-            }
+            Panel::Draft => self.draft_panel(body, cx),
             Panel::Brief => body
                 .child(
                     "Review the exact text below. Only the recorded test and selected \
@@ -486,7 +549,7 @@ impl FoundationView {
                         .flex_wrap()
                         .gap(px(12.))
                         .child(
-                            button("select", "Select text", Action::SelectText, cx).border_color(rgb(LINE))
+                            button("select", "Select text", Action::SelectText, cx).border_color(self.edge())
                                 .track_focus(&self.last),
                         )
                         .child(label(if cfg!(target_os = "macos") {
@@ -501,13 +564,13 @@ impl FoundationView {
                 .child("This replay uses two saved Rust files and the results of a local run with controlled helper processes and disposable Git repositories. The timeline illustrates the assertions. No tests are running now. The labels are proposals.")
                 .child(code(format!("Introduced {INTRODUCED}\nTested     {TESTED}")))
                 .child(code(RUN.to_owned()))
-                .child(button("show-output","Inspect test output",Action::Output,cx).border_color(rgb(LINE)).child(Icon::Right.draw()).track_focus(&self.last)),
+                .child(button("show-output","Inspect test output",Action::Output,cx).border_color(self.edge()).child(Icon::Right.draw()).track_focus(&self.last)),
             Panel::Isolation => body
                 .child(heading("The unrelated task kept running"))
                 .child("After one process group stopped, both members of a second group were still present. The second group had no stop request.")
                 .child(label("tests/revocation.rs · 45dfad2"))
                 .child(code(self.book.excerpt(File::Test,403..414)))
-                .child(button("isolation-line","Open line 411",goto(File::Test,411),cx).border_color(rgb(LINE)).child(Icon::Right.draw()).track_focus(&self.last)),
+                .child(button("isolation-line","Open line 411",goto(File::Test,411),cx).border_color(self.edge()).child(Icon::Right.draw()).track_focus(&self.last)),
         };
         row()
             .absolute()
@@ -519,6 +582,7 @@ impl FoundationView {
                 column()
                     .id("dialog")
                     .role(Role::Dialog)
+                    .a11y_synthetic_children(|tree| tree.parent_node().set_modal())
                     .aria_label(title)
                     .tab_group()
                     .w(px(604.))
@@ -526,7 +590,7 @@ impl FoundationView {
                     .max_h(gpui::relative(0.94))
                     .bg(rgb(PAPER))
                     .border_1()
-                    .border_color(rgb(LINE))
+                    .border_color(self.edge())
                     .rounded_lg()
                     .shadow_lg()
                     .child(
@@ -535,7 +599,7 @@ impl FoundationView {
                             .px(px(16.))
                             .py(px(if panel == Panel::Palette { 3. } else { 8. }))
                             .border_b_1()
-                            .border_color(rgb(LINE))
+                            .border_color(self.edge())
                             .when(panel != Panel::Palette, |d| d.child(heading(title)))
                             .when(panel == Panel::Palette, |d| {
                                 d.gap(px(7.)).child(Icon::Search.draw()).child(
@@ -563,7 +627,7 @@ impl FoundationView {
                             d.child(
                                 label("Viewing 45dfad2 · Current edit has no matching test run.")
                                     .px(px(14.))
-                                    .text_color(rgb(DIM)),
+                                    .text_color(self.secondary()),
                             )
                         },
                     )
@@ -576,6 +640,38 @@ impl FoundationView {
                     ),
             )
     }
+}
+
+pub(super) fn feedback(
+    id: &'static str,
+    message: impl Into<gpui::SharedString>,
+    error: bool,
+) -> Stateful<Div> {
+    let message = message.into();
+    let live = if error {
+        gpui::accesskit::Live::Assertive
+    } else {
+        gpui::accesskit::Live::Polite
+    };
+    label(message.clone())
+        .id(id)
+        .role(if error { Role::Alert } else { Role::Status })
+        .aria_label(message)
+        .a11y_synthetic_children(move |tree| tree.parent_node().set_live(live))
+        .when(error, |d| d.text_color(rgb(0x92340c)))
+}
+
+fn disabled(id: &'static str, name: &'static str) -> Stateful<Div> {
+    unavailable(id, name)
+        .border_1()
+        .border_color(rgb(LINE))
+        .rounded_md()
+        .bg(rgb(BASE))
+        .px(px(7.))
+        .h(px(26.))
+        .text_size(px(12.))
+        .text_color(rgb(DIM))
+        .child(name)
 }
 
 fn code(text: String) -> Div {
@@ -614,6 +710,27 @@ fn primary(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn empty_draft_cannot_be_kept_but_can_be_reverted() {
+        let draft = Draft::default();
+        let field = Field::new(" \n\t".into());
+        assert!(!draft.can_keep(&field));
+        assert!(draft.can_revert(&field));
+    }
+
+    #[test]
+    fn kept_draft_is_the_new_revert_target() {
+        let draft = Draft {
+            saved: Some("window-local".into()),
+            ..Default::default()
+        };
+        let field = Field::new(draft.baseline().to_owned());
+        assert_eq!(field.text, "window-local");
+        assert!(!draft.can_keep(&field));
+        assert!(!draft.can_revert(&field));
+    }
+
     #[test]
     fn brief_links_only_the_selected_recording() {
         let text = brief(Scenario::Disconnect, Moment::Revoked);

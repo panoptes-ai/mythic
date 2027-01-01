@@ -138,11 +138,7 @@ pub(super) fn arrow(
     if enabled {
         tool(id, name, icon, action, cx)
     } else {
-        row()
-            .id(id)
-            .role(Role::Button)
-            .aria_label(name)
-            .aria_description("Unavailable")
+        unavailable(id, name)
             .flex_none()
             .size(px(26.))
             .justify_center()
@@ -211,9 +207,9 @@ impl FoundationView {
         .child(Icon::Search.draw())
         .when(l.width > 590., |d| {
             d.bg(rgb(BASE))
-                .border_color(rgb(LINE))
+                .border_color(self.edge())
                 .justify_start()
-                .text_color(rgb(DIM))
+                .text_color(self.secondary())
                 .child(
                     div()
                         .flex_1()
@@ -228,7 +224,7 @@ impl FoundationView {
                         .line_height(px(16.))
                         .bg(rgb(PAPER))
                         .border_1()
-                        .border_color(rgb(LINE))
+                        .border_color(self.edge())
                         .rounded_sm(),
                 )
         });
@@ -257,7 +253,7 @@ impl FoundationView {
                 .aria_expanded(l.inspect),
             )
             .when(l.width > 590., |d| {
-                d.child(div().mx(px(7.)).h(px(16.)).w(px(1.)).bg(rgb(LINE)))
+                d.child(div().mx(px(7.)).h(px(16.)).w(px(1.)).bg(self.edge()))
             })
             .child(
                 control(
@@ -266,7 +262,7 @@ impl FoundationView {
                     Action::Open(Panel::Brief),
                     cx,
                 )
-                .border_color(rgb(LINE))
+                .border_color(self.edge())
                 .font_weight(EMPHASIS)
                 .h(px(27.))
                 .child(Icon::Sheet.draw())
@@ -285,7 +281,7 @@ impl FoundationView {
             .px(px(10.))
             .gap(px(8.))
             .border_b_1()
-            .border_color(rgb(LINE))
+            .border_color(self.edge())
             .child(project)
             .child(search)
             .child(tools)
@@ -304,7 +300,7 @@ impl FoundationView {
                         .h(px(25.))
                         .px(px(3.))
                         .gap(px(4.))
-                        .text_color(rgb(DIM))
+                        .text_color(self.secondary())
                         .font_weight(EMPHASIS)
                         .text_size(px(10.5))
                         .child(
@@ -363,7 +359,7 @@ impl FoundationView {
                     div()
                         .ml(px(15.))
                         .border_l_1()
-                        .border_color(rgb(LINE))
+                        .border_color(self.edge())
                         .pl(px(5.))
                         .child(item(
                             name,
@@ -405,7 +401,7 @@ impl FoundationView {
             .overflow_y_scroll()
             .bg(rgb(BASE))
             .border_r_1()
-            .border_color(rgb(LINE))
+            .border_color(self.edge())
             .p(px(6.))
             .child(group(Section::Scenarios, "SCENARIOS", scenarios))
             .child(group(Section::Files, "SOURCE FILES", files))
@@ -419,7 +415,7 @@ impl FoundationView {
                     cx,
                 )
                 .border_t_1()
-                .border_color(rgb(LINE))
+                .border_color(self.edge())
                 .rounded_none()
                 .h(px(48.))
                 .justify_start()
@@ -448,9 +444,9 @@ impl FoundationView {
             .gap(px(7.))
             .bg(rgb(0xfafafa))
             .border_t_1()
-            .border_color(rgb(LINE))
+            .border_color(self.edge())
             .text_size(px(11.))
-            .text_color(rgb(DIM))
+            .text_color(self.secondary())
             .child(
                 control(
                     "recording",
@@ -465,8 +461,9 @@ impl FoundationView {
                 .when(l.width > 450., |d| d.child("Recorded run ·"))
                 .child(div().font_family(MONO).child("45dfad2")),
             )
-            .child(Icon::Lock.draw().size(px(13.)))
-            .child("Read only")
+            .when(l.width > 500., |d| {
+                d.child(Icon::Lock.draw().size(px(13.))).child("Read only")
+            })
             .when(l.width > 920., |d| {
                 d.child(
                     control("switch", "Switch pane", Action::Cycle, cx)
@@ -490,7 +487,16 @@ impl FoundationView {
                     "Following selection"
                 })
             })
-            .when(!l.small && !output, |d| d.child("Rust"))
+            .when(l.width > 1050. && !output, |d| d.child("Rust"))
+            .child(
+                button("contrast", "High contrast", Action::Contrast, cx)
+                    .aria_toggled(self.high_contrast.into())
+                    .h(px(22.))
+                    .text_size(px(11.))
+                    .when(self.high_contrast, |d| {
+                        d.bg(rgb(0xdce6ff)).text_color(rgb(BLUE)).child("✓")
+                    }),
+            )
             .child(
                 button("position", position, action, cx)
                     .font_family(MONO)
@@ -587,6 +593,18 @@ impl FoundationView {
             .size_full()
             .child(self.toolbar(l, cx))
             .child(body)
+            .when(self.lost_caller, |d| {
+                d.child(
+                    panels::feedback(
+                        "return-notice",
+                        "Control unavailable. Returned to source.",
+                        false,
+                    )
+                    .text_color(self.secondary())
+                    .px(px(10.))
+                    .py(px(3.)),
+                )
+            })
             .child(self.status_bar(l, cx))
             .on_mouse_move(cx.listener(move |view, e: &gpui::MouseMoveEvent, _, cx| {
                 if view.split.dragging {

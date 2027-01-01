@@ -85,6 +85,7 @@ Direct successors: None; supply evidence to the Alpha release gate.
 
 - Install/upgrade/uninstall release candidates on macOS and Linux
 - For AC-01 and AC-05, run the packaged alpha on physical Linux graphics hardware. Record the artifact hash, OS, display server, GPU, driver, active renderer and launch, resize and exit results. Verify hardware acceleration for each claimed Linux GPU configuration. Software rendering alone cannot pass this check.
+- Before claiming keyboard, Japanese input or screen-reader support, repeat the [DSK-03 checks](DSK-03.md#verification-commands-and-procedures) on each packaged configuration. Record versions, spoken feedback and the result of opening Draft from Jump. Retain the [platform limits and fallbacks](../../development/desktop.md#platform-limits-and-recovery) until verified.
 - Verify artifact hashes, license notices, provider setup, and clean-checkout recovery instructions
 - Attach check results, relevant revisions/fixtures, and any limitations to the implementation PR; demonstrate each AC before closing.
 

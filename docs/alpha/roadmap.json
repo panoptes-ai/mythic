@@ -661,7 +661,7 @@
           "MAP-08",
           "ACT-07"
         ],
-        "design": "The maintainer [approved Workbench input revision 1](conductor://workspace?id=93eed60d-ca24-41da-8037-5606c9632753&session=87770b53-1133-4c7f-ae34-aff90c4569ba) for visible focus, keyboard traversal and return, text selection, higher contrast, draft feedback and read-only evidence behavior. Conductor artifact `30fced00-e0c0-4b36-bc95-12803f5c61c4`, SHA-256 `f0f32c35a30a5eb6bbe28a62c0da1dce0a01c44caec1799016f5d0ddded9b89a`, uses lines 434\u2013466 and a simulated lookup. Preserve the [accepted native layout](../../development/desktop.md#inspect-a-cancellation-dsk-02), full navigation and responsive panes. Native input and assistive technology still require verification.",
+        "design": "The maintainer [approved Workbench input revision 1](conductor://workspace?id=93eed60d-ca24-41da-8037-5606c9632753&session=87770b53-1133-4c7f-ae34-aff90c4569ba) for visible focus, keyboard traversal and return, text selection, higher contrast, draft feedback and read-only evidence behavior. Conductor artifact `30fced00-e0c0-4b36-bc95-12803f5c61c4`, SHA-256 `f0f32c35a30a5eb6bbe28a62c0da1dce0a01c44caec1799016f5d0ddded9b89a`, uses lines 434\u2013466 and a simulated lookup. Preserve the [accepted native layout](../../development/desktop.md#inspect-a-cancellation-dsk-02), full navigation and responsive panes. The maintainer accepted the [native implementation](https://api.github.com/repos/panoptes-ai/mythic/git/trees/a293f89312e227b4c367d84160cd5998318a6db1) and confirmed completing the platform checks. See the [observations and support limits](../../development/desktop.md#dsk-03-verification).",
         "deliverables": [
           "In `crates/mythic-desktop/src/host.rs`, start at `FoundationView::key`, action routing and shared controls. In `src/host/`, own `field.rs` for selection and native input, `panels.rs` for dialog return and evidence, and `workspace.rs`, `editor.rs` and `inspector.rs` for traversal, contrast and accessible states.",
           "Add focused tests alongside those modules or under `crates/mythic-desktop/tests/`. Limit changes to `crates/mythic-desktop/Cargo.toml` and Cargo-generated `Cargo.lock` to direct use of the already locked `unicode-segmentation` if needed after dependency review.",
@@ -2798,9 +2798,9 @@
           },
           {
             "feature": "DSK-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:a293f89312e227b4c367d84160cd5998318a6db1",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/a293f89312e227b4c367d84160cd5998318a6db1"
           },
           {
             "feature": "MAP-02",
@@ -2816,7 +2816,7 @@
           }
         ],
         "blockers": [
-          "DSK-03 and MAP-02 remain pending. Review proposal identity, interaction and stale input handling before opening a factory scope.",
+          "MAP-02 remains pending. Review proposal identity, interaction and stale input handling before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -3061,9 +3061,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "DSK-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:a293f89312e227b4c367d84160cd5998318a6db1",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/a293f89312e227b4c367d84160cd5998318a6db1"
           },
           {
             "feature": "GIT-01",
@@ -3085,7 +3085,7 @@
           }
         ],
         "blockers": [
-          "DSK-03 remains pending. Review onboarding, cancellation and recovery before opening a factory scope.",
+          "Review onboarding, cancellation and recovery before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -3163,9 +3163,9 @@
           },
           {
             "feature": "DSK-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:a293f89312e227b4c367d84160cd5998318a6db1",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/a293f89312e227b4c367d84160cd5998318a6db1"
           },
           {
             "feature": "RUN-06",
@@ -3175,7 +3175,7 @@
           }
         ],
         "blockers": [
-          "DSK-03 remains pending. Review escalation settings and the boundary between notification preferences and authority.",
+          "Review escalation settings and the boundary between notification preferences and authority.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -3708,6 +3708,7 @@
       "verify": [
         "Install/upgrade/uninstall release candidates on macOS and Linux",
         "For AC-01 and AC-05, run the packaged alpha on physical Linux graphics hardware. Record the artifact hash, OS, display server, GPU, driver, active renderer and launch, resize and exit results. Verify hardware acceleration for each claimed Linux GPU configuration. Software rendering alone cannot pass this check.",
+        "Before claiming keyboard, Japanese input or screen-reader support, repeat the [DSK-03 checks](DSK-03.md#verification-commands-and-procedures) on each packaged configuration. Record versions, spoken feedback and the result of opening Draft from Jump. Retain the [platform limits and fallbacks](../../development/desktop.md#platform-limits-and-recovery) until verified.",
         "Verify artifact hashes, license notices, provider setup, and clean-checkout recovery instructions"
       ],
       "out": "Windows, live collaboration, remote execution, additional first-party providers, or replacing Git.",
@@ -4387,9 +4388,9 @@
           },
           {
             "feature": "DSK-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:a293f89312e227b4c367d84160cd5998318a6db1",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/a293f89312e227b4c367d84160cd5998318a6db1"
           },
           {
             "feature": "RUN-03",
@@ -4405,7 +4406,7 @@
           }
         ],
         "blockers": [
-          "DSK-03 and MAP-03 remain pending. Review ownership and recovery for launched and attached alternatives.",
+          "MAP-03 remains pending. Review ownership and recovery for launched and attached alternatives.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -4946,13 +4947,13 @@
           },
           {
             "feature": "DSK-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:a293f89312e227b4c367d84160cd5998318a6db1",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/a293f89312e227b4c367d84160cd5998318a6db1"
           }
         ],
         "blockers": [
-          "DSK-03 remains pending. Review correction and refresh behavior before opening a factory scope.",
+          "Review correction and refresh behavior before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -5366,13 +5367,13 @@
           },
           {
             "feature": "DSK-03",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:a293f89312e227b4c367d84160cd5998318a6db1",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/a293f89312e227b4c367d84160cd5998318a6db1"
           }
         ],
         "blockers": [
-          "ACT-06 and DSK-03 remain pending. Review annotation capture, disclosure and return to source.",
+          "ACT-06 remains pending. Review annotation capture, disclosure and return to source.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",

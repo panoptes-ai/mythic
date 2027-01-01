@@ -203,7 +203,7 @@ impl FoundationView {
                 .px(px(if width < 480. { 5. } else { 10. }))
                 .text_size(px(if width < 410. { 11. } else { 12. }))
                 .border_r_1()
-                .border_color(rgb(LINE))
+                .border_color(self.edge())
                 .aria_selected(selected)
                 .when(selected, |b| {
                     b.bg(rgb(PAPER)).font_weight(EMPHASIS).child(
@@ -216,7 +216,7 @@ impl FoundationView {
                             .bg(rgb(TEXT)),
                     )
                 })
-                .when(!selected, |b| b.text_color(rgb(DIM)))
+                .when(!selected, |b| b.text_color(self.secondary()))
                 .when(width > 410., |b| b.child(icon.draw()))
                 .child(name)
         };
@@ -227,7 +227,7 @@ impl FoundationView {
             .bg(rgb(BASE))
             .pr(px(5.))
             .border_b_1()
-            .border_color(rgb(LINE))
+            .border_color(self.edge())
             .child(tab(
                 "revocation.rs",
                 Icon::Braces,
@@ -284,10 +284,10 @@ impl FoundationView {
             .h(px(28.))
             .flex_none()
             .border_b_1()
-            .border_color(rgb(LINE))
+            .border_color(self.edge())
             .text_size(px(11.5))
             .gap(px(5.))
-            .text_color(rgb(DIM))
+            .text_color(self.secondary())
             .when(width > 550., |d| {
                 d.child("mythic-revocation")
                     .child(Icon::Next.draw().size(px(11.)))
@@ -334,7 +334,17 @@ impl FoundationView {
         let mut content = column()
             .id("source")
             .role(Role::Code)
-            .aria_label("Recorded source and test output at 45dfad2")
+            .aria_label(if output {
+                "Recorded test output at 45dfad2".to_owned()
+            } else {
+                let source = self.review.source;
+                let file = if source.file == File::Test {
+                    "revocation.rs"
+                } else {
+                    "lib.rs"
+                };
+                format!("{file}, line {}, tested at 45dfad2", source.line)
+            })
             .track_focus(&self.code)
             .flex_1()
             .min_h_0()
@@ -416,7 +426,7 @@ impl FoundationView {
                         .gap(px(7.))
                         .flex_none()
                         .border_b_1()
-                        .border_color(rgb(LINE))
+                        .border_color(self.edge())
                         .child(Icon::Alert.draw())
                         .child(
                             div()
@@ -453,6 +463,7 @@ impl FoundationView {
             cx,
         )
         .aria_label(format!("Line {n}. {text}"))
+        .aria_selected(n == source.line)
         .tab_stop(false)
         .rounded_none()
         .w(px(if available <= 550. { 39. } else { 49. }))

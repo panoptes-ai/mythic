@@ -67,7 +67,7 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Approved input design
 
-The maintainer [approved Workbench input revision 1](conductor://workspace?id=93eed60d-ca24-41da-8037-5606c9632753&session=87770b53-1133-4c7f-ae34-aff90c4569ba) for visible focus, keyboard traversal and return, text selection, higher contrast, draft feedback and read-only evidence behavior. Conductor artifact `30fced00-e0c0-4b36-bc95-12803f5c61c4`, SHA-256 `f0f32c35a30a5eb6bbe28a62c0da1dce0a01c44caec1799016f5d0ddded9b89a`, uses lines 434–466 and a simulated lookup. Preserve the [accepted native layout](../../development/desktop.md#inspect-a-cancellation-dsk-02), full navigation and responsive panes. Native input and assistive technology still require verification.
+The maintainer [approved Workbench input revision 1](conductor://workspace?id=93eed60d-ca24-41da-8037-5606c9632753&session=87770b53-1133-4c7f-ae34-aff90c4569ba) for visible focus, keyboard traversal and return, text selection, higher contrast, draft feedback and read-only evidence behavior. Conductor artifact `30fced00-e0c0-4b36-bc95-12803f5c61c4`, SHA-256 `f0f32c35a30a5eb6bbe28a62c0da1dce0a01c44caec1799016f5d0ddded9b89a`, uses lines 434–466 and a simulated lookup. Preserve the [accepted native layout](../../development/desktop.md#inspect-a-cancellation-dsk-02), full navigation and responsive panes. The maintainer accepted the [native implementation](https://api.github.com/repos/panoptes-ai/mythic/git/trees/a293f89312e227b4c367d84160cd5998318a6db1) and confirmed completing the platform checks. See the [observations and support limits](../../development/desktop.md#dsk-03-verification).
 
 ### Owned deliverables
 

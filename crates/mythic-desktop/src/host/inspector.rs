@@ -9,11 +9,11 @@ fn heading(text: &'static str) -> Div {
     div().font_weight(EMPHASIS).text_size(px(12.5)).child(text)
 }
 
-fn section(compact: bool) -> Div {
+fn section(compact: bool, edge: gpui::Rgba) -> Div {
     column()
         .flex_none()
         .border_t_1()
-        .border_color(rgb(LINE))
+        .border_color(edge)
         .px(px(if compact { 14. } else { 16. }))
         .py(px(if compact { 7. } else { 13. }))
         .gap(px(if compact { 4. } else { 8. }))
@@ -99,7 +99,7 @@ impl FoundationView {
             .child(
                 row()
                     .gap(px(5.))
-                    .text_color(rgb(DIM))
+                    .text_color(self.secondary())
                     .text_size(px(meta))
                     .child(
                         button("scenario", scenario, Action::Case(other), cx)
@@ -151,7 +151,7 @@ impl FoundationView {
             .relative()
             .bg(rgb(0xfafafa))
             .text_size(px(11.5))
-            .text_color(rgb(DIM))
+            .text_color(self.secondary())
             .child(grid())
             .child(
                 column()
@@ -171,7 +171,6 @@ impl FoundationView {
                     .aria_label(panels::checkpoint(m))
                     .aria_selected(selected)
                     .track_focus(&self.points[i])
-                    .tab_stop(selected)
                     .cursor_pointer()
                     .relative()
                     .flex_1()
@@ -191,7 +190,7 @@ impl FoundationView {
                                     .bg(rgb(0xb8c8ff)),
                             )
                     })
-                    .focus_visible(|d| d.bg(rgb(0xdce6ff)))
+                    .focus_visible(|d| d.bg(rgb(0xdce6ff)).border_b_2().border_color(rgb(BLUE)))
                     .hover(|d| d.bg(gpui::rgba(0x053ffc16)))
                     .child(row().h(px(label_height)).child(title))
                     .child(track(i, 1, selected, line_height))
@@ -229,7 +228,7 @@ impl FoundationView {
             .w(px(25.))
             .rounded_none()
         };
-        section(compact)
+        section(compact, self.edge())
             .child(
                 row()
                     .gap(px(8.))
@@ -243,10 +242,10 @@ impl FoundationView {
                     .child(
                         row()
                             .border_1()
-                            .border_color(rgb(LINE))
+                            .border_color(self.edge())
                             .rounded_sm()
                             .child(step(false))
-                            .child(div().h_full().w(px(1.)).bg(rgb(LINE)))
+                            .child(div().h_full().w(px(1.)).bg(self.edge()))
                             .child(step(true)),
                     ),
             )
@@ -254,7 +253,7 @@ impl FoundationView {
                 column()
                     .rounded_sm()
                     .border_1()
-                    .border_color(rgb(LINE))
+                    .border_color(self.edge())
                     .overflow_hidden()
                     .child(chart)
                     .child(
@@ -264,7 +263,7 @@ impl FoundationView {
                             .py(px(if compact { 3. } else { 7. }))
                             .text_size(px(11.5))
                             .border_t_1()
-                            .border_color(rgb(LINE))
+                            .border_color(self.edge())
                             .child(state(at > 0, "Parent"))
                             .child(state(at > 1, "Child")),
                     ),
@@ -300,7 +299,7 @@ impl FoundationView {
                 .aria_selected(self.early == early)
                 .flex_1()
                 .rounded_none()
-                .text_color(rgb(DIM))
+                .text_color(self.secondary())
                 .h(px(if compact { 23. } else { 26. }))
                 .when(early == self.early, |d| {
                     d.font_weight(EMPHASIS)
@@ -308,13 +307,13 @@ impl FoundationView {
                         .bg(rgb(SELECTED))
                 })
         };
-        section(compact)
+        section(compact, self.edge())
             .child(heading("Show “Stopped” after"))
             .child(
                 row()
                     .bg(rgb(BASE))
                     .border_1()
-                    .border_color(rgb(LINE))
+                    .border_color(self.edge())
                     .rounded_sm()
                     .overflow_hidden()
                     .child(rule("Parent exit", true))
@@ -352,7 +351,7 @@ impl FoundationView {
             .w(px(l.right))
             .h_full()
             .border_l_1()
-            .border_color(rgb(LINE))
+            .border_color(self.edge())
             .bg(rgb(PAPER))
             .child(
                 row()
@@ -362,7 +361,7 @@ impl FoundationView {
                     .pl(px(15.))
                     .pr(px(7.))
                     .border_b_1()
-                    .border_color(rgb(LINE))
+                    .border_color(self.edge())
                     .gap(px(7.))
                     .child(Icon::Pulse.draw())
                     .child(heading("Inspector"))
@@ -374,7 +373,7 @@ impl FoundationView {
                             Action::Edit,
                             cx,
                         )
-                        .text_color(rgb(DIM))
+                        .text_color(self.secondary())
                         .text_size(px(11.5))
                         .child(Icon::Edit.draw())
                         .child(if self.edited() {
@@ -410,7 +409,7 @@ impl FoundationView {
                     .px(px(14.))
                     .py(px(if l.compact { 4. } else { 7. }))
                     .border_t_1()
-                    .border_color(rgb(LINE))
+                    .border_color(self.edge())
                     .child(
                         button(
                             "gate",
