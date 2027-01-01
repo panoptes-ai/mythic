@@ -110,6 +110,15 @@
   Favor clear hierarchy, precise alignment, readable typography, restrained color
   and purposeful density. Avoid decorative clutter, redundant copy and generic
   dashboard conventions that do not serve the user's task.
+- Use the MAP-08 architecture preview, revision 3, as the style reference for
+  Mythic. Favor compact native desktop controls, quiet toolbars, aligned labels
+  and values, and collapsible inspector sections. Keep the selected item and
+  its status visible. Put related dialog actions together in a right-aligned
+  row, with the primary action last.
+- Write the question a developer would ask ("Where do jobs wait?") and answer
+  it directly. Keep exact records and source text one step away. Use short
+  verbs for actions. Let users pin an item in one step and name the group
+  later. Offer undo for reversible choices and preserve keyboard focus.
 - Prioritize power users. Make common actions effortless without sacrificing
   configuration, precision or advanced workflows. Provide useful defaults,
   discoverable depth, keyboard efficiency and direct control; simplify the path

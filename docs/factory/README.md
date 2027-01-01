@@ -58,6 +58,14 @@ preserves the workbench layout. Verify native input, keyboard return and
 screen readers separately on macOS, X11 and Wayland.
 Reserve `handoffs` before updating the six successors.
 
+[MAP-08](../alpha/features/MAP-08.md) adds the Dispatch architecture
+inspector under the same desktop reservation. Keep the default cancellation
+replay intact. Run the workspace checks and both focused relationship and
+analysis suites. The approved design uses a fixed fixture, window-local
+corrections and pins. It grants no access to a user repository or provider.
+Check the native desktop separately and reserve `handoffs` before updating
+MAP-02, MAP-06 and REL-03.
+
 ## Execution contract scope
 
 FMT-02 / [#25](https://github.com/panoptes-ai/mythic/issues/25) owns only
