@@ -416,9 +416,10 @@ impl FoundationView {
             .border_1()
             .border_color(self.edge())
             .rounded_md()
-            .when(self.panel == Some(Panel::Palette), |d| {
-                d.border_color(gpui::transparent_black())
-            })
+            .when(
+                self.architecture.is_none() && self.panel == Some(Panel::Palette),
+                |d| d.border_color(gpui::transparent_black()),
+            )
             .bg(rgb(PAPER))
             .cursor_text()
             .p(px(9.))
@@ -466,7 +467,8 @@ impl FoundationView {
                     .relative()
                     .w_full()
                     .when(
-                        field.text.is_empty() && self.panel == Some(Panel::Palette),
+                        field.text.is_empty()
+                            && (self.panel == Some(Panel::Palette) || self.architecture.is_some()),
                         |d| d.child(label(name).absolute().left(px(3.)).w_full().truncate()),
                     )
                     .child(text)
@@ -524,6 +526,7 @@ impl FoundationView {
         cx: &mut Context<Self>,
     ) {
         let limit = match self.panel {
+            _ if let Some(map) = &self.architecture => map.input_limit(),
             Some(Panel::Palette) => SEARCH_LIMIT,
             Some(Panel::Draft) => DRAFT_LIMIT,
             _ => return,
@@ -532,7 +535,9 @@ impl FoundationView {
             return;
         }
         self.field.replace(range, text, mark, selected, limit);
-        if self.panel == Some(Panel::Palette) {
+        if let Some(map) = &mut self.architecture {
+            map.filter(&self.field.text);
+        } else if self.panel == Some(Panel::Palette) {
             self.filter();
         }
         window.notify_text_input_changed(&self.input);
