@@ -48,7 +48,7 @@ An open, inspectable history of why and how the product evolved compounds across
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** implementation
+**Readiness:** ready · **Work type:** implementation
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -61,11 +61,46 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/MAP-02.md
 - CONTRIBUTING.md
 - src/README.md
+- docs/development/desktop.md
+- docs/spec/mythic-format/v0/README.md
+- crates/mythic-decisions/README.md
+- crates/mythic-relationships/README.md
+- tools/mythic-inspect/README.md
 
-### Remaining blockers
+### Approved design
 
-- Review the links between decisions, architecture and observed behavior before opening a factory scope.
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+The maintainer [approved revision 5 for native implementation](conductor://workspace?id=648870a4-f91d-4aa2-ad23-3f3a76055535&session=e9196192-8d93-44d5-ab50-23e318b92b54) on 2027-01-02. Conductor artifact `job-deadlines` (`8b0c201b-4b1c-41ed-a7fb-1d5d649cbb07`), SHA-256 `75d43a7d97e7859c65374a8809b7c9cebe90f68fb1f59d78946fb39d43b3ae90`. Approval covers the Dispatch sample and its window-local interactions. It does not establish that the native application has passed verification.
+
+From the Dispatch expiry inspector, follow a change to its decisions, compare expected behavior with evidence and return to the same architecture revision and position. The preview opens on the competing seven-day proposal.
+
+- Keep the split view dense with compact rows, aligned values and a white inspector. Use neutral hover and selection fills, a separate selection marker and visible focus. No blue text or pale blue highlights. Use ghost buttons with accessible names, tooltips on hover and focus, and menus anchored to their controls.
+- Expand source, link history, competing proposals and architecture independently. Keep the decision, revision and status visible while scrolling. Up and Down change decisions without closing rows. Left and Right collapse or expand the focused row. F6 switches panes. At narrow widths provide a single pane with a return action.
+- Pin in one step with P. Use E to edit a link inline and Command or Control plus Enter to save. Respect text editing and IME composition. Keep drafts with their exact links across navigation until saved, canceled or the window closes. Undo preserves the previous interpretation and reason. Editing a link never adopts a decision.
+- On denial, retain only the safe sample breadcrumb, a centered access message and **Check access**. Hide restricted controls, excerpts and derived text from the screen and accessibility tree. Restore the permitted selection, pins and focus only after fresh authorization.
+
+### Owned deliverables
+
+- Extend `crates/mythic-core/src/architecture.rs` and its `architecture/` modules with GPUI-independent, revision-specific links and bounded history. Test in place and in `crates/mythic-core/tests/decision_links.rs`. Compare the screened in-memory export with `crates/mythic-core/tests/fixtures/decision-links.json`. Limit core manifest and Cargo-generated lockfile changes to already locked serialization dependencies.
+- Extend `crates/mythic-desktop/src/host/architecture.rs` and its `architecture/` modules. Test there or in `crates/mythic-desktop/tests/decision_links.rs`. Record AC-01 through AC-07 results, revisions and platform limits in `docs/development/desktop.md`.
+
+### Startup steps
+
+- After the reviewed scope lands on main and issue #42 and Project status match this handoff, claim MAP-02 on current main. Record HEAD and compare the trees below with planning baseline `b5fc9443de0ba7670896b49a6fc6cc3fe272aa41`. Resolve drift before edits.
+- Start with `Item::Expiry`, `Item::record` and `Map::visit` in core. Trace `architecture_key`, `command` and `Ui::inspector` in the desktop. Keep link identity, direction, both exact endpoints and evidence through navigation. Use a fresh inspection after every wait and reject stale actions, including a return to the same selection.
+- Read the Dispatch records in `crates/mythic-relationships/fixtures/`. Use MAP-04 adoption semantics for new synthetic decisions. Its draft-retention history is a separate dataset. Never join by short ID, matching wording or position. Keep expected behavior separate from observed evidence.
+
+### Behavior examples
+
+- From change 40 r2 follow decision 31 r2 to changes 40 r2 and 41 r1. Return to the same link. For an illustrative one-hour limit, a job queued at 09:00 and retried at 09:45 keeps the 10:00 deadline instead of moving to 10:45. Event 7 proves only one transfer.
+- Compare explicit adoption (31 r2), delegated timestamp choice (32 r2) and the one-day proposal (7 r1). Keep the competing seven-day suggestion and superseded rule visible. Review 12 supports responsibility 25 r1 and policy 29 r1. Neither adopts a duration. Change 42 r1 has unknown rationale.
+- Correct an agent link with a reason. Keep the agent, prior interpretation, source and human revision through undo. Leave the decision unchanged. Reload, revoke access and deliver an older result. Hide restricted text and derived details, including accessibility output, until fresh authorization.
+
+### Verification commands and procedures
+
+- Run `git rev-parse HEAD:crates/{mythic-inventory,mythic-audit,mythic-decisions,mythic-relationships,mythic-analysis,mythic-desktop,mythic-core}` in Bash or Zsh. Match the six prerequisites in order and the MAP-08 core tree. Run the locked prerequisite suites below.
+- After implementation require exit 0 from `cargo fmt --all -- --check`, `cargo check --workspace --locked --all-targets`, `cargo clippy --workspace --locked --all-targets -- -D warnings`, `cargo build --workspace --locked` and `cargo test --workspace --locked`. Cover both traversal directions, conflicting revisions in both orders, replay, missing and redacted evidence, denial after selection, bounds and recovery.
+- Run `cargo run --manifest-path tools/mythic-inspect/Cargo.toml --locked -- inspect --json crates/mythic-core/tests/fixtures/decision-links.json` after the fixture lands. Require exit 0 and valid v0 records. Separately assert exact link revisions, provenance, correction history, adoption basis and unresolved references against the exported data. Denied screening must yield no payload.
+- Run `cargo run --release --locked -p mythic-desktop -- --architecture` on macOS Metal, Linux X11 and Wayland. Exercise the examples, Tab, arrows, F6, Escape, back/forward, pins, Unicode and IME edits, focus return, screen readers and both pane layouts at 1× and 2×. Restart to confirm edits disappear. Repeat the desktop guide with no flag for the cancellation replay.
 
 ### Prerequisite artifacts
 
@@ -78,12 +113,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+The maintainer [approved this boundary for factory review](conductor://workspace?id=648870a4-f91d-4aa2-ad23-3f3a76055535&session=e9196192-8d93-44d5-ab50-23e318b92b54) on 2027-01-02. Use only the fixed Dispatch sample and window-local edits. Screen the entire synthetic v0 export in memory for tests only. Use existing v0 predicates only where their literal meaning fits. Keep local navigation separate from portable claims. No new schema, arbitrary imports, project reads, persistence, provider calls, execution, adoption or permission changes.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Reserve `handoffs` before updating both successors. Give MAP-03 the accepted revision keys, conflict and invalidation cases. Give ACT-01 the exact decision links, authority limits and unknown-rationale case. Include accepted artifact revisions and remaining blockers for both without promoting either.
 
 Direct successors: MAP-03, ACT-01
 

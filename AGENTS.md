@@ -110,11 +110,22 @@
   Favor clear hierarchy, precise alignment, readable typography, restrained color
   and purposeful density. Avoid decorative clutter, redundant copy and generic
   dashboard conventions that do not serve the user's task.
-- Use the MAP-08 architecture preview, revision 3, as the style reference for
-  Mythic. Favor compact native desktop controls, quiet toolbars, aligned labels
-  and values, and collapsible inspector sections. Keep the selected item and
-  its status visible. Put related dialog actions together in a right-aligned
-  row, with the primary action last.
+- Use [MAP-08 revision 3](docs/alpha/features/MAP-08.md#approved-design) for
+  architecture navigation and [MAP-02 revision 5](docs/alpha/features/MAP-02.md#approved-design)
+  for desktop density, controls and inspector behavior. Favor compact native
+  rows, aligned fields, quiet toolbars and a white inspector. Never use blue
+  text. Use neutral hover and selection fills, with a persistent selection
+  marker and visible keyboard focus. Avoid pale blue highlights.
+- Prefer ghost buttons for frequent actions. Give icon buttons accessible
+  names and tooltips on hover and keyboard focus. Show shortcuts where
+  available. Anchor menus to their controls. Keep routine inspection and
+  correction inline. When a dialog is needed, group actions in a right-aligned
+  row with the primary action last.
+- Keep the selected item, revision and status visible while scrolling.
+  Let users expand several evidence sections at once and move between
+  records without reopening them. Preserve reading position and keep drafts
+  bound to their exact targets. Never intercept text editing or composition
+  with a shortcut.
 - Write the question a developer would ask ("Where do jobs wait?") and answer
   it directly. Keep exact records and source text one step away. Use short
   verbs for actions. Let users pin an item in one step and name the group
