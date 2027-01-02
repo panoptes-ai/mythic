@@ -321,6 +321,30 @@
         "docs/development/desktop.md"
       ]
     },
+    "MAP-03": {
+      "issue": 43,
+      "writes": ["code/desktop-foundation/inspection/freshness"],
+      "reads": ["code/task-events", "code/decision-capture", "code/audit", "research/interaction-decision", "research/interaction-concepts", "research/change-walkthrough", "product/evaluation", "code/revocation", "code/source-analysis", "contract/semantic-relationships", "code/provider-context", "code/credentials", "contract/authority", "code/project-inventory", "code/source-observation", "code/repository-storage", "code/portable-inspection", "contract/portable-format", "contract/execution", "code/desktop-foundation/inspection", "code/task-scheduling", "code/task-lifecycle", "code/enforcement"],
+      "checks": [
+        ["cargo", "fmt", "--all", "--", "--check"],
+        ["cargo", "check", "--workspace", "--locked", "--all-targets"],
+        ["cargo", "clippy", "--workspace", "--locked", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "build", "--workspace", "--locked"],
+        ["cargo", "test", "--workspace", "--locked"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-events/Cargo.toml", "--locked", "--test", "stream", "--test", "freshness"]
+      ],
+      "paths": [
+        "crates/mythic-core/src/architecture.rs",
+        "crates/mythic-core/src/architecture/freshness.rs",
+        "crates/mythic-core/src/architecture/freshness/",
+        "crates/mythic-core/tests/freshness.rs",
+        "crates/mythic-desktop/src/host/architecture/links.rs",
+        "crates/mythic-desktop/src/host/architecture/links/",
+        "crates/mythic-desktop/tests/freshness.rs",
+        "crates/mythic-events/tests/freshness.rs",
+        "docs/development/desktop.md"
+      ]
+    },
     "MAP-04": {
       "issue": 56,
       "writes": ["code/decision-capture"],
@@ -412,7 +436,6 @@
   "backlog_issues": {
     "CDX-02": 38,
     "CLD-02": 40,
-    "MAP-03": 43,
     "ACT-01": 44,
     "ACT-02": 45,
     "ACT-03": 46,

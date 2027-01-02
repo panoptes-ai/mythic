@@ -75,6 +75,15 @@ The [approved design](../alpha/features/MAP-02.md#approved-design) covers
 window-local corrections only. Reserve `handoffs` separately for MAP-03
 and ACT-01.
 
+[MAP-03](../alpha/features/MAP-03.md) compares held and current Dispatch
+evidence in the Changes inspector. It reserves both MAP-02 and RUN-04
+inputs. Only `crates/mythic-events/tests/freshness.rs` is writable in the
+event workspace. Use its existing core dev-dependency to test verified
+replay without adding a runtime dependency to the desktop. Keep predictions
+separate from tests and observations. Verify the
+[approved comparison](../alpha/features/MAP-03.md#approved-design) and
+refresh costs separately. Reserve `handoffs` for the five successors.
+
 ## Execution contract scope
 
 FMT-02 / [#25](https://github.com/panoptes-ai/mythic/issues/25) owns only
