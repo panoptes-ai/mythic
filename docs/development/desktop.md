@@ -1,5 +1,106 @@
 # Native desktop
 
+## Does retry still keep the deadline? (MAP-03)
+
+Refs #43. In the [deadline inspector](#why-keep-the-first-deadline-map-02),
+choose **Compare**. The [approved comparison](../alpha/features/MAP-03.md#approved-design)
+holds integrated main r2 at 10:00. A 09:45 retry of a 09:00 job with a one-hour
+limit could extend the deadline to 10:45. This is a prediction in a fixed sample.
+
+- Up and Down inspect records. B switches branches. F6 switches panes.
+  Left and Right fold and unfold the focused section. P pins the exact
+  revision in this window. Below 640 logical pixels, use **Compare** or
+  Escape to return to the list. **Changes** returns to the original link.
+- In **Try a change**, finish analysis, edit again or simulate missing events.
+  **Replay sample** rebuilds the verified history. **Reset sample** clears
+  comparison pins and starts again at retry r4. **Check access** reauthorizes
+  the bundled sample only.
+
+### MAP-03 verification
+
+Base `ce4cc4b3799ad5b1ca28a241b3d45e0756a3e7f0`. The three input trees matched
+the [handoff](../alpha/features/MAP-03.md#prerequisite-artifacts). Tested trees
+were core `15e1a9384222dcf9446ad32798dc1eaae1283399`,
+desktop `895a04878cb054810e97f30061e8aea7d57914c6` and
+events `338e324f7d04b6f4807ecc7742ab85090801dcc6`.
+
+The [comparison](../../crates/mythic-core/src/architecture/freshness.rs)
+retains up to 64 source revisions per branch, including r3. An edit replaces
+only that branch's working input and outstanding analysis. Finishing analysis leaves the
+passing test at its original source. Only a matching, single-use work
+identity can complete. The [window](../../crates/mythic-desktop/src/host/architecture/links/compare.rs)
+also checks access and the inspection generation after waits. The sample
+simulates analysis. It reads no project files, executes no provider work and
+changes no decision, journal, authority, persistence or export contract.
+
+| Criterion | Evidence and limits |
+| --- | --- |
+| AC-01 | The [independent rescan](../../crates/mythic-core/tests/freshness.rs) checked five targets after each prefix of all three interleavings. Retry edits preserved 31 r2, 28 r1 and 33 r1. Correcting 60 r1 and undoing it changed the link revision independently. |
+| AC-02 | The X11 inspector compared main r2 with retry r4 and r5. After missing events, replay returned to r5. Tests preserved the exact pin, selection and earlier analysis. Returning to Changes restored focus and a Unicode draft. |
+| AC-03 | Finishing analysis left the r3 passing check stale. The model rejected late r4 work after r5, duplicate completion, canceled work and results from before replay. |
+| AC-04 | Keep-time r3 retained 10:00 and its own current check. Conflicting copies in either order fenced only the affected branch. Gaps and overflow stayed explicit. The [RUN-04 test](../../crates/mythic-events/tests/freshness.rs) reconciled 23 skipped notifications against 24 journal events. Only explicit facts matching history, sequence, task, operation revision and record changed the comparison. |
+| AC-05 | AT-SPI exposed revision, state and freshness for all five rows, the selected source, held revision and sample history. Denial left a safe breadcrumb, status, explanation and access check. Event 7 establishes a transfer only. |
+| AC-06 | The paired workload and desktop measurements below exercise bounded refresh. The physical display, live agent throughput and sustained production load remain unmeasured. |
+
+Run the [verification commands](../alpha/features/MAP-03.md#verification-commands-and-procedures).
+Rust 1.100.1 on macOS 27.3.1 arm64 passed the repository quality runner.
+Linux arm64 passed 59 release tests. On Debian 13 with Mesa 25.0.7, Xvfb
+and nested Weston 14.0.2 both exercised the comparison, branch switch, check
+and F6 at 1× and 2×. X11 also exercised the single pane, disclosures, pins,
+loading, empty state, recovery, revocation, access restoration and the
+default cancellation replay. Fcitx5 with Anthy converted `toukyou` to 東京.
+After comparison, the draft still copied as 東京. The Mac release process
+launched, but native automation was unavailable. Mac interaction, scaling
+and IME, Wayland IME, physical graphics and spoken screen reader feedback
+remain unverified. Tree inspection alone cannot establish speech output.
+
+### MAP-03 workload
+
+Run the paired fixture from the repository root.
+
+```sh
+cargo test --manifest-path crates/mythic-events/Cargo.toml --release --locked \
+  --test freshness -- --ignored --exact comparison_throughput --nocapture
+```
+
+Sample the test binary with `ps -o rss=` once a second. Each mode runs four
+warmup bursts followed by 600 one-second bins.
+Each burst creates a disposable journal, submits eight simulated jobs to
+four slots, completes four, cancels four and verifies all 24 events. The
+second mode also subscribes, holds the coalesced snapshot, compares facts
+with replay and finishes both analyses. Count terminal jobs at burst end.
+Queue depth is sampled after submission. Each burst ends with zero reserved
+slots. RSS covers the test process, excluding the desktop.
+
+On macOS arm64 the quiet run recorded 23,904 terminal jobs
+(39.84/s, 119.52 events/s). With inspection, 22,040 jobs reached terminal
+states (36.73/s, 110.20 events/s). That is **92.2%** of quiet throughput
+against the proposed 90% floor. Post-submission depth stayed at four in
+both modes. Peak RSS was 3,920 KiB quiet and 3,056 KiB with inspection,
+with no sustained growth. RSS samples are approximate, aligned to seconds
+1–600 and 602–1201 from process start. Builds and GUI tests overlapped
+the run. Completion rates dropped to 24.13 and 22.40 jobs/s in minutes
+five and six of inspection while the quality suite exercised the disk.
+This trial cannot isolate the cost of inspection.
+
+For input timing, the Linux release binary had SHA-256
+`9ebe50064d79ba334910f6d622bbbf471e6af74910bf87ee5d7a6e78a867e3f7`.
+During the second mode, XTest sent B again after each observed branch
+switch in a 900 × 560 window on Xvfb 1600 × 1100 at 1×. After 20 warmups,
+all 1,100 changes appeared. Measure from injection to the timeline pixel
+at (500, 143) changing between orange and white, sampling every 450 µs.
+Nearest-rank p95 / p99 were **20.27 / 22.31 ms**, maximum 25.13 ms.
+Mesa's last 1,100 Vulkan frame intervals were **19.91 / 21.70 ms**.
+The p95 interval exceeded 16.7 ms. This includes virtual display pacing.
+
+A separate disposable build repeated those switches with a timer from
+`FoundationView::render` entry to the deferred effect following the window
+update, as in [DSK-02](#release-measurements). Its last 1,100 submission
+times were **1.04 / 1.17 ms** p95 / p99, maximum 2.30 ms. Input and software
+submission met the [provisional targets](../research/alpha-evaluation/README.md#predeclared-provisional-budgets).
+Investigate presentation timing on supported displays before release.
+Neither clock measures physical scanout.
+
 ## Why keep the first deadline? (MAP-02)
 
 Refs #42. Run `cargo run --release --locked -p mythic-desktop -- --architecture`.

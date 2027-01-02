@@ -66,13 +66,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- Predecessor issue closure alone is insufficient. Replace each pending prerequisite with the accepted interface/schema/fixture at an immutable revision.
+- ACT-01, CDX-02, CLD-02 and ACT-03 remain pending. Review reconciliation and execution authority before pickup.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
 ### Prerequisite artifacts
 
 - ACT-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
-- MAP-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- The maintainer [accepted MAP-03](conductor://workspace?id=6f843dcd-979e-4c4b-bb8b-19ae66c82964&session=209de9f3-4e74-4064-83a5-13212b9e6a35) for the fixed Dispatch sample with [documented limits](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/03edb3b8f72121348eb34b43946769b1d96bd8cc). The [core comparison](https://api.github.com/repos/panoptes-ai/mythic/git/trees/15e1a9384222dcf9446ad32798dc1eaae1283399) deduplicates exact retries and fences conflicting copies of a revision in either order. Bind results to the source and a single-use analysis identity. The [native inspector](https://api.github.com/repos/panoptes-ai/mythic/git/trees/895a04878cb054810e97f30061e8aea7d57914c6) rechecks access and inspection generation after waits. Discard superseded or canceled work even on a return visit. The comparison confers no execution authority.
 - CDX-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - CLD-02: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - ACT-03: pending accepted artifact, interface, and revision; issue closure is insufficient.

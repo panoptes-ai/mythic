@@ -84,6 +84,9 @@ impl Trace {
             data,
             window: w,
         };
+        if let Some(review) = self.comparison() {
+            return p.comparison(root, review);
+        }
         let bar = bar
             .when(!ui.tiny, |b| {
                 b.child(
@@ -107,6 +110,15 @@ impl Trace {
                     .child("Changes")
                     .child(icon(Icon::Down)),
                 ),
+            )
+            .child(
+                ui.button(
+                    "compare-evidence",
+                    "Compare evidence",
+                    Cmd::Link(Act::Compare(Action::Enter)),
+                )
+                .track_focus(&self.compare)
+                .child("Compare"),
             )
             .child(div().flex_1())
             .child(p.ghost(
