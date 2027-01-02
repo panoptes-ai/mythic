@@ -6,6 +6,8 @@
 //! each item includes its revision. Neither pins nor choices mutate the sample.
 use std::{collections::VecDeque, rc::Rc};
 
+pub mod links;
+
 #[cfg(test)]
 mod tests;
 

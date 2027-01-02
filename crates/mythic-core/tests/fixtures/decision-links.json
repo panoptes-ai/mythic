@@ -1,0 +1,293 @@
+[
+  {
+    "adoption": {
+      "actor": "urn:uuid:00000000-0000-4000-8000-000000000092",
+      "basis": "explicit-adoption",
+      "reference": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000051",
+        "revision": 1
+      }
+    },
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000031",
+    "kind": "decision",
+    "lifecycle": "accepted",
+    "observed_at": "2026-12-02T12:00:00Z",
+    "revision": 2,
+    "schema_version": 0,
+    "sources": [
+      {
+        "content_id": "sha256:f177ed0986592a8cc0777fc77245c1454128ebd731fd79097abe3e13e575ec1b",
+        "reference": "urn:uuid:00000000-0000-4000-8000-000000000051#r1"
+      }
+    ],
+    "text": "Keep the first deadline"
+  },
+  {
+    "adoption": {
+      "actor": "urn:uuid:00000000-0000-4000-8000-000000000093",
+      "basis": "delegated-authority",
+      "delegation": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000052",
+        "revision": 1
+      },
+      "reference": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000056",
+        "revision": 1
+      }
+    },
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000032",
+    "kind": "decision",
+    "lifecycle": "accepted",
+    "observed_at": "2026-12-02T12:00:00Z",
+    "revision": 2,
+    "schema_version": 0,
+    "sources": [
+      {
+        "content_id": "sha256:36665f7114f6722873624506bd332cfacd7988fda2c70c6e3250f29891acf888",
+        "reference": "urn:uuid:00000000-0000-4000-8000-000000000054#r1"
+      }
+    ],
+    "text": "Store deadlines in UTC"
+  },
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000007",
+    "kind": "decision",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "revision": 1,
+    "schema_version": 0,
+    "sources": [],
+    "text": "Expire undelivered jobs after one day"
+  },
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000033",
+    "kind": "decision",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-02T12:00:00Z",
+    "revision": 1,
+    "schema_version": 0,
+    "sources": [
+      {
+        "content_id": "sha256:0de5ca8f4579598fd1bbb00676d89c06368ebdd0d85499385ef705ea653b2b4c",
+        "reference": "urn:uuid:00000000-0000-4000-8000-000000000055#r1"
+      }
+    ],
+    "text": "Wait seven days before expiry"
+  },
+  {
+    "adoption": {
+      "actor": "urn:uuid:00000000-0000-4000-8000-000000000092",
+      "basis": "explicit-adoption",
+      "reference": {
+        "id": "urn:uuid:00000000-0000-4000-8000-000000000053",
+        "revision": 1
+      }
+    },
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000034",
+    "kind": "decision",
+    "lifecycle": "superseded",
+    "observed_at": "2026-12-02T12:00:00Z",
+    "revision": 3,
+    "schema_version": 0,
+    "sources": [
+      {
+        "content_id": "sha256:b7606e121b5236c846f2616f494f8460357fb8b00471907602bb0c0db5b8fe0b",
+        "reference": "urn:uuid:00000000-0000-4000-8000-000000000053#r1"
+      }
+    ],
+    "superseded_by": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000031",
+      "revision": 2
+    },
+    "text": "Restart the clock on retry"
+  },
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000040",
+    "kind": "change",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-02T12:00:00Z",
+    "revision": 2,
+    "schema_version": 0,
+    "sources": [],
+    "text": "Keep the deadline on retry"
+  },
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000041",
+    "kind": "change",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-02T12:00:00Z",
+    "revision": 1,
+    "schema_version": 0,
+    "sources": [],
+    "text": "Show the deadline in the queue"
+  },
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000042",
+    "kind": "change",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-02T12:00:00Z",
+    "revision": 1,
+    "schema_version": 0,
+    "sources": [],
+    "text": "Rename the queue helper"
+  },
+  {
+    "availability": "unavailable",
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000052",
+    "kind": "evidence",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-02T12:00:00Z",
+    "revision": 1,
+    "schema_version": 0,
+    "sources": [],
+    "text": "External authority evidence",
+    "verification": "unknown"
+  },
+  {
+    "availability": "redacted",
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000056",
+    "kind": "evidence",
+    "lifecycle": "proposed",
+    "observed_at": "2026-12-02T12:00:00Z",
+    "revision": 1,
+    "schema_version": 0,
+    "sources": [],
+    "text": "External authority evidence",
+    "verification": "unknown"
+  },
+  {
+    "classification": "inferred",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000060",
+    "kind": "relationship",
+    "lifecycle": "proposed",
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000040",
+      "revision": 2
+    },
+    "observed_at": "2026-12-02T12:00:00Z",
+    "predicate": "supports",
+    "revision": 1,
+    "schema_version": 0,
+    "sources": [
+      {
+        "content_id": "sha256:f177ed0986592a8cc0777fc77245c1454128ebd731fd79097abe3e13e575ec1b",
+        "reference": "urn:uuid:00000000-0000-4000-8000-000000000051#r1"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000031",
+      "revision": 2
+    },
+    "text": "Agent proposal"
+  },
+  {
+    "classification": "explicit",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000060",
+    "kind": "relationship",
+    "lifecycle": "proposed",
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000040",
+      "revision": 2
+    },
+    "observed_at": "2026-12-02T12:00:00Z",
+    "predicate": "contradicts",
+    "revision": 2,
+    "schema_version": 0,
+    "sources": [
+      {
+        "content_id": "sha256:f177ed0986592a8cc0777fc77245c1454128ebd731fd79097abe3e13e575ec1b",
+        "reference": "urn:uuid:00000000-0000-4000-8000-000000000051#r1"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000031",
+      "revision": 2
+    },
+    "text": "Human correction of agent link 60 · r1. The old retry rule reset the clock."
+  },
+  {
+    "classification": "inferred",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000061",
+    "kind": "relationship",
+    "lifecycle": "proposed",
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000040",
+      "revision": 2
+    },
+    "observed_at": "2026-12-02T12:00:00Z",
+    "predicate": "supports",
+    "revision": 1,
+    "schema_version": 0,
+    "sources": [
+      {
+        "content_id": "sha256:36665f7114f6722873624506bd332cfacd7988fda2c70c6e3250f29891acf888",
+        "reference": "urn:uuid:00000000-0000-4000-8000-000000000054#r1"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000032",
+      "revision": 2
+    },
+    "text": "Agent proposal"
+  },
+  {
+    "classification": "inferred",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000065",
+    "kind": "relationship",
+    "lifecycle": "proposed",
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000041",
+      "revision": 1
+    },
+    "observed_at": "2026-12-02T12:00:00Z",
+    "predicate": "supports",
+    "revision": 1,
+    "schema_version": 0,
+    "sources": [
+      {
+        "content_id": "sha256:f177ed0986592a8cc0777fc77245c1454128ebd731fd79097abe3e13e575ec1b",
+        "reference": "urn:uuid:00000000-0000-4000-8000-000000000051#r1"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000031",
+      "revision": 2
+    },
+    "text": "Agent proposal"
+  },
+  {
+    "classification": "inferred",
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000066",
+    "kind": "relationship",
+    "lifecycle": "proposed",
+    "object": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000041",
+      "revision": 1
+    },
+    "observed_at": "2026-12-02T12:00:00Z",
+    "predicate": "supports",
+    "revision": 1,
+    "schema_version": 0,
+    "sources": [
+      {
+        "content_id": "sha256:36665f7114f6722873624506bd332cfacd7988fda2c70c6e3250f29891acf888",
+        "reference": "urn:uuid:00000000-0000-4000-8000-000000000054#r1"
+      }
+    ],
+    "subject": {
+      "id": "urn:uuid:00000000-0000-4000-8000-000000000032",
+      "revision": 2
+    },
+    "text": "Agent proposal"
+  }
+]
