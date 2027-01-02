@@ -46,7 +46,7 @@
 | CLD-02 | feature | [#40 — CLD-02: Implement the Claude local adapter and conformance evidence](https://github.com/panoptes-ai/mythic/issues/40) | CLD | blocked |
 | MAP-01 | feature | [#41 — MAP-01: Discover project structure with language-independent evidence](https://github.com/panoptes-ai/mythic/issues/41) | MAP | ready |
 | MAP-02 | feature | [#42 — MAP-02: Connect decisions to architecture, changes, and product behavior](https://github.com/panoptes-ai/mythic/issues/42) | MAP | ready |
-| MAP-03 | feature | [#43 — MAP-03: Incrementally reconcile evidence freshness and competing states](https://github.com/panoptes-ai/mythic/issues/43) | MAP | blocked |
+| MAP-03 | feature | [#43 — MAP-03: Incrementally reconcile evidence freshness and competing states](https://github.com/panoptes-ai/mythic/issues/43) | MAP | ready |
 | ACT-01 | feature | [#44 — ACT-01: Author scoped change proposals across abstraction levels](https://github.com/panoptes-ai/mythic/issues/44) | ACT | blocked |
 | ACT-02 | feature | [#45 — ACT-02: Inspect alternatives and preserve subjective judgment](https://github.com/panoptes-ai/mythic/issues/45) | ACT | blocked |
 | ACT-03 | feature | [#46 — ACT-03: Run isolated verification and failure experiments against revisions](https://github.com/panoptes-ai/mythic/issues/46) | ACT | blocked |

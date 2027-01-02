@@ -47,7 +47,7 @@ An open, inspectable history of why and how the product evolved compounds across
 
 ## Agent handoff
 
-**Readiness:** blocked · **Work type:** implementation
+**Readiness:** ready · **Work type:** implementation
 
 Read [the pickup and Ready policy](../agent-handoff.md).
 
@@ -60,11 +60,44 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 - docs/alpha/features/MAP-03.md
 - CONTRIBUTING.md
 - src/README.md
+- docs/development/desktop.md
+- docs/alpha/features/MAP-02.md
+- crates/mythic-events/README.md
+- docs/research/alpha-evaluation/README.md
 
-### Remaining blockers
+### Approved design
 
-- Review invalidation, competing states and gap handling before pickup.
-- A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
+The maintainer [approved revision 3](conductor://workspace?id=6f843dcd-979e-4c4b-bb8b-19ae66c82964&session=209de9f3-4e74-4064-83a5-13212b9e6a35) on 2027-01-02. Conductor artifact `retry-evidence` (`b6b8c5fb-937f-4967-9b51-e60efd9c0d55`), SHA-256 `bb6653cf37b22b1f70eba489b707f7ffd945f1de69ded428fe3eec0fa7dfebbb`. Approval covers the Dispatch comparison. Native verification remains separate.
+
+- From Changes, compare the held integrated revision against one branch at a time. Show the deadline prediction, affected and unchanged records, the alternative branch and the pending count. Keep the selected claim, revision and status visible above the white inspector. Preserve the underlying link, draft, reading position and focus on return.
+- Use aligned 25–26 px desktop rows, a neutral selection with a separate marker and visible keyboard focus. Keep labels and glyphs legible without color. Use `#1B1B1B` for the held line, `oklch(83.7% 0.128 66.29)` for the extended line, `oklch(80.8% 0.114 19.571)` for deletions and `oklch(87.1% 0.15 154.449)` for additions. Pending and stale use orange icons, current uses green.
+- Up and Down select evidence, B switches branches, P pins the exact revision and F6 switches panes. Left and Right fold and unfold independent sections. Preserve text editing and composition. Below 640 logical pixels use one pane with a return action. Give icon buttons accessible names and tooltips on focus and hover.
+- **Try a change** simulates analysis completion, another edit, missing events, no changes, loading, revocation and reset. On denial remove restricted content, pins, derived details and controls from the screen and accessibility tree. **Check access** restores only freshly authorized sample content.
+
+### Owned deliverables
+
+- Declare the GPUI-independent comparison in `crates/mythic-core/src/architecture.rs`. Implement it and its bounded synthetic histories in `crates/mythic-core/src/architecture/freshness.rs` and optional `freshness/` submodules. Test incremental results against an independent full recomputation in `crates/mythic-core/tests/freshness.rs`.
+- Exercise the same comparison with RUN-04 in `crates/mythic-events/tests/freshness.rs` using the existing core dev-dependency. Leave the journal, fixtures, manifests and stream tests unchanged.
+- Extend `crates/mythic-desktop/src/host/architecture/links.rs` and its `links/` modules. Test in place or in `crates/mythic-desktop/tests/freshness.rs`. Record AC-01 through AC-06, revisions, workloads and platform limits in `docs/development/desktop.md`.
+
+### Startup steps
+
+- After the reviewed scope lands on main and issue #43 and Project status match, claim MAP-03 on current main. Record HEAD and compare the prerequisite trees with planning baseline `c58aeba5c55f6efe38dc0aba575345b3da4bdde2`. Resolve drift before edits.
+- Start with `architecture::links::Sample::current`, `Links::inspection` and `inspection::Inspection::advance` in core. Trace `Trace::key` and `Trace::render` in the desktop. Preserve the held target independently of branch progress. Track dependencies by exact source and claim revisions, including corrections. Invalidate only affected dependents. Recheck the branch, source, inspection generation and access after waits and before publishing.
+- Read `Snapshot::point` in `crates/mythic-events/src/view.rs` and the held inspection test in `tests/stream.rs`. A lifecycle event alone says nothing about a source edit, test or deployment. Pair verified points with explicit synthetic facts by full identity. Recover skipped cursors in order. Keep an unverifiable suffix unknown. Bound memory and concurrent work, coalesce only derived updates and surface overflow. Keep blocking work off the UI thread.
+
+### Behavior examples
+
+- Hold `main r2`. With a one-hour limit and a 09:45 retry, the 09:00 job would expire at 10:00. Working `retry r4` suggests 10:45. Show pending analysis and the stale passing test from `retry r3`. Finishing analysis leaves the test stale. The decision 31 r2, proposal 33 r1 and observed transfer 28 r1 stay current in their own contexts.
+- Switch to `keep-time r3`. Its 10:00 test applies only there. Return to `retry`, edit to r5 and deliver the r4 analysis last. Reject it even after navigating away and back. Preserve both branch histories in either delivery order. Event 7 proves only a transfer.
+- Retry an exact event without duplicating work. Reject a divergent copy in either order. Replay a skipped cursor from the verified prefix. If history is missing, retain the held point, show incomplete history and require verified replay to recover. Revoke access during refresh and reject late results.
+
+### Verification commands and procedures
+
+- In Bash or Zsh run `git rev-parse HEAD:crates/{mythic-core,mythic-desktop,mythic-events}` and match the three trees below. Run both prerequisite test commands before editing.
+- After implementation require exit 0 from `cargo fmt --all -- --check`, `cargo check --workspace --locked --all-targets`, `cargo clippy --workspace --locked --all-targets -- -D warnings`, `cargo build --workspace --locked`, `cargo test --workspace --locked` and `cargo test --manifest-path crates/mythic-events/Cargo.toml --locked --test stream --test freshness`. Compare incremental results after each prefix against full recomputation. Exercise parallel histories, conflicts, delayed results, cancellation, capacity, denial and recovery deterministically.
+- Run `cargo run --release --locked -p mythic-desktop -- --architecture` on macOS Metal, Linux X11 and Wayland. From Dispatch expiry open Changes and compare the examples. Check focus, keyboard shortcuts, screen reader output, Unicode and IME drafts on return, both layouts and 1× and 2× scaling. Verify the no-flag cancellation replay separately.
+- For AC-06 repeat identical RUN-04 bursts with and without comparison in release mode on the same machine. Record completions per second, queue depth, event rate and RSS each second for ten minutes after warmup. Capture at least 1,000 input and frame samples under load. Compare with the [provisional UX-01 budgets](../../research/alpha-evaluation/README.md#predeclared-provisional-budgets). Report stalls, gaps and unmeasured targets explicitly. A sample replay cannot establish live provider throughput.
 
 ### Prerequisite artifacts
 
@@ -73,12 +106,13 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Decision authority
 
-Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.
+Use the fixed Dispatch sample and window-local comparison only. Choose internal types, indexes and bounded refresh scheduling. Use the existing RUN-04 fake adapter in disposable tests. No new dependencies, project access, persistent storage, provider calls, changes to execution or authority, portable schema changes or edits to predecessor contracts. A comparison cannot adopt a decision or merge a branch.
 
 ### Completion and downstream handoff
 
 Supply an AC-to-evidence table, exact commit and command results, changed contracts, failure evidence, and downstream handoff updates. Never claim a platform check passed without executing it. Before completion, update each listed direct successor with accepted output links, changed interfaces, and remaining blockers; do not auto-promote it.
 
+Reserve `handoffs` before updating all five successors with accepted revisions, fixtures and remaining blockers. Give ACT-03 the stale verification cases, CFG-03 the held evidence and gaps, REL-01 the workload and measurements, ACT-04 the conflict and late-result rules and ACT-06 the separate branch identities. Keep each successor blocked pending its own review.
 
 Direct successors: ACT-03, CFG-03, REL-01, ACT-04, ACT-06
 
