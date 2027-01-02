@@ -294,6 +294,33 @@
       ],
       "paths": ["crates/mythic-inventory/"]
     },
+    "MAP-02": {
+      "issue": 42,
+      "writes": ["code/desktop-foundation/inspection"],
+      "reads": ["code/decision-capture", "code/audit", "research/interaction-decision", "research/interaction-concepts", "research/change-walkthrough", "product/evaluation", "code/revocation", "code/source-analysis", "contract/semantic-relationships", "code/provider-context", "code/credentials", "contract/authority", "code/project-inventory", "code/source-observation", "code/repository-storage", "code/portable-inspection", "contract/portable-format", "contract/execution"],
+      "checks": [
+        ["cargo", "fmt", "--all", "--", "--check"],
+        ["cargo", "check", "--workspace", "--locked", "--all-targets"],
+        ["cargo", "clippy", "--workspace", "--locked", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "build", "--workspace", "--locked"],
+        ["cargo", "test", "--workspace", "--locked"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-relationships/Cargo.toml", "--locked", "--test", "relationships"],
+        ["cargo", "test", "--manifest-path", "crates/mythic-decisions/Cargo.toml", "--locked", "--test", "capture"],
+        ["cargo", "run", "--manifest-path", "tools/mythic-inspect/Cargo.toml", "--locked", "--", "inspect", "--json", "crates/mythic-core/tests/fixtures/decision-links.json"]
+      ],
+      "paths": [
+        "crates/mythic-core/Cargo.toml",
+        "crates/mythic-core/src/architecture.rs",
+        "crates/mythic-core/src/architecture/",
+        "crates/mythic-core/tests/decision_links.rs",
+        "crates/mythic-core/tests/fixtures/decision-links.json",
+        "crates/mythic-desktop/src/host/architecture.rs",
+        "crates/mythic-desktop/src/host/architecture/",
+        "crates/mythic-desktop/tests/decision_links.rs",
+        "Cargo.lock",
+        "docs/development/desktop.md"
+      ]
+    },
     "MAP-04": {
       "issue": 56,
       "writes": ["code/decision-capture"],
@@ -385,7 +412,6 @@
   "backlog_issues": {
     "CDX-02": 38,
     "CLD-02": 40,
-    "MAP-02": 42,
     "MAP-03": 43,
     "ACT-01": 44,
     "ACT-02": 45,

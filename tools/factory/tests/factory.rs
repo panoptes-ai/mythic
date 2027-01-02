@@ -426,6 +426,34 @@ fn architecture_inspection_cannot_edit_its_evidence_or_the_cancellation_replay()
 }
 
 #[test]
+fn decision_links_can_extend_dispatch_without_rewriting_its_sources() {
+    let (policy, _) = fixtures();
+    let links = &policy.features["MAP-02"];
+    assert_eq!(links.issue, 42);
+    let paths = &links.scope.paths;
+    for path in [
+        "crates/mythic-core/src/architecture/links.rs",
+        "crates/mythic-core/tests/fixtures/decision-links.json",
+        "crates/mythic-desktop/src/host/architecture/inspector.rs",
+    ] {
+        assert!(permits(path, paths), "{path}");
+    }
+    for path in [
+        "crates/mythic-decisions/tests/history.json",
+        "crates/mythic-relationships/fixtures/records.json",
+        "crates/mythic-audit/src/lib.rs",
+        "crates/mythic-core/tests/fixtures/other.json",
+        "crates/mythic-core/src/replay.rs",
+        "crates/mythic-desktop/src/host.rs",
+        "crates/mythic-desktop/src/host/architecture_other.rs",
+        "tools/mythic-inspect/src/main.rs",
+        "docs/alpha/roadmap.json",
+    ] {
+        assert!(!permits(path, paths), "{path}");
+    }
+}
+
+#[test]
 fn ready_markers_cannot_override_unresolved_input_blockers() {
     let (policy, mut features) = fixtures();
     let mut rows = project_rows(&policy);
@@ -494,6 +522,12 @@ fn downstream_scopes_exclude_writers_of_direct_and_transitive_inputs() {
         ("RUN-04", "DSK-03"),
         ("RUN-04", "RUN-06"),
         ("RUN-05", "RUN-02"),
+        ("MAP-02", "MAP-01"),
+        ("MAP-02", "SEC-03"),
+        ("MAP-02", "MAP-04"),
+        ("MAP-02", "MAP-05"),
+        ("MAP-02", "MAP-07"),
+        ("MAP-02", "MAP-08"),
         ("MAP-05", "MAP-01"),
         ("MAP-07", "MAP-01"),
         ("MAP-07", "MAP-05"),
@@ -1326,6 +1360,8 @@ case "$1:$2" in
           *"project=proj -f field=status -f item=item-22 -f option=ready") item=22; cp "$file.restoring-desktop" "$file" ;;
           *"project=proj -f field=status -f item=item-23 -f option=backlog") item=23; cp "$file.blocking-input" "$file" ;;
           *"project=proj -f field=status -f item=item-23 -f option=ready") item=23; cp "$file.restoring-input" "$file" ;;
+          *"project=proj -f field=status -f item=item-42 -f option=backlog") item=42; cp "$file.blocking-links" "$file" ;;
+          *"project=proj -f field=status -f item=item-42 -f option=ready") item=42; cp "$file.restoring-links" "$file" ;;
           *"project=proj -f field=status -f item=item-66 -f option=backlog") item=66; cp "$file.blocking-map" "$file" ;;
           *"project=proj -f field=status -f item=item-66 -f option=ready") item=66; cp "$file.restoring-map" "$file" ;;
           *"project=proj -f field=status -f item=item-36 -f option=backlog") item=36; cp "$file.blocking-events" "$file" ;;
@@ -1442,10 +1478,10 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
             .collect::<Vec<_>>(),
         [
             "CDX-01", "CLD-01", "DSK-01", "DSK-02", "DSK-03", "FMT-01", "FMT-02", "FMT-03",
-            "FMT-04", "GIT-01", "GIT-02", "GIT-03", "MAP-01", "MAP-04", "MAP-05", "MAP-07",
-            "MAP-08", "RUN-01", "RUN-02", "RUN-03", "RUN-04", "RUN-05", "RUN-06", "SEC-01",
-            "SEC-02", "SEC-03", "SEC-04", "SEC-05", "SEC-06", "UX-01", "UX-02", "UX-03", "UX-05",
-            "UX-06", "UX-08"
+            "FMT-04", "GIT-01", "GIT-02", "GIT-03", "MAP-01", "MAP-02", "MAP-04", "MAP-05",
+            "MAP-07", "MAP-08", "RUN-01", "RUN-02", "RUN-03", "RUN-04", "RUN-05", "RUN-06",
+            "SEC-01", "SEC-02", "SEC-03", "SEC-04", "SEC-05", "SEC-06", "UX-01", "UX-02", "UX-03",
+            "UX-05", "UX-06", "UX-08"
         ]
     );
     // Give the fake Project the expected starting state for all mapped issues.
@@ -1455,24 +1491,42 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
         ("ready", "Ready", &[][..]),
         ("blocking-desktop", "Ready", &[22]),
         ("blocking-input", "Ready", &[22, 23]),
-        ("blocking-map", "Ready", &[22, 23, 66]),
-        ("blocking-events", "Ready", &[22, 23, 36, 66]),
-        ("claiming", "In progress", &[22, 23, 36, 66]),
-        ("blocking-concepts", "In progress", &[19, 22, 23, 36, 66]),
-        ("blocking-guided", "In progress", &[19, 22, 23, 36, 66, 112]),
+        ("blocking-links", "Ready", &[22, 23, 42]),
+        ("blocking-map", "Ready", &[22, 23, 42, 66]),
+        ("blocking-events", "Ready", &[22, 23, 36, 42, 66]),
+        ("claiming", "In progress", &[22, 23, 36, 42, 66]),
+        (
+            "blocking-concepts",
+            "In progress",
+            &[19, 22, 23, 36, 42, 66],
+        ),
+        (
+            "blocking-guided",
+            "In progress",
+            &[19, 22, 23, 36, 42, 66, 112],
+        ),
         (
             "blocking-walkthrough",
             "In progress",
-            &[19, 22, 23, 36, 66, 112, 113],
+            &[19, 22, 23, 36, 42, 66, 112, 113],
         ),
-        ("busy", "In progress", &[19, 22, 23, 36, 66, 112, 113, 118]),
+        (
+            "busy",
+            "In progress",
+            &[19, 22, 23, 36, 42, 66, 112, 113, 118],
+        ),
         (
             "restoring-desktop",
             "In progress",
-            &[19, 23, 36, 66, 112, 113, 118],
+            &[19, 23, 36, 42, 66, 112, 113, 118],
         ),
         (
             "restoring-input",
+            "In progress",
+            &[19, 36, 42, 66, 112, 113, 118],
+        ),
+        (
+            "restoring-links",
             "In progress",
             &[19, 36, 66, 112, 113, 118],
         ),
@@ -1555,6 +1609,7 @@ fn cli_claim_heartbeat_release_uses_pinned_policy_and_shared_ledger() -> Result<
         json!([
             {"issue":22,"from":"Backlog","to":"Ready"},
             {"issue":23,"from":"Backlog","to":"Ready"},
+            {"issue":42,"from":"Backlog","to":"Ready"},
             {"issue":66,"from":"Backlog","to":"Ready"},
             {"issue":36,"from":"Backlog","to":"Ready"},
             {"issue":18,"from":"In progress","to":"Ready"},

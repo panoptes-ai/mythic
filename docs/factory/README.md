@@ -66,6 +66,15 @@ corrections and pins. It grants no access to a user repository or provider.
 Check the native desktop separately and reserve `handoffs` before updating
 MAP-02, MAP-06 and REL-03.
 
+[MAP-02](../alpha/features/MAP-02.md) reserves the same inspector for
+decision links. Its inputs include the decision and audit libraries.
+Keep the Dispatch fixture separate from the MAP-04 sample history.
+The policy checks the synthetic export with the existing v0 inspector.
+A valid export alone cannot establish adoption or prove observed behavior.
+The [approved design](../alpha/features/MAP-02.md#approved-design) covers
+window-local corrections only. Reserve `handoffs` separately for MAP-03
+and ACT-01.
+
 ## Execution contract scope
 
 FMT-02 / [#25](https://github.com/panoptes-ai/mythic/issues/25) owns only
