@@ -39,6 +39,9 @@ impl State {
             tiny: width < 550.,
             height: w.viewport_size().height.into(),
         };
+        if let Some(trace) = self.trace() {
+            return trace.render(&ui, root, w);
+        }
         let panes = row()
             .flex_1()
             .min_h_0()
@@ -111,6 +114,11 @@ impl<'a> Ui<'a> {
         let name = name.into();
         let dialog = self.a.dialog;
         let inspected = self.a.map.inspection();
+        let cmd = cmd.into();
+        // Keep the last route generation even on return to the same
+        // architecture record, so delayed map clicks cannot cross the visit.
+        let link_view = self.a.links.as_ref().map(|trace| trace.links.inspection());
+        let neutral = self.a.trace().is_some() || matches!(cmd, Some(Cmd::Decisions));
         let base = row()
             .id(id)
             .role(Role::Button)
@@ -123,7 +131,7 @@ impl<'a> Ui<'a> {
             .h(px(27.))
             .justify_center()
             .whitespace_nowrap();
-        let Some(cmd) = cmd.into() else {
+        let Some(cmd) = cmd else {
             return base
                 .aria_label(format!("{name}, unavailable"))
                 .text_color(self.v.secondary())
@@ -158,18 +166,29 @@ impl<'a> Ui<'a> {
             .focusable()
             .tab_stop(true)
             .cursor_pointer()
-            .hover(|d| d.bg(rgb(0xe3e7f0)).text_color(rgb(TEXT)))
-            .active(|d| d.bg(rgb(0xd5dff6)))
-            .focus_visible(|d| {
+            .hover(move |d| {
+                d.bg(rgb(if neutral { HOVER } else { 0xe3e7f0 }))
+                    .text_color(rgb(TEXT))
+            })
+            .active(move |d| d.bg(rgb(if neutral { SELECTED } else { 0xd5dff6 })))
+            .focus_visible(move |d| {
+                if neutral {
+                    return d.border_color(rgb(TEXT));
+                }
                 d.border_color(rgb(BLUE))
                     .bg(rgb(0xe1eaff))
                     .text_color(rgb(TEXT))
             })
             .on_click(self.cx.listener(move |v, _, w, cx| {
-                if v.architecture
-                    .as_ref()
-                    .is_some_and(|a| a.dialog == dialog && a.map.is_current(&inspected))
-                {
+                if v.architecture.as_ref().is_some_and(|a| {
+                    a.dialog == dialog
+                        && a.map.is_current(&inspected)
+                        && match (&a.links, &link_view) {
+                            (Some(trace), Some(token)) => trace.links.is_current(token),
+                            (None, None) => true,
+                            _ => false,
+                        }
+                }) {
                     v.command(cmd, w, cx)
                 }
             }))

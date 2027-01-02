@@ -317,6 +317,23 @@ impl Ui<'_> {
             .overflow_y_scroll()
             .track_scroll(&a.inspector)
             .child(content.summary(i))
+            .when(i == Item::Expiry, |d| {
+                d.child(
+                    content
+                        .button(
+                            "decision-links",
+                            "Why keep the first deadline?",
+                            (!map.checking()).then_some(Cmd::Decisions),
+                        )
+                        .track_focus(&a.decisions)
+                        .justify_start()
+                        .mx(px(8.))
+                        .mb(px(8.))
+                        .child(symbol(Icon::Branch))
+                        .child(bold("Why keep the first deadline?").flex_1())
+                        .child(symbol(Icon::Next)),
+                )
+            })
             .child(
                 folder()
                     .child(content.section(title, a.evidence, Cmd::Evidence))

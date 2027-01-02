@@ -2733,9 +2733,9 @@
         "prerequisite_artifacts": [
           {
             "feature": "MAP-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:9de7b7e1f0390281a3b502272752a19ea2c9ad88",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/9de7b7e1f0390281a3b502272752a19ea2c9ad88"
           },
           {
             "feature": "RUN-04",
@@ -2745,7 +2745,7 @@
           }
         ],
         "blockers": [
-          "MAP-02 remains pending. Review invalidation, competing states and gap handling before pickup.",
+          "Review invalidation, competing states and gap handling before pickup.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -2829,9 +2829,9 @@
           },
           {
             "feature": "MAP-02",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:9de7b7e1f0390281a3b502272752a19ea2c9ad88",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/9de7b7e1f0390281a3b502272752a19ea2c9ad88"
           },
           {
             "feature": "RUN-02",
@@ -2841,7 +2841,7 @@
           }
         ],
         "blockers": [
-          "MAP-02 remains pending. Review proposal identity, interaction and stale input handling before opening a factory scope.",
+          "Review proposal identity, interaction and stale input handling before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",

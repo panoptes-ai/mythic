@@ -1,5 +1,74 @@
 # Native desktop
 
+## Why keep the first deadline? (MAP-02)
+
+Refs #42. Run `cargo run --release --locked -p mythic-desktop -- --architecture`.
+In Dispatch, choose **When do jobs expire?** and **Why keep the first deadline?**
+For keyboard access use Cmd-K or Ctrl-K, search for `29 r1`, press Enter and
+Tab to the deadline question. The [approved revision 5](../alpha/features/MAP-02.md#approved-design)
+opens on the seven-day suggestion. The original map and cancellation replay
+remain the two startup views.
+
+- Use Up and Down to compare decisions. Left and Right fold and unfold the
+  focused disclosure. F6 switches panes. Below 640 logical pixels, **Back to
+  change** returns to the list. Option/Alt and Left or Right revisit a link.
+  **Architecture** returns to the expiry inspector.
+- P pins the exact decision and its route. E starts an inline correction.
+  Choose a different relationship, give a reason and press Cmd-Enter or
+  Ctrl-Enter in the editor. Escape cancels. Undo keeps the correction and
+  its reason in **Link history**. This window holds eight edits including
+  undone edits, 500 UTF-16 units per reason and 48 navigation steps.
+- Use **Try a change** to inspect an unexplained rename, reload the sample
+  or revoke access. **Check access** simulates fresh access to this bundled
+  example only. Closing the window discards edits, drafts and pins.
+
+### MAP-02 verification
+
+Base `9f137365fcf88e1b28be68362dbf18f0b556e415`, core tree
+`9de7b7e1f0390281a3b502272752a19ea2c9ad88`, desktop tree
+`99acb91ed6abf895d89bbd7e767403bfa6df3c16`. Rust 1.100.1.
+[Links](../../crates/mythic-core/src/architecture/links.rs) models one fixed
+Dispatch dataset. Each key denotes one revision within that dataset.
+[Desktop navigation](../../crates/mythic-desktop/src/host/architecture/links.rs)
+uses a fresh inspection for each visit. Claims about adoption provide no
+authority to act. The app has no new project reads, persistence, provider,
+execution or export path.
+
+| Criterion | Observed evidence |
+| --- | --- |
+| AC-01 | From change 40 r2, decision 31 r2 opens 40 r2 and 41 r1. X11 back and forward preserved the decision and pin. Escape from the list restored focus to the question on 29 r1. |
+| AC-02 | X11 saved a correction to 63 r1. Undo restored Related and retained the agent source, revision 2, reason and Undone marker. Reload retained edits. Restart cleared them. |
+| AC-03 | The fixture preserves explicit adoption on 31 r2, timestamp delegation on 32 r2 referencing grant 52 r1, and proposed 7 r1 and 33 r1. Missing, redacted and unavailable evidence remains unresolved. |
+| AC-04 | Change 42 r1 showed Rationale unknown. Tests reject pinning or correcting a nonexistent link. |
+| AC-05 | Both durations remained proposed in either visit order. Decision 34 r3 remains superseded by 31 r2. Conflicting copies of one revision block the test projection in either order. |
+| AC-06 | Review 12 r1 supports policy 29 r1 and responsibility 25 r1. The header link 27 r1 concerns location. Event 7 supports one transfer at 28 r1. The 10:00 versus 10:45 example is untested intent. Denial removed excerpts, draft, pins and controls from the X11 accessibility tree. Late results and replay failed in tests. |
+| AC-07 | Original and corrected records 60 r1 and 60 r2 retain exact endpoints and sources. Correcting a link to 33 r1 leaves it proposed. The screen rejects an unapproved batch in full. |
+
+The [test-only projection](../../crates/mythic-core/tests/decision_links.rs)
+screens all canonical bytes against the [synthetic v0 fixture](../../crates/mythic-core/tests/fixtures/decision-links.json).
+Only literal Supports and Contradicts claims are portable. Related stays
+local. The standalone inspector reported 15 valid records, unknown references
+51 r1 and 53 r1, unavailable 52 r1 and redacted 56 r1. Run the
+[verification commands](../alpha/features/MAP-02.md#verification-commands-and-procedures).
+
+- macOS 27.3.1 arm64 passed formatting, locked workspace checks, Clippy with
+  warnings denied, builds and 47 debug and release tests. The five standalone
+  prerequisite suites passed 24 inventory, 15 audit, 16 capture, 23 relationship
+  and 22 analysis cases. Both Mac modes launched during development. Mac
+  accessibility actions reached the seven-day proposal through Relay.
+- Linux arm64 passed 47 release tests. Graphical checks used Debian 13,
+  Mesa 25.0.7, Xvfb and nested Weston 14.0.2. Both backends exercised 1×
+  and 2×, search, focus switching and correction controls. X11 also covered
+  the single pane, Tab, arrow keys, AT-SPI actions, Unicode paste and Fcitx5
+  with Anthy converting `toukyou` to 東京. The saved text survived navigation,
+  undo and access recovery. Ctrl-Enter from the list left the draft intact.
+  The default replay still opened line 376 and recorded output on X11.
+- Debian 12 with Mesa 22.3.6 showed a blank window. The IBus X11 bridge
+  exited during composition on Debian 13. Repeat on physical Linux graphics,
+  with a Wayland IME, and with working screen readers. Full Mac keyboard,
+  scaling, composition and VoiceOver checks remain open. Accessibility
+  tree inspection alone cannot confirm spoken feedback.
+
 ## Where do jobs wait? (MAP-08)
 
 Refs #66. Run `cargo run --release --locked -p mythic-desktop -- --architecture`

@@ -6,6 +6,7 @@
 mod dialogs;
 mod inspector;
 mod items;
+mod links;
 mod view;
 
 use super::*;
@@ -29,6 +30,8 @@ enum Dialog {
 
 #[derive(Clone, Copy)]
 enum Cmd {
+    Decisions,
+    Link(links::Act),
     Show(Item),
     Travel(bool),
     Map,
@@ -58,6 +61,8 @@ struct Position {
 
 pub(super) struct State {
     map: Map<Position>,
+    links: Option<Box<links::Trace>>,
+    decisions: FocusHandle,
     pub(super) detail: bool,
     expanded: bool,
     evidence: bool,
@@ -89,6 +94,8 @@ impl State {
             .collect();
         Self {
             answers,
+            links: None,
+            decisions: cx.focus_handle().tab_stop(true),
             opened: map.inspection(),
             map,
             detail: false,
@@ -118,7 +125,9 @@ impl State {
         w: &mut Window,
         cx: &mut Context<FoundationView>,
     ) {
-        let focus = if self.dialog.is_some() {
+        let focus = if let Some(trace) = self.trace() {
+            trace.fallback(w)
+        } else if self.dialog.is_some() {
             &view.dismiss
         } else if self.detail {
             &view.inspector
@@ -130,6 +139,7 @@ impl State {
 
     pub(super) fn input_limit(&self) -> usize {
         match self.dialog {
+            _ if self.trace().is_some() => model::NOTE_LIMIT,
             Some(Dialog::Rename) => model::NAME_LIMIT,
             Some(Dialog::Suggest) => model::NOTE_LIMIT,
             _ => field::SEARCH_LIMIT,
@@ -249,6 +259,13 @@ impl FoundationView {
         w: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        if let Some(trace) = self.architecture.as_deref().and_then(State::trace) {
+            if let Some(act) = trace.key(event, self, w, cx) {
+                cx.stop_propagation();
+                self.link_action(act, w, cx);
+            }
+            return;
+        }
         let Some(a) = self.architecture.as_deref_mut() else {
             return;
         };
@@ -359,6 +376,13 @@ impl FoundationView {
         let Some(a) = self.architecture.as_deref_mut() else {
             return;
         };
+        if let Cmd::Link(act) = cmd {
+            self.link_action(act, w, cx);
+            return;
+        }
+        if a.trace().is_some() {
+            return;
+        }
         let selected = a.map.selected();
         let narrow = w.viewport_size().width <= px(760.);
         let in_inspector = self.inspector.contains_focused(w, cx);
@@ -487,6 +511,13 @@ impl FoundationView {
             None
         });
         match cmd {
+            Cmd::Decisions if selected == Item::Expiry && !a.map.checking() => {
+                let trace = a
+                    .links
+                    .get_or_insert_with(|| Box::new(links::Trace::new(cx)));
+                trace.enter(w, cx);
+                trace.resume(&mut self.field, &mut self.panel, &mut self.input, cx);
+            }
             Cmd::Show(item) => {
                 if a.map.visit(item, position) {
                     a.expanded = false;
