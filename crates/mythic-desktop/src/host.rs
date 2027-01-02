@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms under AGPL-3.0 Section 7 apply; see TRADEMARKS.md at the root of this repository.
 
+mod architecture;
 mod editor;
 mod field;
 mod icons;
@@ -102,6 +103,7 @@ enum Action {
 }
 
 struct FoundationView {
+    architecture: Option<Box<architecture::State>>,
     focus: FocusHandle,
     input: FocusHandle,
     code: FocusHandle,
@@ -141,18 +143,29 @@ impl FoundationView {
         let mut size = window.viewport_size();
         let bounds = cx.observe_window_bounds(window, move |view, w, cx| {
             if size != w.viewport_size() {
-                view.split.resized(size.width, w.viewport_size().width);
+                if let Some(map) = &mut view.architecture {
+                    if size.width > px(760.) && w.viewport_size().width <= px(760.) {
+                        map.detail = view.inspector.contains_focused(w, cx);
+                    }
+                } else {
+                    view.split.resized(size.width, w.viewport_size().width);
+                    view.reveal(w);
+                }
                 size = w.viewport_size();
-                view.reveal(w);
                 cx.notify();
             }
         });
         let mut view = Self {
+            architecture: (std::env::args_os().nth(1).as_deref()
+                == Some(std::ffi::OsStr::new("--architecture")))
+            .then(|| Box::new(architecture::State::new(cx))),
             _bounds: bounds,
             // A breakpoint can remove the focused control. Keep shortcuts
             // reachable without letting focus escape an open dialog.
             _restore_focus: cx.on_focus_lost(window, |view, w, cx| {
-                if view.panel.is_some() {
+                if let Some(map) = &view.architecture {
+                    map.restore(view, w, cx);
+                } else if view.panel.is_some() {
                     view.dismiss.focus(w, cx);
                 } else {
                     view.code.focus(w, cx);
@@ -189,7 +202,9 @@ impl FoundationView {
             original: false,
             workload: workload::Workload::start(window, cx),
         };
-        view.reveal(window);
+        if view.architecture.is_none() {
+            view.reveal(window);
+        }
         view
     }
 
@@ -451,6 +466,10 @@ impl FoundationView {
                 return;
             }
         }
+        if self.architecture.is_some() {
+            self.architecture_key(event, w, cx);
+            return;
+        }
         let layout = Layout::new(&self.split, w);
         let command = k.modifiers.platform || k.modifiers.control;
         let typed = k.key_char.as_deref().unwrap_or(key);
@@ -642,7 +661,6 @@ impl Render for FoundationView {
         if let Some(run) = &mut self.workload {
             run.on_render(cx);
         }
-        let layout = Layout::new(&self.split, window);
         let mut root = column()
             .id("inspection")
             .role(Role::Application)
@@ -658,6 +676,10 @@ impl Render for FoundationView {
             .text_color(rgb(if self.high_contrast { 0 } else { TEXT }))
             .text_size(px(12.))
             .line_height(px(18.));
+        if let Some(map) = &self.architecture {
+            return map.render(self, root, window, cx);
+        }
+        let layout = Layout::new(&self.split, window);
         root = root.child(self.workspace(layout, cx).id("workspace").when(
             self.panel.is_some(),
             |d| {

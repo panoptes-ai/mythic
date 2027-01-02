@@ -1,5 +1,83 @@
 # Native desktop
 
+## Where do jobs wait? (MAP-08)
+
+Refs #66. Run `cargo run --release --locked -p mythic-desktop -- --architecture`
+to explore Dispatch. With no flag, Mythic still opens the cancellation replay.
+The [approved design and scope](../alpha/features/MAP-08.md#approved-design)
+cover the sample only. Nothing opens a project, contacts an agent or changes
+an execution permission. Closing the window discards your list and suggestions.
+
+1. Follow **Gateway** to **Relay** and **Dispatch**. Return to **Spool**.
+   Expand **review.txt**, then open **Why Gateway came up**. The include
+   links two files. **Gateway sent a job** shows one synthetic transfer.
+   Neither tells you where jobs wait. The reviewer supplies that answer.
+2. Pin versions 23 r1 and 25 r1. **Pin items** edits the list together.
+   Escape cancels. **Rename** is optional. Pins point to exact versions
+   and carry no claim about the architecture.
+3. On Spool, choose **Suggest edit**, select Relay and give a reason.
+   **Save suggestion** lets you inspect it. **Use this answer** asks for
+   confirmation. Cancel, then confirm. **Try a change** can add a competing
+   suggestion or restore the original files without replacing your choice.
+   **Undo** returns to the previous answer and keeps your note.
+4. With 23 r1 open, simulate renaming `north/queue.h`. The original path
+   stays unresolved. The saved copy comes from the original input, never
+   from `north/jobs.h`. Remove code access to hide both excerpts, including
+   historical copies. Restore access to see them again.
+
+Press Cmd-K on macOS or Ctrl-K on Linux. Try `queue.h`, `event 7` or `23 r1`.
+Use arrows to compare answers, F6 to switch panes, Option/Alt with Left or
+Right for history, and Escape to close a dialog or return to the map.
+At 760 logical pixels or less, the map and inspector share one pane.
+**Keyboard shortcuts** also offers high contrast. The window keeps up to
+60 navigation steps and eight suggestions. The field limits are 100 UTF-16
+units for search, 48 for the list name and 500 for each note.
+
+### MAP-08 verification
+
+Tested from `ac2355c6cfa0d42d47bba173fb2a2a5ee20cf41e` with Rust 1.100.1.
+The tested Git trees are `0a2ace6c6de5b68a59d85beb61b5e1d5719720a0`
+for core and `75c600ece919c7cde4b17905861909723afab4f2` for desktop.
+Formatting, locked workspace checks, Clippy with warnings denied, builds,
+tests and the factory quality runner passed on macOS. Both macOS and Linux
+passed 36 release workspace tests and the locked relationship (23) and
+analysis (22) suites. The only new direct dependency is the already locked
+test-only SHA-2 implementation.
+
+The [fixture checks](../../crates/mythic-core/src/architecture/tests.rs)
+pin the exact MAP-05 records, annotations and five evidence inputs. The
+relationship validator has its own Cargo workspace. A separate local test
+used the [MAP-05 capture](../../crates/mythic-relationships/tests/relationships.rs)
+and compared all 11 projected records to `Context::validate` and
+`Checked::assertions` in both current and historical views. Repeat this
+comparison before changing the fixture. The app needs no capture or disk
+access to sample files at runtime.
+
+| Criterion | Evidence and remaining checks |
+| --- | --- |
+| AC-01 | AT-SPI actions followed Gateway → Relay → Dispatch. Search opened 23 r1 and its exact source spans. The navigation test reaches every sample record. |
+| AC-02 | X11 saved a Relay suggestion, canceled confirmation, confirmed it, and restored Spool with Undo. Tests retain the author’s reason, target revision, competitor and replacement. |
+| AC-03 | X11 canceled and saved a batch, renamed pins with Unicode text and selected a complete emoji. File changes kept both pins and flagged the unresolved one. |
+| AC-04 | Adding the simulated suggestion preserved the chosen Relay draft. Tests reject replay, stale confirmations and late restoration after denial. |
+| AC-05 | X11 retained the original path, an explicit warning and the labeled saved copy after rename. |
+| AC-06 | Denial removed both excerpts from the rendered inspector and AT-SPI tree. Restoration returned the original bytes without moving the inspection. |
+| AC-07 | Linux keyboard, focus, accessible names and actions exercised below. Screen-reader announcements and the full Mac keyboard path remain open. |
+| AC-08 | The window-local model has no execution or persistence interface. Restart returned to 25 r1 without pins or drafts. The default replay still opened line 376 and recorded output on X11 and Wayland. |
+
+Linux used Debian 13.8 arm64, Mesa 25.0.7, Xvfb and nested Weston 14.0.2.
+Both backends exercised F6 and search at 1× and 2×. At 1×, accessibility
+actions also toggled high contrast. X11 checks included focus scrolling
+at 375 × 440, the 760-pixel breakpoint and IBus/Anthy conversion of
+`toukyou` to 東京 in search and a saved correction. Orca 48.1 logged the
+preview status, then AT-SPI queries timed out. The adapter also emitted
+signature warnings. Individual spoken names and actions remain unverified.
+Repeat with a working screen reader, a Wayland IME and physical Linux graphics.
+
+On macOS 27.3.1 arm64, both release modes launched. The initial architecture
+window exposed relationship names, revisions and actions to macOS accessibility.
+Automation subsequently lost the window. Verify keyboard exit, focus, scaling,
+high contrast, composition and VoiceOver on a graphical Mac before acceptance.
+
 ## Inspect a cancellation (DSK-02)
 
 Refs #22. Run `cargo run --release -p mythic-desktop --locked` to inspect a

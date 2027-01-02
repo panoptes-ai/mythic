@@ -47,6 +47,12 @@ macro_rules! icons {
 }
 
 icons! {
+    Spool => "M3 6c0-5 18-5 18 0s-18 5-18 0v12c0 5 18 5 18 0V6m-18 6c0 5 18 5 18 0",
+    Gateway => "M17 8V4H3v16h14v-4m-7-4h13m-4-4 4 4-4 4",
+    Apps => "M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z",
+    Code => "m7 6-6 6 6 6m10-12 6 6-6 6M14 2l-4 20",
+    Refresh => "M21 3v6h-6m6 0a9 9 0 0 0-18 3m0 9v-6h6m-6 0a9 9 0 0 0 18-3",
+    Circle => "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Z",
     Left => "M20 12H4m7-7-7 7 7 7",
     Right => "M4 12h16m-7-7 7 7-7 7",
     Next => "m9 6 6 6-6 6",

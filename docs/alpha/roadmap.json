@@ -2637,13 +2637,13 @@
           },
           {
             "feature": "MAP-08",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:75c600ece919c7cde4b17905861909723afab4f2",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/75c600ece919c7cde4b17905861909723afab4f2"
           }
         ],
         "blockers": [
-          "MAP-08 remains pending. Review the links between decisions, architecture and observed behavior before opening a factory scope.",
+          "Review the links between decisions, architecture and observed behavior before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
@@ -3654,9 +3654,9 @@
           },
           {
             "feature": "MAP-08",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:75c600ece919c7cde4b17905861909723afab4f2",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/75c600ece919c7cde4b17905861909723afab4f2"
           },
           {
             "feature": "ACT-07",
@@ -4121,13 +4121,13 @@
           },
           {
             "feature": "MAP-08",
-            "accepted": false,
-            "revision": null,
-            "artifact_url": null
+            "accepted": true,
+            "revision": "git-tree:75c600ece919c7cde4b17905861909723afab4f2",
+            "artifact_url": "https://api.github.com/repos/panoptes-ai/mythic/git/trees/75c600ece919c7cde4b17905861909723afab4f2"
           }
         ],
         "blockers": [
-          "ACT-03 and MAP-08 remain pending. Review opt-in collection, revision correlation and redaction before opening a factory scope.",
+          "ACT-03 remains pending. Review opt-in collection, revision correlation and redaction before opening a factory scope.",
           "A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready."
         ],
         "authority": "Routine implementation choices inside accepted contracts are delegated. Do not invent missing product behavior, widen authority, select a new UX, or redesign predecessor interfaces. Record contract changes and keep dependent work blocked.",
