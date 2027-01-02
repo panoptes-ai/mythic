@@ -4,11 +4,13 @@
 
 //! Window-local route nested in the expiry inspector. The underlying map,
 //! its back stack, scroll handles and selection stay in place.
+mod compare;
 mod inspector;
 mod layout;
 mod menus;
 
 use super::*;
+use compare::{Action, Review};
 use model::links::{
     Adoption, DAY, Decision, Evidence, Link, Links, ProductChange, Relation, Sample, Selection,
     WEEK,
@@ -27,6 +29,9 @@ pub(super) enum Section {
     Architecture,
     Policy,
     Event,
+    ComparisonSource,
+    Impact,
+    ComparisonHistory,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -36,6 +41,8 @@ pub(super) enum Menu {
     Pins,
     Keys,
     Relation,
+    Branches,
+    Replay,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -59,6 +66,7 @@ pub(super) enum Act {
     Revoke,
     Check,
     Tab(bool),
+    Compare(Action),
 }
 
 struct Draft {
@@ -77,6 +85,8 @@ struct Visit {
 
 pub(super) struct Trace {
     active: bool,
+    review: Option<Box<Review>>,
+    compare: FocusHandle,
     pub(super) links: Links,
     back: VecDeque<Visit>,
     forward: Vec<Visit>,
@@ -125,6 +135,8 @@ impl Trace {
         let focus = || cx.focus_handle().tab_stop(true);
         Self {
             active: false,
+            review: None,
+            compare: focus(),
             links: Links::default(),
             back: VecDeque::new(),
             forward: Vec::new(),
@@ -136,6 +148,9 @@ impl Trace {
                 Section::Source,
                 Section::Changes,
                 Section::Architecture,
+                Section::ComparisonSource,
+                Section::Impact,
+                Section::ComparisonHistory,
             ],
             drafts: Vec::new(),
             error: None,
@@ -179,6 +194,9 @@ impl Trace {
         }
         if self.menu.is_some() {
             return &self.picker;
+        }
+        if let Some(review) = self.comparison() {
+            return review.focus(self, w);
         }
         if self.detail && narrow(w) {
             return self.ghost_focus(Act::Pane(false)).unwrap_or(&self.selected);
@@ -297,6 +315,9 @@ impl Trace {
         let key = k.key.as_str();
         self.links.sample()?;
         let inspector = v.inspector.contains_focused(w, cx);
+        if let Some(review) = self.comparison() {
+            return review.key(event, inspector, w);
+        }
         match key {
             "tab" => Some(Act::Tab(k.modifiers.shift)),
             "f6" => Some(Act::Pane(!(inspector || narrow(w) && self.detail))),
@@ -327,7 +348,7 @@ impl FoundationView {
         }
         if let Some(menu) = t.menu {
             let Some(data) = t.links.sample() else { return };
-            let options = menu.options(data);
+            let options = menu.options(data, t.comparison());
             let act = match key {
                 "escape" | "tab" => Some(Act::Dismiss),
                 "enter" | "space" => options.get(t.cursor).map(|r| r.act),
@@ -379,7 +400,9 @@ impl FoundationView {
         }
         if act == Act::Check {
             let restore = t.links.sample().is_none();
-            t.park(&mut self.field);
+            if t.comparison().is_none() {
+                t.park(&mut self.field);
+            }
             self.panel = None;
             let ticket = t.links.begin_check();
             t.retry.focus(w, cx);
@@ -394,9 +417,11 @@ impl FoundationView {
                     } else {
                         "Sample reloaded"
                     };
-                    t.resume(&mut v.field, &mut v.panel, &mut v.input, cx);
+                    if t.comparison().is_none() {
+                        t.resume(&mut v.field, &mut v.panel, &mut v.input, cx);
+                        t.reveal_selection();
+                    }
                     t.fallback(w).focus(w, cx);
-                    t.reveal_selection();
                     cx.notify();
                 }
             });
@@ -407,6 +432,28 @@ impl FoundationView {
         let link = selected.link();
         let seen = t.links.inspection();
         match act {
+            Act::Compare(Action::Enter) if t.comparison().is_none() => {
+                if self.field.composing() {
+                    return;
+                }
+                t.park(&mut self.field);
+                self.panel = None;
+                let review = t.review.get_or_insert_with(|| Box::new(Review::new()));
+                review.visible = true;
+                t.fallback(w).focus(w, cx);
+            }
+            Act::Compare(Action::Exit) => {
+                let Some(review) = t.review.as_deref_mut().filter(|r| r.visible) else {
+                    return;
+                };
+                review.leave();
+                t.resume(&mut self.field, &mut self.panel, &mut self.input, cx);
+                t.compare.focus(w, cx);
+            }
+            Act::Compare(action) => {
+                t.update_review(action, self.inspector.contains_focused(w, cx), w, cx)
+            }
+            Act::Pin if t.comparison().is_some() => t.update_review(Action::Pin, false, w, cx),
             Act::Tab(reverse) => {
                 if reverse {
                     w.focus_prev(cx)
@@ -419,23 +466,33 @@ impl FoundationView {
                 return;
             }
             Act::Menu(menu) => {
+                if let Some(review) = t.review.as_deref_mut().filter(|r| r.visible) {
+                    review.cancel();
+                }
                 t.menu = Some(menu);
                 t.opener = focus;
                 t.cursor = menu
-                    .options(data)
+                    .options(data, t.comparison())
                     .iter()
                     .position(|r| match r.act {
                         Act::Choose(candidate) => link
                             .and_then(|l| t.draft(l))
                             .is_some_and(|d| d.relation == candidate),
                         Act::Change(c) => c == selected.change(),
+                        Act::Compare(Action::Switch(branch)) => {
+                            t.comparison().is_some_and(|r| r.branch == branch)
+                        }
                         _ => false,
                     })
                     .unwrap_or_default();
                 t.picker.focus(w, cx);
             }
             Act::Revoke => {
-                t.park(&mut self.field);
+                if let Some(review) = t.review.as_deref_mut().filter(|r| r.visible) {
+                    review.cancel();
+                } else {
+                    t.park(&mut self.field);
+                }
                 self.panel = None;
                 t.links.revoke();
                 t.retry.focus(w, cx);
@@ -649,7 +706,7 @@ mod tests {
         links
             .visit(&links.inspection(), Selection::Unknown)
             .unwrap();
-        let choices = Menu::Pins.options(links.sample().unwrap());
+        let choices = Menu::Pins.options(links.sample().unwrap(), None);
         assert_eq!(choices.len(), 1);
         assert!(matches!(choices[0].act, Act::Show(Selection::Linked(WEEK))));
         links.revoke();

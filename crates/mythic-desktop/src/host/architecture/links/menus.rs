@@ -12,7 +12,7 @@ pub(super) struct OptionRow {
 }
 
 impl Menu {
-    pub(super) fn options(self, data: &Sample) -> Vec<OptionRow> {
+    pub(super) fn options(self, data: &Sample, review: Option<&Review>) -> Vec<OptionRow> {
         let entry = |name, hint, act| OptionRow { name, hint, act };
         match self {
             Self::Changes => [
@@ -22,6 +22,45 @@ impl Menu {
             ]
             .into_iter()
             .map(|c| entry(c.title(), c.record().to_string(), Act::Change(c)))
+            .collect(),
+            Self::Branches => vec![
+                entry(
+                    "retry",
+                    "Working".into(),
+                    Act::Compare(Action::Switch(model::freshness::Branch::Retry)),
+                ),
+                entry(
+                    "keep-time",
+                    "Working".into(),
+                    Act::Compare(Action::Switch(model::freshness::Branch::KeepTime)),
+                ),
+            ],
+            Self::Replay => vec![
+                entry(
+                    "Finish analysis",
+                    "retry".into(),
+                    Act::Compare(Action::Finish),
+                ),
+                entry("Edit again", "retry r5".into(), Act::Compare(Action::Edit)),
+                entry("Missing events", "Gap".into(), Act::Compare(Action::Gap)),
+                entry(
+                    "No changes",
+                    "Held only".into(),
+                    Act::Compare(Action::Empty),
+                ),
+                entry("Loading", "Replay".into(), Act::Compare(Action::Load)),
+                entry("Revoke access", "Denied".into(), Act::Revoke),
+                entry(
+                    "Reset sample",
+                    "Comparison".into(),
+                    Act::Compare(Action::Reset),
+                ),
+            ]
+            .into_iter()
+            .filter(|row| match row.act {
+                Act::Compare(action) => review.is_some_and(|r| r.available(action)),
+                _ => true,
+            })
             .collect(),
             Self::Cases => vec![
                 entry(
@@ -140,11 +179,12 @@ impl Page<'_> {
         if !expanded {
             return holder;
         }
-        let options = kind.options(self.data);
+        let options = kind.options(self.data, t.comparison());
         let title = match kind {
             Menu::Keys => "Keyboard shortcuts",
             Menu::Pins => "Pinned decisions",
-            Menu::Cases => "Try a change",
+            Menu::Cases | Menu::Replay => "Try a change",
+            Menu::Branches => "Compare with main r2",
             Menu::Changes => "Changes",
             Menu::Relation => "Link to change",
         };

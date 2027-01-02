@@ -63,12 +63,12 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- MAP-03 and ACT-03 remain pending. Review sharing, redaction and bundle rules before pickup.
+- ACT-03 remains pending. Review sharing, redaction and bundle rules before pickup.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
 ### Prerequisite artifacts
 
-- MAP-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- The maintainer [accepted MAP-03](conductor://workspace?id=6f843dcd-979e-4c4b-bb8b-19ae66c82964&session=209de9f3-4e74-4064-83a5-13212b9e6a35) for the fixed Dispatch sample with [documented limits](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/03edb3b8f72121348eb34b43946769b1d96bd8cc). The [core comparison](https://api.github.com/repos/panoptes-ai/mythic/git/trees/15e1a9384222dcf9446ad32798dc1eaae1283399) holds integrated change 40 r2 independently of each working source. Preserve the selected branch, exact targets and uncertainty. A missing suffix, conflict or capacity limit fences the affected branch until verified replay. The [RUN-04 replay fixture](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/91426b3253531359d77d5c2dca504779a057ad87) binds synthetic facts to complete event identities. Neither fixture defines a portable schema or grants export authority.
 - ACT-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - GIT-01 received [user acceptance](conductor://workspace?id=cfe96c60-1385-4a9c-949d-41a3ed011bc1&session=b1420f1d-d770-4103-a6d1-d6b875ae3834) at `89dbdd58ae9057285f46018a0656fcdeccb51fef` for the [v0 storage tree](https://api.github.com/repos/panoptes-ai/mythic/git/trees/bda9a8df9cd4fce21618d5df6b5d8f97a4e4cb0a). See the [layout and recovery rules](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/edad350d42f3255b3ead407bdacaa5deaaa04f38) and [Rust API](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/66d67eb5d01e9966f4610a25a821be840c502ea7). Use `Snapshot::export` for a local v0 array limited to 256 records and 1 MiB. Check exact revisions with `Snapshot::evidence`. Missing bytes, redactions and digest mismatches leave the original claims intact. A local export grants no sharing permission. Run `cargo test --manifest-path crates/mythic-store/Cargo.toml --locked --test persistence` for the [clone and fault tests](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/fd05cdf95a69dda7ad451bd5019566ef545db8e5) with the [linked records](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/6e1860dc12158f6725aa0fcd807d0607761ae1ca).
 

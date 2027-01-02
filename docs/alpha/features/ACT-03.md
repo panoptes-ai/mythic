@@ -63,14 +63,14 @@ Read [the pickup and Ready policy](../agent-handoff.md).
 
 ### Remaining blockers
 
-- ACT-01 and MAP-03 remain pending. Review verification isolation and disposition of retained work.
+- ACT-01 remains pending. Review verification isolation and disposition of retained work.
 - A reviewer must supply current code entry points, exact owned output paths, runnable commands and expected results, and decision limits before marking Ready.
 
 ### Prerequisite artifacts
 
 - ACT-01: pending accepted artifact, interface, and revision; issue closure is insufficient.
 - RUN-03 received [user acceptance](conductor://workspace?id=e5e6f90a-e91e-42fd-bc06-e1660349882f&session=20f4a2f2-a6e0-40e3-9961-2b83a1dbf424) at `9f74fa9efd5c97396b48b9f978376ad94902806e` for the [trusted two-process fixture](https://api.github.com/repos/panoptes-ai/mythic/git/trees/e13a283c73d8a2bb4db2954a571bd4ba0ff9707b) only. See the [host API](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/286dc96f967eac6af8932358141342d15b16d64f) and [limits and recovery](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/db60abb4be61cd44fe33db7aa8948546410646ae). Record the original job, launch and observed exit for the revision under test. Before `Tree::remove`, require `Evidence::verified`, independent quiescence of other writers and an explicit retained commit. Recheck both `Effect::Remove` approvals. Preserve edits and inspect `Project::remaining()` on interruption. Run `cargo test --manifest-path crates/mythic-cancellation/Cargo.toml --locked --test termination` for [12 cases](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/93a9d5532c8874df534d6d84b709d2c8a5ee82c0) on macOS and Linux. The current test host serializes macOS fixture startup to prevent descriptor inheritance between concurrent tests.
-- MAP-03: pending accepted artifact, interface, and revision; issue closure is insufficient.
+- The maintainer [accepted MAP-03](conductor://workspace?id=6f843dcd-979e-4c4b-bb8b-19ae66c82964&session=209de9f3-4e74-4064-83a5-13212b9e6a35) for the fixed Dispatch sample with [documented limits](https://api.github.com/repos/panoptes-ai/mythic/git/blobs/03edb3b8f72121348eb34b43946769b1d96bd8cc). In the [core comparison and tests](https://api.github.com/repos/panoptes-ai/mythic/git/trees/15e1a9384222dcf9446ad32798dc1eaae1283399), `Snapshot::evidence(Claim::Check)` retains the tested branch and revision. The retry r3 pass is stale after r4 and r5 even when analysis finishes. A delayed r4 result cannot replace r5. Run `cargo test --locked -p mythic-core --test freshness`. The synthetic check demonstrates revision binding only. Verification still needs real isolation and exit evidence.
 
 ### Decision authority
 
